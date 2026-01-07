@@ -130,7 +130,7 @@ class InvoiceMetadata
      * | Upr | (FA) Uproszczona |
      * | KorZal | (FA) Korygująca fakturę zaliczkową |
      * | KorRoz | (FA) Korygująca fakturę rozliczeniową |
-     * | VatPef | (PEF) Podstawowowa |
+     * | VatPef | (PEF) Podstawowa |
      * | VatPefSp | (PEF) Specjalizowana |
      * | KorPef | (PEF) Korygująca |
      * | VatRr | (RR) Podstawowa |
@@ -180,7 +180,7 @@ class InvoiceMetadata
     public bool $hasAttachment;
 
     /**
-     * Skrót SHA256 faktury.
+     * Skrót SHA256 faktury, zakodowany w formacie Base64.
      *
      * @var string $invoiceHash
      */
@@ -188,7 +188,7 @@ class InvoiceMetadata
     public string $invoiceHash;
 
     /**
-     * Skrót SHA256 korygowanej faktury.
+     * Skrót SHA256 korygowanej faktury, zakodowany w formacie Base64.
      *
      * @var ?string $hashOfCorrectedInvoice
      */

@@ -105,7 +105,7 @@ class GetPersonGrantsRequestBody
      * | Type | Value |
      * | --- | --- |
      * | Active | Uprawnienia aktywne |
-     * | Inactive | Uprawnienia nieaktywne, nadane w sposób poœredni |
+     * | Inactive | Uprawnienia nieaktywne, nadane w sposób pośredni |
      *
      * @var ?PermissionState $permissionState
      */

@@ -84,7 +84,7 @@ class EuEntityPermission
     public \DateTime $startDate;
 
     /**
-     * Dane osoby, której dotyczy uprawnienie.
+     * Dane osoby uprawnionej.
      *
      * @var ?EuEntityPermissionSubjectPersonDetails $subjectPersonDetails
      */
@@ -94,7 +94,7 @@ class EuEntityPermission
     public ?EuEntityPermissionSubjectPersonDetails $subjectPersonDetails = null;
 
     /**
-     * Dane podmiotu, którego dotyczy uprawnienie.
+     * Dane podmiotu uprawnionego.
      *
      * @var ?EuEntityPermissionSubjectEntityDetails $subjectEntityDetails
      */
@@ -104,7 +104,7 @@ class EuEntityPermission
     public ?EuEntityPermissionSubjectEntityDetails $subjectEntityDetails = null;
 
     /**
-     * Dane podmiotu unijnego, którego dotyczy uprawnienie.
+     * Dane podmiotu unijnego, w kontekście którego nadane jest uprawnienie.
      *
      * @var ?EuEntityDetails $euEntityDetails
      */

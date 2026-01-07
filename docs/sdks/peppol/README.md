@@ -59,7 +59,8 @@ if ($response->queryPeppolProvidersResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |

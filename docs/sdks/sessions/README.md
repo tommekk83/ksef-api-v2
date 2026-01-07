@@ -70,10 +70,11 @@ if ($response->sessionsQueryResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## getStatus
 
@@ -120,10 +121,11 @@ if ($response->sessionStatusResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## getUpo
 
@@ -173,10 +175,11 @@ if ($response->res !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## openOnline
 
@@ -184,7 +187,7 @@ Otwiera sesję do wysyłki pojedynczych faktur. Należy przekazać schemat wysy�
 
 > Więcej informacji:
 > - [Otwarcie sesji interaktywnej](https://github.com/CIRFMF/ksef-docs/blob/main/sesja-interaktywna.md#1-otwarcie-sesji)
-> - [Klucz publiczny Ministersta Finansów](/docs/v2/index.html#tag/Certyfikaty-klucza-publicznego)
+> - [Klucz publiczny Ministerstwa Finansów](/docs/v2/index.html#tag/Certyfikaty-klucza-publicznego)
 
 Aby generować dokumenty UPO w wersji v4-3 w ramach sesji, należy przy jej otwarciu przesłać nagłówek <b>X-KSeF-Feature: upo-v4-3</b>.
 Od 22 grudnia 2025 wersja UPO v4-3 będzie generowana domyślnie.
@@ -241,10 +244,11 @@ if ($response->openOnlineSessionResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## closeOnline
 
@@ -291,18 +295,19 @@ if ($response->statusCode === 200) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## openBatch
 
 Otwiera sesję do wysyłki wsadowej faktur. Należy przekazać schemat wysyłanych faktur, informacje o paczce faktur oraz informacje o kluczu używanym do szyfrowania.
 
 > Więcej informacji:
-> - [Przygotwanie paczki faktur](https://github.com/CIRFMF/ksef-docs/blob/main/sesja-wsadowa.md)
-> - [Klucz publiczny Ministersta Finansów](/docs/v2/index.html#tag/Certyfikaty-klucza-publicznego)
+> - [Przygotowanie paczki faktur](https://github.com/CIRFMF/ksef-docs/blob/main/sesja-wsadowa.md)
+> - [Klucz publiczny Ministerstwa Finansów](/docs/v2/index.html#tag/Certyfikaty-klucza-publicznego)
 
 Aby generować dokumenty UPO w wersji v4-3 w ramach sesji, należy przy jej otwarciu przesłać nagłówek <b>X-KSeF-Feature: upo-v4-3</b>.
 Od 22 grudnia 2025 wersja UPO v4-3 będzie generowana domyślnie.
@@ -371,10 +376,11 @@ if ($response->openBatchSessionResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## closeBatch
 
@@ -421,7 +427,8 @@ if ($response->statusCode === 200) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |

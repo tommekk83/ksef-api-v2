@@ -49,6 +49,22 @@ class SessionStatusResponse
     public StatusInfo $status;
 
     /**
+     * Data utworzenia sesji.
+     *
+     * @var \DateTime $dateCreated
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('dateCreated')]
+    public \DateTime $dateCreated;
+
+    /**
+     * Data ostatniej aktywności w ramach sesji.
+     *
+     * @var \DateTime $dateUpdated
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('dateUpdated')]
+    public \DateTime $dateUpdated;
+
+    /**
      * Termin ważności sesji. Po jego upływie sesja zostanie automatycznie zamknięta.
      *
      * @var ?\DateTime $validUntil
@@ -96,6 +112,8 @@ class SessionStatusResponse
 
     /**
      * @param  StatusInfo  $status
+     * @param  \DateTime  $dateCreated
+     * @param  \DateTime  $dateUpdated
      * @param  ?\DateTime  $validUntil
      * @param  ?Upo  $upo
      * @param  ?int  $invoiceCount
@@ -103,9 +121,11 @@ class SessionStatusResponse
      * @param  ?int  $failedInvoiceCount
      * @phpstan-pure
      */
-    public function __construct(StatusInfo $status, ?\DateTime $validUntil = null, ?Upo $upo = null, ?int $invoiceCount = null, ?int $successfulInvoiceCount = null, ?int $failedInvoiceCount = null)
+    public function __construct(StatusInfo $status, \DateTime $dateCreated, \DateTime $dateUpdated, ?\DateTime $validUntil = null, ?Upo $upo = null, ?int $invoiceCount = null, ?int $successfulInvoiceCount = null, ?int $failedInvoiceCount = null)
     {
         $this->status = $status;
+        $this->dateCreated = $dateCreated;
+        $this->dateUpdated = $dateUpdated;
         $this->validUntil = $validUntil;
         $this->upo = $upo;
         $this->invoiceCount = $invoiceCount;

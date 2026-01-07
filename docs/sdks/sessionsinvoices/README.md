@@ -60,10 +60,11 @@ if ($response->sessionInvoicesResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## getStatus
 
@@ -113,10 +114,11 @@ if ($response->sessionInvoiceStatusResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## getFailed
 
@@ -167,10 +169,11 @@ if ($response->sessionInvoicesResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## getInvoiceUpoByKsefNumber
 
@@ -220,10 +223,11 @@ if ($response->res !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## getUpo
 
@@ -273,10 +277,11 @@ if ($response->res !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## sendOnline
 
@@ -336,7 +341,8 @@ if ($response->sendInvoiceResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |

@@ -11,7 +11,7 @@ namespace Intermedia\Ksef\Apiv2;
 
 
 /**
- * Client - KSeF API TR: **Wersja API:** 2.0.0 (build 2.0.0-rc6.1-tr-20251216.1+d9947b800b5eff23af4a740d7558145da4cf4a62)<br>
+ * Client - KSeF API TR: **Wersja API:** 2.0.0 (build 2.0.0-tr-20251229.1+4e064b0f8497598eeb393ab74ab9a5ada61f64a5)<br>
  *
  * **Klucze publiczne** Ministerstwa Finansów (dla danego środowiska): [Pobierz klucze](#tag/Certyfikaty-klucza-publicznego)<br>
  * **Historia zmian:** [Changelog](https://github.com/CIRFMF/ksef-docs/blob/main/api-changelog.md)<br>

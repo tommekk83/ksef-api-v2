@@ -9,23 +9,22 @@ declare(strict_types=1);
 namespace Intermedia\Ksef\Apiv2\Models\Components;
 
 
-/** EuEntityPermissionSubjectEntityDetails - Dane podmiotu, którego dotyczy uprawnienie. */
+/** EuEntityPermissionSubjectEntityDetails - Dane podmiotu uprawnionego. */
 class EuEntityPermissionSubjectEntityDetails
 {
     /**
-     * Typ danych podmiotu, którego dotyczy uprawnienie.
+     * Typ danych podmiotu uprawnionego.
      *
      * | Wartość | Opis |
      * | --- | --- |
-     * | EntityByIdentifier | Podmiot identyfikowany numerem NIP. |
      * | EntityByFingerprint | Podmiot identyfikowany odciskiem palca pieczęci kwalifikowanej. |
      *
      *
-     * @var EntitySubjectDetailsType $subjectDetailsType
+     * @var EntitySubjectByFingerprintDetailsType $subjectDetailsType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetailsType')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EntitySubjectDetailsType')]
-    public EntitySubjectDetailsType $subjectDetailsType;
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EntitySubjectByFingerprintDetailsType')]
+    public EntitySubjectByFingerprintDetailsType $subjectDetailsType;
 
     /**
      * Pełna nazwa podmiotu.
@@ -45,12 +44,12 @@ class EuEntityPermissionSubjectEntityDetails
     public ?string $address = null;
 
     /**
-     * @param  EntitySubjectDetailsType  $subjectDetailsType
+     * @param  EntitySubjectByFingerprintDetailsType  $subjectDetailsType
      * @param  string  $fullName
      * @param  ?string  $address
      * @phpstan-pure
      */
-    public function __construct(EntitySubjectDetailsType $subjectDetailsType, string $fullName, ?string $address = null)
+    public function __construct(EntitySubjectByFingerprintDetailsType $subjectDetailsType, string $fullName, ?string $address = null)
     {
         $this->subjectDetailsType = $subjectDetailsType;
         $this->fullName = $fullName;

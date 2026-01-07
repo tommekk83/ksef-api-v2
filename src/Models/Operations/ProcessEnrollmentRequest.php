@@ -35,7 +35,7 @@ class ProcessEnrollmentRequest
     public Components\KsefCertificateType $certificateType;
 
     /**
-     * Wniosek certyfikacyjny PKCS#10 (CSR) w formacie DER zakodowany w Base64.
+     * Wniosek certyfikacyjny PKCS#10 (CSR) w formacie DER, zakodowany w formacie Base64.
      *
      * @var string $csr
      */

@@ -44,21 +44,20 @@ class GrantToEuEntitiesRequest
     /**
      * Dane podmiotu, któremu nadawane są uprawnienia.
      *
-     * @var ?GrantToEuEntitiesSubjectDetails $subjectDetails
+     * @var GrantToEuEntitiesSubjectDetails $subjectDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetails')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesSubjectDetails|null')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?GrantToEuEntitiesSubjectDetails $subjectDetails = null;
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesSubjectDetails')]
+    public GrantToEuEntitiesSubjectDetails $subjectDetails;
 
     /**
      * @param  GrantToEuEntitiesSubjectIdentifier  $subjectIdentifier
      * @param  array<Components\EuEntityPermissionType>  $permissions
      * @param  string  $description
-     * @param  ?GrantToEuEntitiesSubjectDetails  $subjectDetails
+     * @param  GrantToEuEntitiesSubjectDetails  $subjectDetails
      * @phpstan-pure
      */
-    public function __construct(GrantToEuEntitiesSubjectIdentifier $subjectIdentifier, array $permissions, string $description, ?GrantToEuEntitiesSubjectDetails $subjectDetails = null)
+    public function __construct(GrantToEuEntitiesSubjectIdentifier $subjectIdentifier, array $permissions, string $description, GrantToEuEntitiesSubjectDetails $subjectDetails)
     {
         $this->subjectIdentifier = $subjectIdentifier;
         $this->permissions = $permissions;

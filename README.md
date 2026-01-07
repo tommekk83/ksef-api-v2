@@ -12,7 +12,7 @@ Developer-friendly & type-safe Php SDK specifically catered to leverage *interme
 <!-- Start Summary [summary] -->
 ## Summary
 
-KSeF API TR: **Wersja API:** 2.0.0 (build 2.0.0-rc6.1-tr-20251216.1+d9947b800b5eff23af4a740d7558145da4cf4a62)<br>
+KSeF API TR: **Wersja API:** 2.0.0 (build 2.0.0-tr-20251229.1+4e064b0f8497598eeb393ab74ab9a5ada61f64a5)<br>
 **Klucze publiczne** Ministerstwa Finansów (dla danego środowiska): [Pobierz klucze](#tag/Certyfikaty-klucza-publicznego)<br>
 **Historia zmian:** [Changelog](https://github.com/CIRFMF/ksef-docs/blob/main/api-changelog.md)<br>
 **Rozszerzona dokumentacja API:** [ksef-docs](https://github.com/CIRFMF/ksef-docs/tree/main)
@@ -252,10 +252,11 @@ By default an API error will raise a `Errors\APIException` exception, which has 
 
 When custom error responses are specified for an operation, the SDK may also throw their associated exception. You can refer to respective *Errors* tables in SDK docs for more details on possible exception types for each operation. For example, the `getCurrentSessions` method throws the following exceptions:
 
-| Error Type               | Status Code | Content Type     |
-| ------------------------ | ----------- | ---------------- |
-| Errors\ExceptionResponse | 400         | application/json |
-| Errors\APIException      | 4XX, 5XX    | \*/\*            |
+| Error Type                              | Status Code | Content Type     |
+| --------------------------------------- | ----------- | ---------------- |
+| Errors\ExceptionResponse                | 400         | application/json |
+| Errors\TooManyRequestsResponseException | 429         | application/json |
+| Errors\APIException                     | 4XX, 5XX    | \*/\*            |
 
 ### Example
 
@@ -282,6 +283,9 @@ try {
         // handle response
     }
 } catch (Errors\ExceptionResponseThrowable $e) {
+    // handle $e->$container data
+    throw $e;
+} catch (Errors\TooManyRequestsResponseExceptionThrowable $e) {
     // handle $e->$container data
     throw $e;
 } catch (Errors\APIException $e) {

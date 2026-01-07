@@ -1,6 +1,6 @@
 # AuthWithKsefTokenContextIdentifier
 
-Indentyfikator kontekstu do którego następuje uwierzytelnienie.
+Identyfikator kontekstu do którego następuje uwierzytelnienie.
 
 
 ## Fields

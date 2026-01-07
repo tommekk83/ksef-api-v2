@@ -39,7 +39,7 @@ class Identifier
     public BuyerIdentifierType $type;
 
     /**
-     * Wartośc identyfikatora nabywcy.
+     * Wartość identyfikatora nabywcy.
      *
      * @var ?string $value
      */

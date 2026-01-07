@@ -62,10 +62,11 @@ if ($response->generateTokenResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## getList
 
@@ -116,10 +117,11 @@ if ($response->queryTokensResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## getStatus
 
@@ -164,10 +166,11 @@ if ($response->tokenStatusResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## revoke
 
@@ -212,7 +215,8 @@ if ($response->statusCode === 200) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |

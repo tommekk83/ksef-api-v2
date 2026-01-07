@@ -45,21 +45,20 @@ class GrantAuthorizationsRequest
     /**
      * Dane podmiotu, któremu nadawane są uprawnienia.
      *
-     * @var ?GrantAuthorizationsSubjectDetails $subjectDetails
+     * @var GrantAuthorizationsSubjectDetails $subjectDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetails')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantAuthorizationsSubjectDetails|null')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?GrantAuthorizationsSubjectDetails $subjectDetails = null;
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantAuthorizationsSubjectDetails')]
+    public GrantAuthorizationsSubjectDetails $subjectDetails;
 
     /**
      * @param  GrantAuthorizationsSubjectIdentifier  $subjectIdentifier
      * @param  Components\EntityAuthorizationPermissionType  $permission
      * @param  string  $description
-     * @param  ?GrantAuthorizationsSubjectDetails  $subjectDetails
+     * @param  GrantAuthorizationsSubjectDetails  $subjectDetails
      * @phpstan-pure
      */
-    public function __construct(GrantAuthorizationsSubjectIdentifier $subjectIdentifier, Components\EntityAuthorizationPermissionType $permission, string $description, ?GrantAuthorizationsSubjectDetails $subjectDetails = null)
+    public function __construct(GrantAuthorizationsSubjectIdentifier $subjectIdentifier, Components\EntityAuthorizationPermissionType $permission, string $description, GrantAuthorizationsSubjectDetails $subjectDetails)
     {
         $this->subjectIdentifier = $subjectIdentifier;
         $this->permission = $permission;

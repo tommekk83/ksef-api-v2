@@ -12,7 +12,7 @@ namespace Intermedia\Ksef\Apiv2\Models\Components;
 class PublicKeyCertificate
 {
     /**
-     * Certyfikat klucza publicznego w formacie DER zakodowany w Base64.
+     * Certyfikat klucza publicznego w formacie DER, zakodowany w formacie Base64.
      *
      * @var string $certificate
      */

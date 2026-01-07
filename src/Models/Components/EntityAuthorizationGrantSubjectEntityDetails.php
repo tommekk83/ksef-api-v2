@@ -9,23 +9,22 @@ declare(strict_types=1);
 namespace Intermedia\Ksef\Apiv2\Models\Components;
 
 
-/** EntityAuthorizationGrantSubjectEntityDetails - Dane podmiotu, którego dotyczy uprawnienie. */
+/** EntityAuthorizationGrantSubjectEntityDetails - Dane podmiotu uprawnionego. */
 class EntityAuthorizationGrantSubjectEntityDetails
 {
     /**
-     * Typ danych podmiotu, którego dotyczy uprawnienie.
+     * Typ danych podmiotu uprawnionego.
      *
      * | Wartość | Opis |
      * | --- | --- |
      * | EntityByIdentifier | Podmiot identyfikowany numerem NIP. |
-     * | EntityByFingerprint | Podmiot identyfikowany odciskiem palca pieczęci kwalifikowanej. |
      *
      *
-     * @var EntitySubjectDetailsType $subjectDetailsType
+     * @var EntitySubjectByIdentifierDetailsType $subjectDetailsType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetailsType')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EntitySubjectDetailsType')]
-    public EntitySubjectDetailsType $subjectDetailsType;
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EntitySubjectByIdentifierDetailsType')]
+    public EntitySubjectByIdentifierDetailsType $subjectDetailsType;
 
     /**
      * Pełna nazwa podmiotu.
@@ -36,24 +35,13 @@ class EntityAuthorizationGrantSubjectEntityDetails
     public string $fullName;
 
     /**
-     * Adres podmiotu.
-     *
-     * @var ?string $address
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('address')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?string $address = null;
-
-    /**
-     * @param  EntitySubjectDetailsType  $subjectDetailsType
+     * @param  EntitySubjectByIdentifierDetailsType  $subjectDetailsType
      * @param  string  $fullName
-     * @param  ?string  $address
      * @phpstan-pure
      */
-    public function __construct(EntitySubjectDetailsType $subjectDetailsType, string $fullName, ?string $address = null)
+    public function __construct(EntitySubjectByIdentifierDetailsType $subjectDetailsType, string $fullName)
     {
         $this->subjectDetailsType = $subjectDetailsType;
         $this->fullName = $fullName;
-        $this->address = $address;
     }
 }

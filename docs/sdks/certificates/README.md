@@ -49,10 +49,11 @@ if ($response->certificateLimitsResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## getEnrollmentData
 
@@ -98,10 +99,11 @@ if ($response->certificateEnrollmentDataResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## processEnrollment
 
@@ -174,10 +176,11 @@ if ($response->enrollCertificateResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## getEnrollmentStatus
 
@@ -222,10 +225,11 @@ if ($response->certificateEnrollmentStatusResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## retrieve
 
@@ -276,10 +280,11 @@ if ($response->retrieveCertificatesResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## revoke
 
@@ -327,10 +332,11 @@ if ($response->statusCode === 200) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
 
 ## getList
 
@@ -362,7 +368,7 @@ $sdk = Apiv2\Client::builder()
 
 $queryCertificatesRequest = new Components\QueryCertificatesRequest(
     type: Components\Type::Offline,
-    status: Components\Status::Active,
+    status: Components\StatusEnum::Active,
 );
 
 $response = $sdk->certificates->getList(
@@ -391,7 +397,8 @@ if ($response->queryCertificatesResponse !== null) {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| Errors\ExceptionResponse | 400                      | application/json         |
-| Errors\APIException      | 4XX, 5XX                 | \*/\*                    |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Errors\ExceptionResponse                | 400                                     | application/json                        |
+| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
+| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |

@@ -9,11 +9,11 @@ declare(strict_types=1);
 namespace Intermedia\Ksef\Apiv2\Models\Components;
 
 
-/** PersonPermissionSubjectEntityDetails - Dane podmiotu, którego dotyczy uprawnienie. */
+/** PersonPermissionSubjectEntityDetails - Dane podmiotu uprawnionego. */
 class PersonPermissionSubjectEntityDetails
 {
     /**
-     * Typ danych podmiotu, którego dotyczy uprawnienie.
+     * Typ danych podmiotu uprawnionego.
      *
      * | Wartość | Opis |
      * | --- | --- |

@@ -20,7 +20,7 @@ namespace Intermedia\Ksef\Apiv2\Models\Components;
  * | Expired | Certyfikat wygasł i nie może zostać użyty do uwierzytelnienia i realizacji operacji w trybie offline. |
  *
  */
-enum Status: string
+enum StatusEnum: string
 {
     case Active = 'Active';
     case Blocked = 'Blocked';

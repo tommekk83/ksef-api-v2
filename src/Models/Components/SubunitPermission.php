@@ -89,7 +89,7 @@ class SubunitPermission
     public \DateTime $startDate;
 
     /**
-     * Dane osoby, której dotyczy uprawnienie.
+     * Dane osoby uprawnionej.
      *
      * @var ?SubunitPermissionSubjectPersonDetails $subjectPersonDetails
      */

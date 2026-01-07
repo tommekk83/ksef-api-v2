@@ -44,6 +44,15 @@ class GrantIndirectlyRequest
     public string $description;
 
     /**
+     * Dane podmiotu, któremu nadawane są uprawnienia.
+     *
+     * @var GrantIndirectlySubjectDetails $subjectDetails
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetails')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlySubjectDetails')]
+    public GrantIndirectlySubjectDetails $subjectDetails;
+
+    /**
      * Identyfikator kontekstu klienta. Nie przekazanie identyfikatora oznacza, że uprawnienie nadane w sposób pośredni jest typu generalnego.
      *
      * | Type | Value |
@@ -60,29 +69,19 @@ class GrantIndirectlyRequest
     public ?GrantIndirectlyTargetIdentifier $targetIdentifier = null;
 
     /**
-     * Dane podmiotu, któremu nadawane są uprawnienia.
-     *
-     * @var ?GrantIndirectlySubjectDetails $subjectDetails
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetails')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlySubjectDetails|null')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?GrantIndirectlySubjectDetails $subjectDetails = null;
-
-    /**
      * @param  GrantIndirectlySubjectIdentifier  $subjectIdentifier
      * @param  array<Components\IndirectPermissionType>  $permissions
      * @param  string  $description
+     * @param  GrantIndirectlySubjectDetails  $subjectDetails
      * @param  ?GrantIndirectlyTargetIdentifier  $targetIdentifier
-     * @param  ?GrantIndirectlySubjectDetails  $subjectDetails
      * @phpstan-pure
      */
-    public function __construct(GrantIndirectlySubjectIdentifier $subjectIdentifier, array $permissions, string $description, ?GrantIndirectlyTargetIdentifier $targetIdentifier = null, ?GrantIndirectlySubjectDetails $subjectDetails = null)
+    public function __construct(GrantIndirectlySubjectIdentifier $subjectIdentifier, array $permissions, string $description, GrantIndirectlySubjectDetails $subjectDetails, ?GrantIndirectlyTargetIdentifier $targetIdentifier = null)
     {
         $this->subjectIdentifier = $subjectIdentifier;
         $this->permissions = $permissions;
         $this->description = $description;
-        $this->targetIdentifier = $targetIdentifier;
         $this->subjectDetails = $subjectDetails;
+        $this->targetIdentifier = $targetIdentifier;
     }
 }

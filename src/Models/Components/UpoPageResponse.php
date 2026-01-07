@@ -25,6 +25,9 @@ class UpoPageResponse
      * Dostęp odbywa się metodą `HTTP GET` i <b>nie należy</b> wysyłać tokenu dostępowego. 
      * Link nie podlega limitom API i wygasa po określonym czasie w `DownloadUrlExpirationDate`.
      *
+     * Odpowiedź HTTP zawiera dodatkowe nagłówki:
+     * - `x-ms-meta-hash` – skrót SHA-256 dokumentu UPO, zakodowany w formacie Base64.
+     *
      * @var string $downloadUrl
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('downloadUrl')]

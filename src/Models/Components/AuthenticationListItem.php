@@ -30,7 +30,7 @@ class AuthenticationListItem
      * | QualifiedSignature | Podpis kwalifikowany. |
      * | QualifiedSeal | Pieczęć kwalifikowana. |
      * | PersonalSignature | Podpis osobisty. |
-     * | PeppolSignature | Podpis dostawcy uslug Peppol. |
+     * | PeppolSignature | Podpis dostawcy usług Peppol. |
      *
      *
      * @var AuthenticationMethod $authenticationMethod
@@ -48,6 +48,7 @@ class AuthenticationListItem
      * | 200 | Uwierzytelnianie zakończone sukcesem | - |
      * | 415 | Uwierzytelnianie zakończone niepowodzeniem | Brak przypisanych uprawnień |
      * | 425 | Uwierzytelnienie unieważnione  | Uwierzytelnienie i powiązane refresh tokeny zostały unieważnione przez użytkownika |
+     * | 450 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędnego tokenu | Nieprawidłowe wyzwanie autoryzacyjne |
      * | 450 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędnego tokenu | Nieprawidłowy token |
      * | 450 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędnego tokenu | Nieprawidłowy czas tokena |
      * | 450 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędnego tokenu | Token unieważniony |

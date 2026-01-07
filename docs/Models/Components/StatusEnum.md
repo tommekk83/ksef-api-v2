@@ -1,4 +1,4 @@
-# Status
+# StatusEnum
 
 Status certyfikatu.
 | Wartość | Opis |

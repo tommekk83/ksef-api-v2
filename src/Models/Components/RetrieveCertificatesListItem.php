@@ -12,7 +12,7 @@ namespace Intermedia\Ksef\Apiv2\Models\Components;
 class RetrieveCertificatesListItem
 {
     /**
-     * Certyfikat w formacie DER zakodowany w Base64.
+     * Certyfikat w formacie DER, zakodowany w formacie Base64.
      *
      * @var string $certificate
      */

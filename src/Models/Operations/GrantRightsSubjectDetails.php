@@ -17,6 +17,7 @@ class GrantRightsSubjectDetails
      *
      * | Wartość | Opis |
      * | --- | --- |
+     * | PersonByFingerprintWithIdentifier | Osoba fizyczna posługująca się certyfikatem niezawierającym identyfikatora NIP ani PESEL, ale mająca NIP lub PESEL. |
      * | PersonByFingerprintWithoutIdentifier | Osoba fizyczna posługująca się certyfikatem niezawierającym identyfikatora NIP ani PESEL i niemająca NIP ani PESEL. |
      * | EntityByFingerprint | Podmiot identyfikowany odciskiem palca pieczęci kwalifikowanej. |
      *
@@ -26,6 +27,18 @@ class GrantRightsSubjectDetails
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetailsType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionSubjectDetailsType')]
     public Components\EuEntityPermissionSubjectDetailsType $subjectDetailsType;
+
+    /**
+     * Dane podmiotu.
+     *
+     * *Wymagane, gdy subjectDetailsType = PersonByFingerprintWithIdentifier.*
+     *
+     * @var ?GrantRightsPersonByFpWithId $personByFpWithId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('personByFpWithId')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantRightsPersonByFpWithId|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?GrantRightsPersonByFpWithId $personByFpWithId = null;
 
     /**
      * Dane podmiotu.
@@ -53,13 +66,15 @@ class GrantRightsSubjectDetails
 
     /**
      * @param  Components\EuEntityPermissionSubjectDetailsType  $subjectDetailsType
+     * @param  ?GrantRightsPersonByFpWithId  $personByFpWithId
      * @param  ?GrantRightsPersonByFpNoId  $personByFpNoId
      * @param  ?GrantRightsEntityByFp  $entityByFp
      * @phpstan-pure
      */
-    public function __construct(Components\EuEntityPermissionSubjectDetailsType $subjectDetailsType, ?GrantRightsPersonByFpNoId $personByFpNoId = null, ?GrantRightsEntityByFp $entityByFp = null)
+    public function __construct(Components\EuEntityPermissionSubjectDetailsType $subjectDetailsType, ?GrantRightsPersonByFpWithId $personByFpWithId = null, ?GrantRightsPersonByFpNoId $personByFpNoId = null, ?GrantRightsEntityByFp $entityByFp = null)
     {
         $this->subjectDetailsType = $subjectDetailsType;
+        $this->personByFpWithId = $personByFpWithId;
         $this->personByFpNoId = $personByFpNoId;
         $this->entityByFp = $entityByFp;
     }

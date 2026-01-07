@@ -1,6 +1,6 @@
 # ExportDateRange
 
-Typ i zakres dat, według którego mają być filtrowane faktury. Dozwolony maksymalny okres wynosi 2 lata.
+Typ i zakres dat, według którego mają być filtrowane faktury. Dozwolony maksymalny okres wynosi 3 miesiące.
 
 
 ## Fields

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Intermedia\Ksef\Apiv2\Models\Operations;
 
 
-/** EuEntityDetails - Dane podmiotu unijnego, którego dotyczy nadawane uprawnienie. */
+/** EuEntityDetails - Dane podmiotu unijnego, w kontekście którego nadawane są uprawnienia. */
 class EuEntityDetails
 {
     /**

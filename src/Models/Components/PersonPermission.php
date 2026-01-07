@@ -124,7 +124,7 @@ class PersonPermission
     public ?PersonPermissionTargetIdentifier $targetIdentifier = null;
 
     /**
-     * Dane osoby, której dotyczy uprawnienie.
+     * Dane osoby uprawnionej.
      *
      * @var ?PersonPermissionSubjectPersonDetails $subjectPersonDetails
      */
@@ -134,7 +134,7 @@ class PersonPermission
     public ?PersonPermissionSubjectPersonDetails $subjectPersonDetails = null;
 
     /**
-     * Dane podmiotu, którego dotyczy uprawnienie.
+     * Dane podmiotu uprawnionego.
      *
      * @var ?PersonPermissionSubjectEntityDetails $subjectEntityDetails
      */

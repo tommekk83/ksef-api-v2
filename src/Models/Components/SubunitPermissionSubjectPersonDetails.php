@@ -9,11 +9,11 @@ declare(strict_types=1);
 namespace Intermedia\Ksef\Apiv2\Models\Components;
 
 use Brick\DateTime\LocalDate;
-/** SubunitPermissionSubjectPersonDetails - Dane osoby, której dotyczy uprawnienie. */
+/** SubunitPermissionSubjectPersonDetails - Dane osoby uprawnionej. */
 class SubunitPermissionSubjectPersonDetails
 {
     /**
-     * Typ danych osoby fizycznej, której dotyczy uprawnienie.
+     * Typ danych uprawnionej osoby fizycznej.
      *
      * | Wartość | Opis |
      * | --- | --- |

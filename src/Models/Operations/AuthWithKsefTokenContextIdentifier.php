@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Intermedia\Ksef\Apiv2\Models\Operations;
 
 use Intermedia\Ksef\Apiv2\Models\Components;
-/** AuthWithKsefTokenContextIdentifier - Indentyfikator kontekstu do którego następuje uwierzytelnienie. */
+/** AuthWithKsefTokenContextIdentifier - Identyfikator kontekstu do którego następuje uwierzytelnienie. */
 class AuthWithKsefTokenContextIdentifier
 {
     /**

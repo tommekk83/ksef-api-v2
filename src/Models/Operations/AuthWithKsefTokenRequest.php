@@ -20,7 +20,7 @@ class AuthWithKsefTokenRequest
     public string $challenge;
 
     /**
-     * Indentyfikator kontekstu do którego następuje uwierzytelnienie.
+     * Identyfikator kontekstu do którego następuje uwierzytelnienie.
      *
      * @var AuthWithKsefTokenContextIdentifier $contextIdentifier
      */
@@ -29,7 +29,7 @@ class AuthWithKsefTokenRequest
     public AuthWithKsefTokenContextIdentifier $contextIdentifier;
 
     /**
-     * Zaszyfrowany token wraz z timestampem z challenge'a, w formacie `token|timestamp`.
+     * Zaszyfrowany token wraz z timestampem z challenge'a, w postaci `token|timestamp`, zakodowany w formacie Base64.
      *
      * @var string $encryptedToken
      */

@@ -58,33 +58,31 @@ class GrantRightsRequest
     /**
      * Dane podmiotu, któremu nadawane są uprawnienia.
      *
-     * @var ?GrantRightsSubjectDetails $subjectDetails
+     * @var GrantRightsSubjectDetails $subjectDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetails')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantRightsSubjectDetails|null')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?GrantRightsSubjectDetails $subjectDetails = null;
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantRightsSubjectDetails')]
+    public GrantRightsSubjectDetails $subjectDetails;
 
     /**
-     * Dane podmiotu unijnego, którego dotyczy nadawane uprawnienie.
+     * Dane podmiotu unijnego, w kontekście którego nadawane są uprawnienia.
      *
-     * @var ?EuEntityDetails $euEntityDetails
+     * @var EuEntityDetails $euEntityDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('euEntityDetails')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\EuEntityDetails|null')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?EuEntityDetails $euEntityDetails = null;
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\EuEntityDetails')]
+    public EuEntityDetails $euEntityDetails;
 
     /**
      * @param  GrantRightsSubjectIdentifier  $subjectIdentifier
      * @param  GrantRightsContextIdentifier  $contextIdentifier
      * @param  string  $description
      * @param  string  $euEntityName
-     * @param  ?GrantRightsSubjectDetails  $subjectDetails
-     * @param  ?EuEntityDetails  $euEntityDetails
+     * @param  GrantRightsSubjectDetails  $subjectDetails
+     * @param  EuEntityDetails  $euEntityDetails
      * @phpstan-pure
      */
-    public function __construct(GrantRightsSubjectIdentifier $subjectIdentifier, GrantRightsContextIdentifier $contextIdentifier, string $description, string $euEntityName, ?GrantRightsSubjectDetails $subjectDetails = null, ?EuEntityDetails $euEntityDetails = null)
+    public function __construct(GrantRightsSubjectIdentifier $subjectIdentifier, GrantRightsContextIdentifier $contextIdentifier, string $description, string $euEntityName, GrantRightsSubjectDetails $subjectDetails, EuEntityDetails $euEntityDetails)
     {
         $this->subjectIdentifier = $subjectIdentifier;
         $this->contextIdentifier = $contextIdentifier;

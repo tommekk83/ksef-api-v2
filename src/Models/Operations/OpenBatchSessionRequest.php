@@ -46,7 +46,7 @@ class OpenBatchSessionRequest
     public OpenBatchSessionEncryption $encryption;
 
     /**
-     * Określa, czy podatnik deklaruje tryb fakurowania "offline" dla dokumentów przesyłanych w sesji wsadowej.
+     * Określa, czy podatnik deklaruje tryb fakturowania "offline" dla dokumentów przesyłanych w sesji wsadowej.
      *
      * @var ?bool $offlineMode
      */

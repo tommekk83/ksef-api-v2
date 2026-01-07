@@ -24,11 +24,11 @@ class SDKConfiguration
 
     public string $openapiDocVersion = 'v2';
 
-    public string $sdkVersion = '0.11.0';
+    public string $sdkVersion = '0.11.5';
 
-    public string $genVersion = '2.787.2';
+    public string $genVersion = '2.791.1';
 
-    public string $userAgent = 'speakeasy-sdk/php 0.11.0 2.787.2 v2 intermedia/ksef-api-v2';
+    public string $userAgent = 'speakeasy-sdk/php 0.11.5 2.791.1 v2 intermedia/ksef-api-v2';
 
     public ?RetryConfig $retryConfig = null;
 

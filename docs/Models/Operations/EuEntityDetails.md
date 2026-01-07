@@ -1,6 +1,6 @@
 # EuEntityDetails
 
-Dane podmiotu unijnego, którego dotyczy nadawane uprawnienie.
+Dane podmiotu unijnego, w kontekście którego nadawane są uprawnienia.
 
 
 ## Fields

@@ -13,12 +13,14 @@ namespace Intermedia\Ksef\Apiv2\Models\Components;
  * | Wartość | Opis |
  *
  * | --- | --- |
+ * | PersonByFingerprintWithIdentifier | Osoba fizyczna posługująca się certyfikatem niezawierającym identyfikatora NIP ani PESEL, ale mająca NIP lub PESEL. |
  * | PersonByFingerprintWithoutIdentifier | Osoba fizyczna posługująca się certyfikatem niezawierającym identyfikatora NIP ani PESEL i niemająca NIP ani PESEL. |
  * | EntityByFingerprint | Podmiot identyfikowany odciskiem palca pieczęci kwalifikowanej. |
  *
  */
 enum EuEntityPermissionSubjectDetailsType: string
 {
+    case PersonByFingerprintWithIdentifier = 'PersonByFingerprintWithIdentifier';
     case PersonByFingerprintWithoutIdentifier = 'PersonByFingerprintWithoutIdentifier';
     case EntityByFingerprint = 'EntityByFingerprint';
 }

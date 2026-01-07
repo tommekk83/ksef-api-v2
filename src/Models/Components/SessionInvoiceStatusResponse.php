@@ -119,6 +119,9 @@ class SessionInvoiceStatusResponse
      * Dostęp odbywa się metodą `HTTP GET` i <b>nie należy</b> wysyłać tokenu dostępowego. 
      * Link nie podlega limitom API i wygasa po określonym czasie w `UpoDownloadUrlExpirationDate`.
      *
+     * Odpowiedź HTTP zawiera dodatkowe nagłówki:
+     * - `x-ms-meta-hash` – skrót SHA-256 dokumentu UPO, zakodowany w formacie Base64.
+     *
      * @var ?string $upoDownloadUrl
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('upoDownloadUrl')]

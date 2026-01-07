@@ -9,24 +9,23 @@ declare(strict_types=1);
 namespace Intermedia\Ksef\Apiv2\Models\Components;
 
 use Brick\DateTime\LocalDate;
-/** EuEntityPermissionSubjectPersonDetails - Dane osoby, której dotyczy uprawnienie. */
+/** EuEntityPermissionSubjectPersonDetails - Dane osoby uprawnionej. */
 class EuEntityPermissionSubjectPersonDetails
 {
     /**
-     * Typ danych osoby fizycznej, której dotyczy uprawnienie.
+     * Typ danych uprawnionej osoby fizycznej.
      *
      * | Wartość | Opis |
      * | --- | --- |
-     * | PersonByIdentifier | Osoba fizyczna posługująca się Profilem Zaufanym lub certyfikatem zawierającym identyfikator NIP lub PESEL. |
      * | PersonByFingerprintWithIdentifier | Osoba fizyczna posługująca się certyfikatem niezawierającym identyfikatora NIP ani PESEL, ale mająca NIP lub PESEL. |
      * | PersonByFingerprintWithoutIdentifier | Osoba fizyczna posługująca się certyfikatem niezawierającym identyfikatora NIP ani PESEL i niemająca NIP ani PESEL. |
      *
      *
-     * @var PersonSubjectDetailsType $subjectDetailsType
+     * @var PersonSubjectByFingerprintDetailsType $subjectDetailsType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetailsType')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonSubjectDetailsType')]
-    public PersonSubjectDetailsType $subjectDetailsType;
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonSubjectByFingerprintDetailsType')]
+    public PersonSubjectByFingerprintDetailsType $subjectDetailsType;
 
     /**
      * Imię osoby fizycznej.
@@ -74,7 +73,7 @@ class EuEntityPermissionSubjectPersonDetails
     public ?EuEntityPermissionIdDocument $idDocument = null;
 
     /**
-     * @param  PersonSubjectDetailsType  $subjectDetailsType
+     * @param  PersonSubjectByFingerprintDetailsType  $subjectDetailsType
      * @param  string  $firstName
      * @param  string  $lastName
      * @param  ?EuEntityPermissionPersonIdentifier  $personIdentifier
@@ -82,7 +81,7 @@ class EuEntityPermissionSubjectPersonDetails
      * @param  ?EuEntityPermissionIdDocument  $idDocument
      * @phpstan-pure
      */
-    public function __construct(PersonSubjectDetailsType $subjectDetailsType, string $firstName, string $lastName, ?EuEntityPermissionPersonIdentifier $personIdentifier = null, ?LocalDate $birthDate = null, ?EuEntityPermissionIdDocument $idDocument = null)
+    public function __construct(PersonSubjectByFingerprintDetailsType $subjectDetailsType, string $firstName, string $lastName, ?EuEntityPermissionPersonIdentifier $personIdentifier = null, ?LocalDate $birthDate = null, ?EuEntityPermissionIdDocument $idDocument = null)
     {
         $this->subjectDetailsType = $subjectDetailsType;
         $this->firstName = $firstName;

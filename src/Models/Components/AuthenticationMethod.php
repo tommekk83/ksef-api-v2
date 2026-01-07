@@ -20,7 +20,7 @@ namespace Intermedia\Ksef\Apiv2\Models\Components;
  * | QualifiedSignature | Podpis kwalifikowany. |
  * | QualifiedSeal | Pieczęć kwalifikowana. |
  * | PersonalSignature | Podpis osobisty. |
- * | PeppolSignature | Podpis dostawcy uslug Peppol. |
+ * | PeppolSignature | Podpis dostawcy usług Peppol. |
  *
  */
 enum AuthenticationMethod: string

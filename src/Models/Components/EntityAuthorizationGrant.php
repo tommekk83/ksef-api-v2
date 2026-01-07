@@ -88,7 +88,7 @@ class EntityAuthorizationGrant
     public ?EntityAuthorizationGrantAuthorIdentifier $authorIdentifier = null;
 
     /**
-     * Dane podmiotu, którego dotyczy uprawnienie.
+     * Dane podmiotu uprawnionego.
      *
      * @var ?EntityAuthorizationGrantSubjectEntityDetails $subjectEntityDetails
      */

@@ -41,6 +41,9 @@ class InvoicePackagePart
      * Link jest generowany dynamicznie w momencie odpytania o status operacji eksportu.
      * Nie podlega limitom API i nie wymaga przesyłania tokenu dostępowego przy pobraniu.
      *
+     * Odpowiedź HTTP zawiera dodatkowe nagłówki:
+     * - `x-ms-meta-hash` – zaszyfrowanej części paczki, zakodowany w formacie Base64.
+     *
      * @var string $url
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('url')]

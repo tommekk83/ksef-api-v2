@@ -56,12 +56,12 @@ class QueryCertificatesRequest
      * | Expired | Certyfikat wygasł i nie może zostać użyty do uwierzytelnienia i realizacji operacji w trybie offline. |
      *
      *
-     * @var ?Status $status
+     * @var ?StatusEnum $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\Status|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\StatusEnum|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?Status $status = null;
+    public ?StatusEnum $status = null;
 
     /**
      * Filtruje certyfikaty, które wygasają po podanej dacie.
@@ -76,11 +76,11 @@ class QueryCertificatesRequest
      * @param  ?string  $certificateSerialNumber
      * @param  ?string  $name
      * @param  ?Type  $type
-     * @param  ?Status  $status
+     * @param  ?StatusEnum  $status
      * @param  ?\DateTime  $expiresAfter
      * @phpstan-pure
      */
-    public function __construct(?string $certificateSerialNumber = null, ?string $name = null, ?Type $type = null, ?Status $status = null, ?\DateTime $expiresAfter = null)
+    public function __construct(?string $certificateSerialNumber = null, ?string $name = null, ?Type $type = null, ?StatusEnum $status = null, ?\DateTime $expiresAfter = null)
     {
         $this->certificateSerialNumber = $certificateSerialNumber;
         $this->name = $name;
