@@ -9,6 +9,17 @@ declare(strict_types=1);
 namespace Intermedia\Ksef\Apiv2\Models\Components;
 
 
+/**
+ * InvoiceMetadataThirdSubjectIdentifier - Identyfikator podmiotu trzeciego.
+ *
+ * | Type | Value |
+ * | --- | --- |
+ * | Nip | 10 cyfrowy numer NIP |
+ * | InternalId | Identyfikator wewnętrzny, składający się z numeru NIP i 5 cyfr |
+ * | VatUe | Identyfikator VAT UE podmiotu unijnego |
+ * | Other | Inny identyfikator |
+ * | None  | Brak identyfikatora podmiotu trzeciego |
+ */
 class InvoiceMetadataThirdSubjectIdentifier
 {
     /**
@@ -23,7 +34,7 @@ class InvoiceMetadataThirdSubjectIdentifier
      * | None | Brak identyfikatora podmiotu trzeciego |
      *
      *
-     * @var ThirdSubjectIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\ThirdSubjectIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\ThirdSubjectIdentifierType')]
@@ -39,7 +50,7 @@ class InvoiceMetadataThirdSubjectIdentifier
     public ?string $value = null;
 
     /**
-     * @param  ThirdSubjectIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\ThirdSubjectIdentifierType  $type
      * @param  ?string  $value
      * @phpstan-pure
      */

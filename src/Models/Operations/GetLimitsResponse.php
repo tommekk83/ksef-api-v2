@@ -42,7 +42,7 @@ class GetLimitsResponse
     /**
      * OK
      *
-     * @var ?Components\CertificateLimitsResponse $certificateLimitsResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\CertificateLimitsResponse $certificateLimitsResponse
      */
     public ?Components\CertificateLimitsResponse $certificateLimitsResponse = null;
 
@@ -51,7 +51,7 @@ class GetLimitsResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\CertificateLimitsResponse  $certificateLimitsResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\CertificateLimitsResponse  $certificateLimitsResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\CertificateLimitsResponse $certificateLimitsResponse = null, ?array $headers = [])

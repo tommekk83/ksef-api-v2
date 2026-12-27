@@ -14,7 +14,7 @@ class QueryTokensResponse
     /**
      * Lista tokenów uwierzytelniających.
      *
-     * @var array<QueryTokensResponseItem> $tokens
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\QueryTokensResponseItem> $tokens
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('tokens')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\QueryTokensResponseItem>')]
@@ -30,7 +30,7 @@ class QueryTokensResponse
     public ?string $continuationToken = null;
 
     /**
-     * @param  array<QueryTokensResponseItem>  $tokens
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\QueryTokensResponseItem>  $tokens
      * @param  ?string  $continuationToken
      * @phpstan-pure
      */

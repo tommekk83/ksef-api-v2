@@ -22,7 +22,7 @@ class AuthenticationInitResponse
     /**
      * Token operacji uwierzytelnienia.
      *
-     * @var AuthenticationToken $authenticationToken
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\AuthenticationToken $authenticationToken
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authenticationToken')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationToken')]
@@ -30,7 +30,7 @@ class AuthenticationInitResponse
 
     /**
      * @param  string  $referenceNumber
-     * @param  AuthenticationToken  $authenticationToken
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\AuthenticationToken  $authenticationToken
      * @phpstan-pure
      */
     public function __construct(string $referenceNumber, AuthenticationToken $authenticationToken)

@@ -14,7 +14,7 @@ class EntityRole
     /**
      * Typ roli - powiązania z podmiotem nadrzędnym.
      *
-     * @var EntityRoleType $role
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EntityRoleType $role
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('role')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EntityRoleType')]
@@ -43,7 +43,7 @@ class EntityRole
      * | --- | --- |
      * | Nip | 10 cyfrowy numer NIP |
      *
-     * @var ?ParentEntityIdentifier $parentEntityIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\ParentEntityIdentifier $parentEntityIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('parentEntityIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\ParentEntityIdentifier|null')]
@@ -51,10 +51,10 @@ class EntityRole
     public ?ParentEntityIdentifier $parentEntityIdentifier = null;
 
     /**
-     * @param  EntityRoleType  $role
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EntityRoleType  $role
      * @param  string  $description
      * @param  \DateTime  $startDate
-     * @param  ?ParentEntityIdentifier  $parentEntityIdentifier
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\ParentEntityIdentifier  $parentEntityIdentifier
      * @phpstan-pure
      */
     public function __construct(EntityRoleType $role, string $description, \DateTime $startDate, ?ParentEntityIdentifier $parentEntityIdentifier = null)

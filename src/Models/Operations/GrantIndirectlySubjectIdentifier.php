@@ -23,7 +23,7 @@ class GrantIndirectlySubjectIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var Components\IndirectPermissionsSubjectIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\IndirectPermissionsSubjectIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\IndirectPermissionsSubjectIdentifierType')]
@@ -38,7 +38,7 @@ class GrantIndirectlySubjectIdentifier
     public string $value;
 
     /**
-     * @param  Components\IndirectPermissionsSubjectIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\IndirectPermissionsSubjectIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

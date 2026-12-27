@@ -22,7 +22,7 @@ class PersonalPermissionSubjectPersonDetails
      * | PersonByFingerprintWithoutIdentifier | Osoba fizyczna posługująca się certyfikatem niezawierającym identyfikatora NIP ani PESEL i niemająca NIP ani PESEL. |
      *
      *
-     * @var PersonSubjectDetailsType $subjectDetailsType
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\PersonSubjectDetailsType $subjectDetailsType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetailsType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonSubjectDetailsType')]
@@ -47,7 +47,7 @@ class PersonalPermissionSubjectPersonDetails
     /**
      * Identyfikator osoby fizycznej.
      *
-     * @var ?PersonalPermissionPersonIdentifier $personIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionPersonIdentifier $personIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('personIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionPersonIdentifier|null')]
@@ -66,7 +66,7 @@ class PersonalPermissionSubjectPersonDetails
     /**
      * Dane dokumentu tożsamości osoby fizycznej.
      *
-     * @var ?PersonalPermissionIdDocument $idDocument
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionIdDocument $idDocument
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('idDocument')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionIdDocument|null')]
@@ -74,12 +74,12 @@ class PersonalPermissionSubjectPersonDetails
     public ?PersonalPermissionIdDocument $idDocument = null;
 
     /**
-     * @param  PersonSubjectDetailsType  $subjectDetailsType
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\PersonSubjectDetailsType  $subjectDetailsType
      * @param  string  $firstName
      * @param  string  $lastName
-     * @param  ?PersonalPermissionPersonIdentifier  $personIdentifier
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionPersonIdentifier  $personIdentifier
      * @param  ?LocalDate  $birthDate
-     * @param  ?PersonalPermissionIdDocument  $idDocument
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionIdDocument  $idDocument
      * @phpstan-pure
      */
     public function __construct(PersonSubjectDetailsType $subjectDetailsType, string $firstName, string $lastName, ?PersonalPermissionPersonIdentifier $personIdentifier = null, ?LocalDate $birthDate = null, ?PersonalPermissionIdDocument $idDocument = null)

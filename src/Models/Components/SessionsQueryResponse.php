@@ -14,7 +14,7 @@ class SessionsQueryResponse
     /**
      * Lista sesji.
      *
-     * @var array<SessionsQueryResponseItem> $sessions
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\SessionsQueryResponseItem> $sessions
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('sessions')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\SessionsQueryResponseItem>')]
@@ -30,7 +30,7 @@ class SessionsQueryResponse
     public ?string $continuationToken = null;
 
     /**
-     * @param  array<SessionsQueryResponseItem>  $sessions
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\SessionsQueryResponseItem>  $sessions
      * @param  ?string  $continuationToken
      * @phpstan-pure
      */

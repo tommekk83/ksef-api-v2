@@ -14,7 +14,7 @@ class GetSubordinateEntitiesRolesRequest
 {
     /**
      *
-     * @var ?Components\SubordinateEntityRolesQueryRequest $subordinateEntityRolesQueryRequest
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\SubordinateEntityRolesQueryRequest $subordinateEntityRolesQueryRequest
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
     public ?Components\SubordinateEntityRolesQueryRequest $subordinateEntityRolesQueryRequest = null;
@@ -38,7 +38,7 @@ class GetSubordinateEntitiesRolesRequest
     /**
      * @param  ?int  $pageOffset
      * @param  ?int  $pageSize
-     * @param  ?Components\SubordinateEntityRolesQueryRequest  $subordinateEntityRolesQueryRequest
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\SubordinateEntityRolesQueryRequest  $subordinateEntityRolesQueryRequest
      * @phpstan-pure
      */
     public function __construct(?Components\SubordinateEntityRolesQueryRequest $subordinateEntityRolesQueryRequest = null, ?int $pageOffset = 0, ?int $pageSize = 10)

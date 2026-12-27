@@ -21,7 +21,7 @@ class GetSessionListRequest
      * | Batch | Wysyłka wsadowa (paczka faktur). |
      *
      *
-     * @var Components\SessionType $sessionType
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\SessionType $sessionType
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=sessionType')]
     public Components\SessionType $sessionType;
@@ -93,7 +93,7 @@ class GetSessionListRequest
      * | Cancelled | Sesja anulowania.            Został przekroczony czas na wysyłkę w sesji wsadowej, lub nie przesłano żadnych faktur w sesji interaktywnej. |
      *
      *
-     * @var ?array<Components\CommonSessionStatus> $statuses
+     * @var ?array<\Intermedia\Ksef\Apiv2\Models\Components\CommonSessionStatus> $statuses
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=statuses')]
     public ?array $statuses = null;
@@ -115,7 +115,7 @@ class GetSessionListRequest
     public ?int $pageSize = null;
 
     /**
-     * @param  Components\SessionType  $sessionType
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\SessionType  $sessionType
      * @param  ?int  $pageSize
      * @param  ?string  $referenceNumber
      * @param  ?\DateTime  $dateCreatedFrom
@@ -124,7 +124,7 @@ class GetSessionListRequest
      * @param  ?\DateTime  $dateClosedTo
      * @param  ?\DateTime  $dateModifiedFrom
      * @param  ?\DateTime  $dateModifiedTo
-     * @param  ?array<Components\CommonSessionStatus>  $statuses
+     * @param  ?array<\Intermedia\Ksef\Apiv2\Models\Components\CommonSessionStatus>  $statuses
      * @param  ?string  $xContinuationToken
      * @phpstan-pure
      */

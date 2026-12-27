@@ -4,6 +4,7 @@ Identyfikator kontekstu podmiotu, który nadał uprawnienia do obsługi faktur.
 | Type | Value |
 | --- | --- |
 | Nip | 10 cyfrowy numer NIP |
+| InternalId | Dwuczłonowy identyfikator składający się z numeru NIP i 5 cyfr: `{nip}-{5_cyfr}` |
 
 
 ## Fields

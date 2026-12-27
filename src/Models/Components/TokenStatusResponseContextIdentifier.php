@@ -23,7 +23,7 @@ class TokenStatusResponseContextIdentifier
      * | PeppolId | Identyfikator dostawcy usług Peppol. |
      *
      *
-     * @var TokenContextIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\TokenContextIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\TokenContextIdentifierType')]
@@ -38,7 +38,7 @@ class TokenStatusResponseContextIdentifier
     public string $value;
 
     /**
-     * @param  TokenContextIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\TokenContextIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

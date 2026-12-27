@@ -15,7 +15,7 @@ class AuthorizationPolicy
     /**
      * Lista dozwolonych adresów IP.
      *
-     * @var ?AllowedIps $allowedIps
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\AllowedIps $allowedIps
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('allowedIps')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\AllowedIps|null')]
@@ -23,7 +23,7 @@ class AuthorizationPolicy
     public ?AllowedIps $allowedIps = null;
 
     /**
-     * @param  ?AllowedIps  $allowedIps
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\AllowedIps  $allowedIps
      * @phpstan-pure
      */
     public function __construct(?AllowedIps $allowedIps = null)

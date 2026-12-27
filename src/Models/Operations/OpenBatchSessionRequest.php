@@ -16,12 +16,13 @@ class OpenBatchSessionRequest
      *
      *
      * Obsługiwane schematy:
-     * | SystemCode | SchemaVersion | Value |
-     * | --- | --- | --- |
-     * | [FA (3)](https://github.com/CIRFMF/ksef-docs/blob/main/faktury/schemy/FA/schemat_FA(3)_v1-0E.xsd) | 1-0E | FA |
+     * | SystemCode | SchemaVersion | Value | ValidFrom | ValidTo |
+     * | --- | --- | --- | --- | --- |
+     * | [FA (3)](https://github.com/CIRFMF/ksef-api/blob/main/faktury/schemy/FA/schemat_FA(3)_v1-0E.xsd) | 1-0E | FA |  |  |
+     * | [FA_RR (1)](https://github.com/CIRFMF/ksef-api/blob/main/faktury/schemy/RR/schemat_FA_RR(1)_v1-1E.xsd) | 1-1E | FA_RR | 01.04.2026 |  |
      *
      *
-     * @var OpenBatchSessionFormCode $formCode
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\OpenBatchSessionFormCode $formCode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('formCode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\OpenBatchSessionFormCode')]
@@ -30,7 +31,7 @@ class OpenBatchSessionRequest
     /**
      * Informacje o przesyłanej paczce faktur.
      *
-     * @var BatchFile $batchFile
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\BatchFile $batchFile
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('batchFile')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\BatchFile')]
@@ -39,7 +40,7 @@ class OpenBatchSessionRequest
     /**
      * Symetryczny klucz szyfrujący plik paczki, zaszyfrowany kluczem publicznym Ministerstwa Finansów.
      *
-     * @var OpenBatchSessionEncryption $encryption
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\OpenBatchSessionEncryption $encryption
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('encryption')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\OpenBatchSessionEncryption')]
@@ -55,9 +56,9 @@ class OpenBatchSessionRequest
     public ?bool $offlineMode = null;
 
     /**
-     * @param  OpenBatchSessionFormCode  $formCode
-     * @param  BatchFile  $batchFile
-     * @param  OpenBatchSessionEncryption  $encryption
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\OpenBatchSessionFormCode  $formCode
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\BatchFile  $batchFile
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\OpenBatchSessionEncryption  $encryption
      * @param  ?bool  $offlineMode
      * @phpstan-pure
      */

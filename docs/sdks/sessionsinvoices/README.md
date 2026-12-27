@@ -15,7 +15,11 @@
 
 Zwraca listę faktur przesłanych w sesji wraz z ich statusami, oraz informacje na temat ilości poprawnie i niepoprawnie przetworzonych faktur.
 
-**Wymagane uprawnienia**: `InvoiceWrite`, `Introspection`, `PefInvoiceWrite`, `EnforcementOperations`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane jedno z uprawnień**: `InvoiceWrite`, `Introspection`, `PefInvoiceWrite`, `EnforcementOperations`.
 
 ### Example Usage
 
@@ -60,17 +64,25 @@ if ($response->sessionInvoicesResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getStatus
 
 Zwraca fakturę przesłaną w sesji wraz ze statusem.
 
-**Wymagane uprawnienia**: `InvoiceWrite`, `Introspection`, `PefInvoiceWrite`, `EnforcementOperations`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane jedno z uprawnień**: `InvoiceWrite`, `Introspection`, `PefInvoiceWrite`, `EnforcementOperations`.
 
 ### Example Usage
 
@@ -114,17 +126,25 @@ if ($response->sessionInvoiceStatusResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getFailed
 
 Zwraca listę niepoprawnie przetworzonych faktur przesłanych w sesji wraz z ich statusami.
 
-**Wymagane uprawnienia**: `InvoiceWrite`, `Introspection`, `PefInvoiceWrite`, `EnforcementOperations`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane jedno z uprawnień**: `InvoiceWrite`, `Introspection`, `PefInvoiceWrite`, `EnforcementOperations`.
 
 ### Example Usage
 
@@ -169,17 +189,28 @@ if ($response->sessionInvoicesResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getInvoiceUpoByKsefNumber
 
-Zwraca UPO faktury przesłanego w sesji na podstawie jego numeru KSeF.
+Zwraca UPO faktury przesłanej w sesji na podstawie jej numeru KSeF.
+> Więcej informacji:
+> - Schemat UPO:
+>   - [upo v4.3](https://github.com/CIRFMF/ksef-api/blob/main/faktury/upo/schemy/upo-v4-3.xsd)
 
-**Wymagane uprawnienia**: `InvoiceWrite`, `Introspection`, `PefInvoiceWrite`, `EnforcementOperations`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane jedno z uprawnień**: `InvoiceWrite`, `Introspection`, `PefInvoiceWrite`, `EnforcementOperations`.
 
 ### Example Usage
 
@@ -223,17 +254,28 @@ if ($response->res !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getUpo
 
-Zwraca UPO faktury przesłanego w sesji na podstawie jego numeru KSeF.
+Zwraca UPO faktury przesłanej w sesji na podstawie jej numeru referencyjnego.
+> Więcej informacji:
+> - Schemat UPO:
+>   - [upo v4.3](https://github.com/CIRFMF/ksef-api/blob/main/faktury/upo/schemy/upo-v4-3.xsd)
 
-**Wymagane uprawnienia**: `InvoiceWrite`, `Introspection`, `PefInvoiceWrite`, `EnforcementOperations`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane jedno z uprawnień**: `InvoiceWrite`, `Introspection`, `PefInvoiceWrite`, `EnforcementOperations`.
 
 ### Example Usage
 
@@ -277,20 +319,28 @@ if ($response->res !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## sendOnline
 
 Przyjmuje zaszyfrowaną fakturę oraz jej metadane i rozpoczyna jej przetwarzanie.
 
 > Więcej informacji:
-> - [Wysłanie faktury](https://github.com/CIRFMF/ksef-docs/blob/main/sesja-interaktywna.md#2-wys%C5%82anie-faktury)
+> - [Wysłanie faktury](https://github.com/CIRFMF/ksef-api/blob/main/sesja-interaktywna.md#2-wys%C5%82anie-faktury)
 
-**Wymagane uprawnienia**: `InvoiceWrite`, `PefInvoiceWrite`, `EnforcementOperations`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane jedno z uprawnień**: `InvoiceWrite`, `PefInvoiceWrite`, `EnforcementOperations`.
 
 ### Example Usage
 
@@ -341,8 +391,12 @@ if ($response->sendInvoiceResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |

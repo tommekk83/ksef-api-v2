@@ -23,7 +23,7 @@ class EntityAuthorizationGrantAuthorIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var EntityAuthorizationsAuthorIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationsAuthorIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationsAuthorIdentifierType')]
@@ -38,7 +38,7 @@ class EntityAuthorizationGrantAuthorIdentifier
     public string $value;
 
     /**
-     * @param  EntityAuthorizationsAuthorIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationsAuthorIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

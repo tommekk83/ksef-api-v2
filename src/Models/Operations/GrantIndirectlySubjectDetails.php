@@ -22,7 +22,7 @@ class GrantIndirectlySubjectDetails
      * | PersonByFingerprintWithoutIdentifier | Osoba fizyczna posługująca się certyfikatem niezawierającym identyfikatora NIP ani PESEL i niemająca NIP ani PESEL. |
      *
      *
-     * @var Components\PersonPermissionSubjectDetailsType $subjectDetailsType
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionSubjectDetailsType $subjectDetailsType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetailsType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionSubjectDetailsType')]
@@ -33,7 +33,7 @@ class GrantIndirectlySubjectDetails
      *
      * *Wymagane, gdy subjectDetailsType = PersonByIdentifier.*
      *
-     * @var ?GrantIndirectlyPersonById $personById
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlyPersonById $personById
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('personById')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlyPersonById|null')]
@@ -45,7 +45,7 @@ class GrantIndirectlySubjectDetails
      *
      * *Wymagane, gdy subjectDetailsType = PersonByFingerprintWithIdentifier.*
      *
-     * @var ?GrantIndirectlyPersonByFpWithId $personByFpWithId
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlyPersonByFpWithId $personByFpWithId
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('personByFpWithId')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlyPersonByFpWithId|null')]
@@ -57,7 +57,7 @@ class GrantIndirectlySubjectDetails
      *
      * *Wymagane, gdy subjectDetailsType = PersonByFingerprintWithoutIdentifier.*
      *
-     * @var ?GrantIndirectlyPersonByFpNoId $personByFpNoId
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlyPersonByFpNoId $personByFpNoId
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('personByFpNoId')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlyPersonByFpNoId|null')]
@@ -65,10 +65,10 @@ class GrantIndirectlySubjectDetails
     public ?GrantIndirectlyPersonByFpNoId $personByFpNoId = null;
 
     /**
-     * @param  Components\PersonPermissionSubjectDetailsType  $subjectDetailsType
-     * @param  ?GrantIndirectlyPersonById  $personById
-     * @param  ?GrantIndirectlyPersonByFpWithId  $personByFpWithId
-     * @param  ?GrantIndirectlyPersonByFpNoId  $personByFpNoId
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionSubjectDetailsType  $subjectDetailsType
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlyPersonById  $personById
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlyPersonByFpWithId  $personByFpWithId
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlyPersonByFpNoId  $personByFpNoId
      * @phpstan-pure
      */
     public function __construct(Components\PersonPermissionSubjectDetailsType $subjectDetailsType, ?GrantIndirectlyPersonById $personById = null, ?GrantIndirectlyPersonByFpWithId $personByFpWithId = null, ?GrantIndirectlyPersonByFpNoId $personByFpNoId = null)

@@ -20,7 +20,7 @@ class GrantIndirectlyRequest
      * | Pesel | 11 cyfrowy numer PESEL |
      * | Fingerprint | Odcisk palca certyfikatu |
      *
-     * @var GrantIndirectlySubjectIdentifier $subjectIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlySubjectIdentifier $subjectIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlySubjectIdentifier')]
@@ -29,7 +29,7 @@ class GrantIndirectlyRequest
     /**
      * Lista nadawanych uprawnień. Każda wartość może wystąpić tylko raz.
      *
-     * @var array<Components\IndirectPermissionType> $permissions
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\IndirectPermissionType> $permissions
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissions')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\IndirectPermissionType>')]
@@ -46,7 +46,7 @@ class GrantIndirectlyRequest
     /**
      * Dane podmiotu, któremu nadawane są uprawnienia.
      *
-     * @var GrantIndirectlySubjectDetails $subjectDetails
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlySubjectDetails $subjectDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetails')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlySubjectDetails')]
@@ -61,7 +61,7 @@ class GrantIndirectlyRequest
      * | AllPartners | Identyfikator oznaczający, że uprawnienie nadane w sposób pośredni jest typu generalnego |
      * | InternalId | Dwuczłonowy identyfikator składający się z numeru NIP i 5 cyfr: `{nip}-{5_cyfr}` |
      *
-     * @var ?GrantIndirectlyTargetIdentifier $targetIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlyTargetIdentifier $targetIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('targetIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlyTargetIdentifier|null')]
@@ -69,11 +69,11 @@ class GrantIndirectlyRequest
     public ?GrantIndirectlyTargetIdentifier $targetIdentifier = null;
 
     /**
-     * @param  GrantIndirectlySubjectIdentifier  $subjectIdentifier
-     * @param  array<Components\IndirectPermissionType>  $permissions
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlySubjectIdentifier  $subjectIdentifier
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\IndirectPermissionType>  $permissions
      * @param  string  $description
-     * @param  GrantIndirectlySubjectDetails  $subjectDetails
-     * @param  ?GrantIndirectlyTargetIdentifier  $targetIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlySubjectDetails  $subjectDetails
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlyTargetIdentifier  $targetIdentifier
      * @phpstan-pure
      */
     public function __construct(GrantIndirectlySubjectIdentifier $subjectIdentifier, array $permissions, string $description, GrantIndirectlySubjectDetails $subjectDetails, ?GrantIndirectlyTargetIdentifier $targetIdentifier = null)

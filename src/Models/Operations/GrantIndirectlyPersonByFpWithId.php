@@ -35,7 +35,7 @@ class GrantIndirectlyPersonByFpWithId
     /**
      * Identyfikator osoby fizycznej.
      *
-     * @var GrantIndirectlyIdentifier $identifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlyIdentifier $identifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('identifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlyIdentifier')]
@@ -44,7 +44,7 @@ class GrantIndirectlyPersonByFpWithId
     /**
      * @param  string  $firstName
      * @param  string  $lastName
-     * @param  GrantIndirectlyIdentifier  $identifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantIndirectlyIdentifier  $identifier
      * @phpstan-pure
      */
     public function __construct(string $firstName, string $lastName, GrantIndirectlyIdentifier $identifier)

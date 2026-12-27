@@ -42,7 +42,7 @@ class GetSessionListResponse
     /**
      * OK
      *
-     * @var ?Components\SessionsQueryResponse $sessionsQueryResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\SessionsQueryResponse $sessionsQueryResponse
      */
     public ?Components\SessionsQueryResponse $sessionsQueryResponse = null;
 
@@ -51,7 +51,7 @@ class GetSessionListResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\SessionsQueryResponse  $sessionsQueryResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\SessionsQueryResponse  $sessionsQueryResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\SessionsQueryResponse $sessionsQueryResponse = null, ?array $headers = [])

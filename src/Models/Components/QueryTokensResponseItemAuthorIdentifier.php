@@ -22,7 +22,7 @@ class QueryTokensResponseItemAuthorIdentifier
      * | Fingerprint | Odcisk palca certyfikatu. |
      *
      *
-     * @var TokenAuthorIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\TokenAuthorIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\TokenAuthorIdentifierType')]
@@ -37,7 +37,7 @@ class QueryTokensResponseItemAuthorIdentifier
     public string $value;
 
     /**
-     * @param  TokenAuthorIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\TokenAuthorIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

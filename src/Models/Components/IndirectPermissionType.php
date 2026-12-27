@@ -13,4 +13,5 @@ enum IndirectPermissionType: string
 {
     case InvoiceRead = 'InvoiceRead';
     case InvoiceWrite = 'InvoiceWrite';
+    case CollectiveIdentifierManage = 'CollectiveIdentifierManage';
 }

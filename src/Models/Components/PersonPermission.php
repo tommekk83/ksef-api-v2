@@ -28,7 +28,7 @@ class PersonPermission
      * | Pesel | 11 cyfrowy numer PESEL |
      * | Fingerprint | Odcisk palca certyfikatu |
      *
-     * @var PersonPermissionAuthorizedIdentifier $authorizedIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionAuthorizedIdentifier $authorizedIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorizedIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionAuthorizedIdentifier')]
@@ -44,7 +44,7 @@ class PersonPermission
      * | Fingerprint | Odcisk palca certyfikatu |
      * | System | Identyfikator systemowy KSeF |
      *
-     * @var PersonPermissionAuthorIdentifier $authorIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionAuthorIdentifier $authorIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionAuthorIdentifier')]
@@ -53,7 +53,7 @@ class PersonPermission
     /**
      * Rodzaj uprawnienia.
      *
-     * @var PersonPermissionScope $permissionScope
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionScope $permissionScope
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissionScope')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionScope')]
@@ -70,7 +70,7 @@ class PersonPermission
     /**
      * Stan uprawnienia.
      *
-     * @var PermissionState $permissionState
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\PermissionState $permissionState
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissionState')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PermissionState')]
@@ -100,7 +100,7 @@ class PersonPermission
      * | Nip | 10 cyfrowy numer NIP |
      * | InternalId | Dwuczłonowy identyfikator składający się z numeru NIP i 5 cyfr: `{nip}-{5_cyfr}` |
      *
-     * @var ?PersonPermissionContextIdentifier $contextIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionContextIdentifier $contextIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('contextIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionContextIdentifier|null')]
@@ -116,7 +116,7 @@ class PersonPermission
      * | AllPartners | Identyfikator oznaczający, że uprawnienie nadane w sposób pośredni jest typu generalnego |
      * | InternalId | Dwuczłonowy identyfikator składający się z numeru NIP i 5 cyfr: `{nip}-{5_cyfr}` |
      *
-     * @var ?PersonPermissionTargetIdentifier $targetIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionTargetIdentifier $targetIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('targetIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionTargetIdentifier|null')]
@@ -126,7 +126,7 @@ class PersonPermission
     /**
      * Dane osoby uprawnionej.
      *
-     * @var ?PersonPermissionSubjectPersonDetails $subjectPersonDetails
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionSubjectPersonDetails $subjectPersonDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectPersonDetails')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionSubjectPersonDetails|null')]
@@ -136,7 +136,7 @@ class PersonPermission
     /**
      * Dane podmiotu uprawnionego.
      *
-     * @var ?PersonPermissionSubjectEntityDetails $subjectEntityDetails
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionSubjectEntityDetails $subjectEntityDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectEntityDetails')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionSubjectEntityDetails|null')]
@@ -145,17 +145,17 @@ class PersonPermission
 
     /**
      * @param  string  $id
-     * @param  PersonPermissionAuthorizedIdentifier  $authorizedIdentifier
-     * @param  PersonPermissionAuthorIdentifier  $authorIdentifier
-     * @param  PersonPermissionScope  $permissionScope
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionAuthorizedIdentifier  $authorizedIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionAuthorIdentifier  $authorIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionScope  $permissionScope
      * @param  string  $description
-     * @param  PermissionState  $permissionState
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\PermissionState  $permissionState
      * @param  \DateTime  $startDate
      * @param  bool  $canDelegate
-     * @param  ?PersonPermissionContextIdentifier  $contextIdentifier
-     * @param  ?PersonPermissionTargetIdentifier  $targetIdentifier
-     * @param  ?PersonPermissionSubjectPersonDetails  $subjectPersonDetails
-     * @param  ?PersonPermissionSubjectEntityDetails  $subjectEntityDetails
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionContextIdentifier  $contextIdentifier
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionTargetIdentifier  $targetIdentifier
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionSubjectPersonDetails  $subjectPersonDetails
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionSubjectEntityDetails  $subjectEntityDetails
      * @phpstan-pure
      */
     public function __construct(string $id, PersonPermissionAuthorizedIdentifier $authorizedIdentifier, PersonPermissionAuthorIdentifier $authorIdentifier, PersonPermissionScope $permissionScope, string $description, PermissionState $permissionState, \DateTime $startDate, bool $canDelegate, ?PersonPermissionContextIdentifier $contextIdentifier = null, ?PersonPermissionTargetIdentifier $targetIdentifier = null, ?PersonPermissionSubjectPersonDetails $subjectPersonDetails = null, ?PersonPermissionSubjectEntityDetails $subjectEntityDetails = null)

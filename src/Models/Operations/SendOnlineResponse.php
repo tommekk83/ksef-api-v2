@@ -42,7 +42,7 @@ class SendOnlineResponse
     /**
      * Accepted
      *
-     * @var ?Components\SendInvoiceResponse $sendInvoiceResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\SendInvoiceResponse $sendInvoiceResponse
      */
     public ?Components\SendInvoiceResponse $sendInvoiceResponse = null;
 
@@ -51,7 +51,7 @@ class SendOnlineResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\SendInvoiceResponse  $sendInvoiceResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\SendInvoiceResponse  $sendInvoiceResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\SendInvoiceResponse $sendInvoiceResponse = null, ?array $headers = [])

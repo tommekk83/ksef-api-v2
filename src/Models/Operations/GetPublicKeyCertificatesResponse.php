@@ -42,7 +42,7 @@ class GetPublicKeyCertificatesResponse
     /**
      * OK
      *
-     * @var ?array<Components\PublicKeyCertificate> $publicKeyCertificates
+     * @var ?array<\Intermedia\Ksef\Apiv2\Models\Components\PublicKeyCertificate> $publicKeyCertificates
      */
     public ?array $publicKeyCertificates = null;
 
@@ -51,7 +51,7 @@ class GetPublicKeyCertificatesResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?array<Components\PublicKeyCertificate>  $publicKeyCertificates
+     * @param  ?array<\Intermedia\Ksef\Apiv2\Models\Components\PublicKeyCertificate>  $publicKeyCertificates
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?array $publicKeyCertificates = null, ?array $headers = [])

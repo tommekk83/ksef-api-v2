@@ -21,7 +21,7 @@ class SubordinateEntityRoleSubordinateEntityIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var SubordinateRoleSubordinateEntityIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\SubordinateRoleSubordinateEntityIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SubordinateRoleSubordinateEntityIdentifierType')]
@@ -36,7 +36,7 @@ class SubordinateEntityRoleSubordinateEntityIdentifier
     public string $value;
 
     /**
-     * @param  SubordinateRoleSubordinateEntityIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\SubordinateRoleSubordinateEntityIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

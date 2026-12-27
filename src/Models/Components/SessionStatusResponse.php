@@ -42,7 +42,7 @@ class SessionStatusResponse
      * | 445 | Błąd weryfikacji, brak poprawnych faktur | - |
      * | * | description missing | - |
      *
-     * @var StatusInfo $status
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\StatusInfo $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\StatusInfo')]
@@ -76,7 +76,7 @@ class SessionStatusResponse
     /**
      * Informacja o UPO sesyjnym, zwracana gdy sesja została zamknięta i UPO zostało wygenerowane.
      *
-     * @var ?Upo $upo
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\Upo $upo
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('upo')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\Upo|null')]
@@ -111,11 +111,11 @@ class SessionStatusResponse
     public ?int $failedInvoiceCount = null;
 
     /**
-     * @param  StatusInfo  $status
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\StatusInfo  $status
      * @param  \DateTime  $dateCreated
      * @param  \DateTime  $dateUpdated
      * @param  ?\DateTime  $validUntil
-     * @param  ?Upo  $upo
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\Upo  $upo
      * @param  ?int  $invoiceCount
      * @param  ?int  $successfulInvoiceCount
      * @param  ?int  $failedInvoiceCount

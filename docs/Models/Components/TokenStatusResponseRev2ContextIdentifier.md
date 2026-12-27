@@ -1,0 +1,11 @@
+# TokenStatusResponseRev2ContextIdentifier
+
+Identyfikator kontekstu, w którym został wygenerowany token i do którego daje dostęp.
+
+
+## Fields
+
+| Field                                                                                                                              | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `type`                                                                                                                             | [Components\TokenStatusResponseRev2ContextIdentifierType](../../Models/Components/TokenStatusResponseRev2ContextIdentifierType.md) | :heavy_check_mark:                                                                                                                 | Informacje o typie identyfikatora.                                                                                                 |
+| `value`                                                                                                                            | *string*                                                                                                                           | :heavy_check_mark:                                                                                                                 | Wartość identyfikatora.                                                                                                            |

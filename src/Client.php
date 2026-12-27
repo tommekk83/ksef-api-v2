@@ -11,24 +11,21 @@ namespace Intermedia\Ksef\Apiv2;
 
 
 /**
- * Client - KSeF API TR: **Wersja API:** 2.0.0 (build 2.0.0-tr-20251229.1+4e064b0f8497598eeb393ab74ab9a5ada61f64a5)<br>
+ * Client - KSeF API PR: **Wersja API:** 2.11.1 (build 2.11.1-pr-20261222.1+6d9b07b5a0e02448dc5beb5135f1718ae1c6b038)<br>
  *
  * **Klucze publiczne** Ministerstwa Finansów (dla danego środowiska): [Pobierz klucze](#tag/Certyfikaty-klucza-publicznego)<br>
- * **Historia zmian:** [Changelog](https://github.com/CIRFMF/ksef-docs/blob/main/api-changelog.md)<br>
- * **Rozszerzona dokumentacja API:** [ksef-docs](https://github.com/CIRFMF/ksef-docs/tree/main)
+ * **Limity żądań API:** [Limity i ograniczenia](#tag/Limity-i-ograniczenia)<br>
+ * **Historia zmian:** [Changelog](https://github.com/CIRFMF/ksef-api/blob/main/api-changelog.md)<br>
+ * **Rozszerzona dokumentacja API:** [ksef-docs](https://github.com/CIRFMF/ksef-api/tree/main)
  *
- * **Adres serwera API:**
- * - Środowisko DEMO: `https://api-demo.ksef.mf.gov.pl/v2`
- * - [deprecated] Środowisko DEMO: `https://ksef-demo.mf.gov.pl/api/v2`
+ * **Adres serwera API:** `https://api.ksef.mf.gov.pl/v2`
  *
  */
 class Client
 {
     public const SERVERS = [
-        /** Środowisko DEMO */
-        'https://api-demo.ksef.mf.gov.pl/v2',
-        /** [deprecated] Środowisko DEMO */
-        'https://ksef-demo.mf.gov.pl/api/v2',
+        /** Środowisko PRODUKCYJNE */
+        'https://api.ksef.mf.gov.pl/v2',
     ];
 
     public Auth $auth;
@@ -36,6 +33,10 @@ class Client
     public Certificates $certificates;
 
     public Security $security;
+
+    public InternalIds $internalIds;
+
+    public CollectiveIdentifiers $collectiveIdentifiers;
 
     public Limits $limits;
 
@@ -68,6 +69,8 @@ class Client
         $this->auth = new Auth($this->sdkConfiguration);
         $this->certificates = new Certificates($this->sdkConfiguration);
         $this->security = new Security($this->sdkConfiguration);
+        $this->internalIds = new InternalIds($this->sdkConfiguration);
+        $this->collectiveIdentifiers = new CollectiveIdentifiers($this->sdkConfiguration);
         $this->limits = new Limits($this->sdkConfiguration);
         $this->permissions = new Permissions($this->sdkConfiguration);
         $this->invoices = new Invoices($this->sdkConfiguration);

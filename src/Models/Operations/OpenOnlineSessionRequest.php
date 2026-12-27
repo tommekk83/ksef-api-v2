@@ -16,14 +16,15 @@ class OpenOnlineSessionRequest
      *
      *
      * Obsługiwane schematy:
-     * | SystemCode | SchemaVersion | Value |
-     * | --- | --- | --- |
-     * | [FA (3)](https://github.com/CIRFMF/ksef-docs/blob/main/faktury/schemy/FA/schemat_FA(3)_v1-0E.xsd) | 1-0E | FA |
-     * | [PEF (3)](https://github.com/CIRFMF/ksef-docs/blob/main/faktury/schemy/PEF/Schemat_PEF(3)_v2-1.xsd) | 2-1 | PEF |
-     * | [PEF_KOR (3)](https://github.com/CIRFMF/ksef-docs/blob/main/faktury/schemy/PEF/Schemat_PEF_KOR(3)_v2-1.xsd) | 2-1 | PEF |
+     * | SystemCode | SchemaVersion | Value | ValidFrom | ValidTo |
+     * | --- | --- | --- | --- | --- |
+     * | [FA (3)](https://github.com/CIRFMF/ksef-api/blob/main/faktury/schemy/FA/schemat_FA(3)_v1-0E.xsd) | 1-0E | FA |  |  |
+     * | [PEF (3)](https://github.com/CIRFMF/ksef-api/blob/main/faktury/schemy/PEF/Schemat_PEF(3)_v2-1.xsd) | 2-1 | PEF |  |  |
+     * | [PEF_KOR (3)](https://github.com/CIRFMF/ksef-api/blob/main/faktury/schemy/PEF/Schemat_PEF_KOR(3)_v2-1.xsd) | 2-1 | PEF |  |  |
+     * | [FA_RR (1)](https://github.com/CIRFMF/ksef-api/blob/main/faktury/schemy/RR/schemat_FA_RR(1)_v1-1E.xsd) | 1-1E | FA_RR | 01.04.2026 |  |
      *
      *
-     * @var OpenOnlineSessionFormCode $formCode
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\OpenOnlineSessionFormCode $formCode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('formCode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\OpenOnlineSessionFormCode')]
@@ -32,15 +33,15 @@ class OpenOnlineSessionRequest
     /**
      * Symetryczny klucz szyfrujący pliki XML, zaszyfrowany kluczem publicznym Ministerstwa Finansów.
      *
-     * @var OpenOnlineSessionEncryption $encryption
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\OpenOnlineSessionEncryption $encryption
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('encryption')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\OpenOnlineSessionEncryption')]
     public OpenOnlineSessionEncryption $encryption;
 
     /**
-     * @param  OpenOnlineSessionFormCode  $formCode
-     * @param  OpenOnlineSessionEncryption  $encryption
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\OpenOnlineSessionFormCode  $formCode
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\OpenOnlineSessionEncryption  $encryption
      * @phpstan-pure
      */
     public function __construct(OpenOnlineSessionFormCode $formCode, OpenOnlineSessionEncryption $encryption)

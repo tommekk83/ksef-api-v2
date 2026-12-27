@@ -14,7 +14,7 @@ class QueryEntityRolesResponse
     /**
      * Lista odczytanych ról podmiotu.
      *
-     * @var array<EntityRole> $roles
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\EntityRole> $roles
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('roles')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\EntityRole>')]
@@ -29,7 +29,7 @@ class QueryEntityRolesResponse
     public bool $hasMore;
 
     /**
-     * @param  array<EntityRole>  $roles
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\EntityRole>  $roles
      * @param  bool  $hasMore
      * @phpstan-pure
      */

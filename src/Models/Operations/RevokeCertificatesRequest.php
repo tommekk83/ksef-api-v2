@@ -22,14 +22,14 @@ class RevokeCertificatesRequest
 
     /**
      *
-     * @var ?Components\RevokeCertificateRequest $revokeCertificateRequest
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\RevokeCertificateRequest $revokeCertificateRequest
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
     public ?Components\RevokeCertificateRequest $revokeCertificateRequest = null;
 
     /**
      * @param  string  $certificateSerialNumber
-     * @param  ?Components\RevokeCertificateRequest  $revokeCertificateRequest
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\RevokeCertificateRequest  $revokeCertificateRequest
      * @phpstan-pure
      */
     public function __construct(string $certificateSerialNumber, ?Components\RevokeCertificateRequest $revokeCertificateRequest = null)

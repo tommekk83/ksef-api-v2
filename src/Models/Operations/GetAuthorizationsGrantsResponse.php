@@ -42,7 +42,7 @@ class GetAuthorizationsGrantsResponse
     /**
      * OK
      *
-     * @var ?Components\QueryEntityAuthorizationPermissionsResponse $queryEntityAuthorizationPermissionsResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\QueryEntityAuthorizationPermissionsResponse $queryEntityAuthorizationPermissionsResponse
      */
     public ?Components\QueryEntityAuthorizationPermissionsResponse $queryEntityAuthorizationPermissionsResponse = null;
 
@@ -51,7 +51,7 @@ class GetAuthorizationsGrantsResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\QueryEntityAuthorizationPermissionsResponse  $queryEntityAuthorizationPermissionsResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\QueryEntityAuthorizationPermissionsResponse  $queryEntityAuthorizationPermissionsResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\QueryEntityAuthorizationPermissionsResponse $queryEntityAuthorizationPermissionsResponse = null, ?array $headers = [])

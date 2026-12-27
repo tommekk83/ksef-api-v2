@@ -12,6 +12,10 @@
 
 Zwraca wartości aktualnie obowiązujących limitów dla bieżącego kontekstu.
 
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
 ### Example Usage
 
 <!-- UsageSnippet language="php" operationID="getContextLimits" method="get" path="/limits/context" -->
@@ -45,15 +49,23 @@ if ($response->effectiveContextLimits !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getSubject
 
 Zwraca wartości aktualnie obowiązujących limitów dla bieżącego podmiotu.
+
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
 
 ### Example Usage
 
@@ -88,15 +100,23 @@ if ($response->effectiveSubjectLimits !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getApiRate
 
 Zwraca wartości aktualnie obowiązujących limitów ilości żądań przesyłanych do API.
+
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
 
 ### Example Usage
 
@@ -131,8 +151,12 @@ if ($response->effectiveApiRateLimits !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |

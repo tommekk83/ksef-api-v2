@@ -16,12 +16,12 @@ namespace Intermedia\Ksef\Apiv2\Models\Operations;
  * | --- | --- |
  * | FA | Faktura VAT |
  * | PEF | Faktura PEF |
- * | RR | Faktura RR |
+ * | FA_RR | Faktura RR |
  *
  */
 enum ExportFormType: string
 {
     case Fa = 'FA';
     case Pef = 'PEF';
-    case Rr = 'RR';
+    case FaRr = 'FA_RR';
 }

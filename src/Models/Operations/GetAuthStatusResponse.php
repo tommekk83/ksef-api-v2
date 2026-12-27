@@ -42,7 +42,7 @@ class GetAuthStatusResponse
     /**
      * OK
      *
-     * @var ?Components\AuthenticationOperationStatusResponse $authenticationOperationStatusResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationOperationStatusResponse $authenticationOperationStatusResponse
      */
     public ?Components\AuthenticationOperationStatusResponse $authenticationOperationStatusResponse = null;
 
@@ -51,7 +51,7 @@ class GetAuthStatusResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\AuthenticationOperationStatusResponse  $authenticationOperationStatusResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationOperationStatusResponse  $authenticationOperationStatusResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\AuthenticationOperationStatusResponse $authenticationOperationStatusResponse = null, ?array $headers = [])

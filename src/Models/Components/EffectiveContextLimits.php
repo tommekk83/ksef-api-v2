@@ -14,7 +14,7 @@ class EffectiveContextLimits
     /**
      * Limity dla sesji interaktywnych.
      *
-     * @var OnlineSessionContextLimits $onlineSessionContextLimits
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\OnlineSessionContextLimits $onlineSessionContextLimits
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('onlineSession')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\OnlineSessionContextLimits')]
@@ -23,20 +23,42 @@ class EffectiveContextLimits
     /**
      * Limity dla sesji wsadowych.
      *
-     * @var BatchSessionContextLimits $batchSessionContextLimits
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\BatchSessionContextLimits $batchSessionContextLimits
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('batchSession')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\BatchSessionContextLimits')]
     public BatchSessionContextLimits $batchSessionContextLimits;
 
     /**
-     * @param  OnlineSessionContextLimits  $onlineSessionContextLimits
-     * @param  BatchSessionContextLimits  $batchSessionContextLimits
+     * Limity dla identyfikatorów zbiorczych.
+     *
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EffectiveContextLimitsCollectiveIdentifier $collectiveIdentifier
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('collectiveIdentifier')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EffectiveContextLimitsCollectiveIdentifier')]
+    public EffectiveContextLimitsCollectiveIdentifier $collectiveIdentifier;
+
+    /**
+     * Limity dla tokenów KSeF.
+     *
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\Tokens $tokens
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('tokens')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\Tokens')]
+    public Tokens $tokens;
+
+    /**
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\OnlineSessionContextLimits  $onlineSessionContextLimits
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\BatchSessionContextLimits  $batchSessionContextLimits
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EffectiveContextLimitsCollectiveIdentifier  $collectiveIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\Tokens  $tokens
      * @phpstan-pure
      */
-    public function __construct(OnlineSessionContextLimits $onlineSessionContextLimits, BatchSessionContextLimits $batchSessionContextLimits)
+    public function __construct(OnlineSessionContextLimits $onlineSessionContextLimits, BatchSessionContextLimits $batchSessionContextLimits, EffectiveContextLimitsCollectiveIdentifier $collectiveIdentifier, Tokens $tokens)
     {
         $this->onlineSessionContextLimits = $onlineSessionContextLimits;
         $this->batchSessionContextLimits = $batchSessionContextLimits;
+        $this->collectiveIdentifier = $collectiveIdentifier;
+        $this->tokens = $tokens;
     }
 }

@@ -23,8 +23,8 @@ namespace Intermedia\Ksef\Apiv2\Models\Components;
  * | VatPef | (PEF) Podstawowa |
  * | VatPefSp | (PEF) Specjalizowana |
  * | KorPef | (PEF) Korygująca |
- * | VatRr | (RR) Podstawowa |
- * | KorVatRr | (RR) Korygująca |
+ * | VatRr | (FA_RR) Podstawowa |
+ * | KorVatRr | (FA_RR) Korygująca |
  *
  */
 enum InvoiceType: string

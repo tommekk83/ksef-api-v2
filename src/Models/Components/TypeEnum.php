@@ -18,7 +18,7 @@ namespace Intermedia\Ksef\Apiv2\Models\Components;
  * | Offline | Certyfikat używany wyłącznie do potwierdzania autentyczności wystawcy i integralności faktury w trybie offline |
  *
  */
-enum Type: string
+enum TypeEnum: string
 {
     case Authentication = 'Authentication';
     case Offline = 'Offline';

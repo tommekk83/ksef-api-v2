@@ -21,7 +21,7 @@ class RevokeCertificateRequest
      * | KeyCompromise | Klucz prywatny powiązany z certyfikatem został skompromitowany. |
      *
      *
-     * @var ?RevocationReason $revocationReason
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\RevocationReason $revocationReason
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('revocationReason')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\RevocationReason|null')]
@@ -29,7 +29,7 @@ class RevokeCertificateRequest
     public ?RevocationReason $revocationReason = null;
 
     /**
-     * @param  ?RevocationReason  $revocationReason
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\RevocationReason  $revocationReason
      * @phpstan-pure
      */
     public function __construct(?RevocationReason $revocationReason = null)

@@ -42,7 +42,7 @@ class GetCurrentSessionsResponse
     /**
      * OK
      *
-     * @var ?Components\AuthenticationListResponse $authenticationListResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationListResponse $authenticationListResponse
      */
     public ?Components\AuthenticationListResponse $authenticationListResponse = null;
 
@@ -51,7 +51,7 @@ class GetCurrentSessionsResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\AuthenticationListResponse  $authenticationListResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationListResponse  $authenticationListResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\AuthenticationListResponse $authenticationListResponse = null, ?array $headers = [])

@@ -1,0 +1,9 @@
+# QueryInternalIdsResponse
+
+
+## Fields
+
+| Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `internalIds`                                                                                   | array<[Components\InternalId](../../Models/Components/InternalId.md)>                           | :heavy_check_mark:                                                                              | Lista identyfikatorów wewnętrznych.                                                             |
+| `continuationToken`                                                                             | *string*                                                                                        | :heavy_check_mark:                                                                              | Token służący do pobrania kolejnej strony wyników. Jeśli jest pusty, to nie ma kolejnych stron. |

@@ -36,7 +36,7 @@ class CertificateListItem
      * | Offline | Certyfikat używany wyłącznie do potwierdzania autentyczności wystawcy i integralności faktury w trybie offline |
      *
      *
-     * @var KsefCertificateType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\KsefCertificateType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\KsefCertificateType')]
@@ -61,7 +61,7 @@ class CertificateListItem
      * | Expired | Certyfikat wygasł i nie może zostać użyty do uwierzytelnienia i realizacji operacji w trybie offline. |
      *
      *
-     * @var CertificateListItemStatus $status
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\CertificateListItemStatus $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\CertificateListItemStatus')]
@@ -70,7 +70,7 @@ class CertificateListItem
     /**
      * Identyfikator podmiotu, dla którego wystawiono certyfikat.
      *
-     * @var SubjectIdentifier $subjectIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\SubjectIdentifier $subjectIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SubjectIdentifier')]
@@ -112,10 +112,10 @@ class CertificateListItem
     /**
      * @param  string  $certificateSerialNumber
      * @param  string  $name
-     * @param  KsefCertificateType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\KsefCertificateType  $type
      * @param  string  $commonName
-     * @param  CertificateListItemStatus  $status
-     * @param  SubjectIdentifier  $subjectIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\CertificateListItemStatus  $status
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\SubjectIdentifier  $subjectIdentifier
      * @param  \DateTime  $validFrom
      * @param  \DateTime  $validTo
      * @param  \DateTime  $requestDate

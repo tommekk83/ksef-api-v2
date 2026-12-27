@@ -20,7 +20,7 @@ class EuEntityPermissionSubjectEntityDetails
      * | EntityByFingerprint | Podmiot identyfikowany odciskiem palca pieczęci kwalifikowanej. |
      *
      *
-     * @var EntitySubjectByFingerprintDetailsType $subjectDetailsType
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EntitySubjectByFingerprintDetailsType $subjectDetailsType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetailsType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EntitySubjectByFingerprintDetailsType')]
@@ -44,7 +44,7 @@ class EuEntityPermissionSubjectEntityDetails
     public ?string $address = null;
 
     /**
-     * @param  EntitySubjectByFingerprintDetailsType  $subjectDetailsType
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EntitySubjectByFingerprintDetailsType  $subjectDetailsType
      * @param  string  $fullName
      * @param  ?string  $address
      * @phpstan-pure

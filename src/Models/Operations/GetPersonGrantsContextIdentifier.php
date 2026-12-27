@@ -22,7 +22,7 @@ class GetPersonGrantsContextIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var Components\PersonPermissionsContextIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionsContextIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionsContextIdentifierType')]
@@ -37,7 +37,7 @@ class GetPersonGrantsContextIdentifier
     public string $value;
 
     /**
-     * @param  Components\PersonPermissionsContextIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionsContextIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

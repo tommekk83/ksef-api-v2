@@ -42,7 +42,7 @@ class ProcessEnrollmentResponse
     /**
      * Accepted
      *
-     * @var ?Components\EnrollCertificateResponse $enrollCertificateResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\EnrollCertificateResponse $enrollCertificateResponse
      */
     public ?Components\EnrollCertificateResponse $enrollCertificateResponse = null;
 
@@ -51,7 +51,7 @@ class ProcessEnrollmentResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\EnrollCertificateResponse  $enrollCertificateResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\EnrollCertificateResponse  $enrollCertificateResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\EnrollCertificateResponse $enrollCertificateResponse = null, ?array $headers = [])

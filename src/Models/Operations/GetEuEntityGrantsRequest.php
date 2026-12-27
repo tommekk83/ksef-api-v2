@@ -14,7 +14,7 @@ class GetEuEntityGrantsRequest
 {
     /**
      *
-     * @var ?Components\EuEntityPermissionsQueryRequest $euEntityPermissionsQueryRequest
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionsQueryRequest $euEntityPermissionsQueryRequest
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
     public ?Components\EuEntityPermissionsQueryRequest $euEntityPermissionsQueryRequest = null;
@@ -38,7 +38,7 @@ class GetEuEntityGrantsRequest
     /**
      * @param  ?int  $pageOffset
      * @param  ?int  $pageSize
-     * @param  ?Components\EuEntityPermissionsQueryRequest  $euEntityPermissionsQueryRequest
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionsQueryRequest  $euEntityPermissionsQueryRequest
      * @phpstan-pure
      */
     public function __construct(?Components\EuEntityPermissionsQueryRequest $euEntityPermissionsQueryRequest = null, ?int $pageOffset = 0, ?int $pageSize = 10)

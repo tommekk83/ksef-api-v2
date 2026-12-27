@@ -42,7 +42,7 @@ class CheckAttachmentStatusResponse
     /**
      * OK
      *
-     * @var ?Components\CheckAttachmentPermissionStatusResponse $checkAttachmentPermissionStatusResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\CheckAttachmentPermissionStatusResponse $checkAttachmentPermissionStatusResponse
      */
     public ?Components\CheckAttachmentPermissionStatusResponse $checkAttachmentPermissionStatusResponse = null;
 
@@ -51,7 +51,7 @@ class CheckAttachmentStatusResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\CheckAttachmentPermissionStatusResponse  $checkAttachmentPermissionStatusResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\CheckAttachmentPermissionStatusResponse  $checkAttachmentPermissionStatusResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\CheckAttachmentPermissionStatusResponse $checkAttachmentPermissionStatusResponse = null, ?array $headers = [])

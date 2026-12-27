@@ -3,7 +3,8 @@
 
 ## Values
 
-| Name           | Value          |
-| -------------- | -------------- |
-| `InvoiceRead`  | InvoiceRead    |
-| `InvoiceWrite` | InvoiceWrite   |
+| Name                         | Value                        |
+| ---------------------------- | ---------------------------- |
+| `InvoiceRead`                | InvoiceRead                  |
+| `InvoiceWrite`               | InvoiceWrite                 |
+| `CollectiveIdentifierManage` | CollectiveIdentifierManage   |

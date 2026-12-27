@@ -24,7 +24,7 @@ class PersonPermissionAuthorIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var PersonPermissionsAuthorIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionsAuthorIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionsAuthorIdentifierType')]
@@ -40,7 +40,7 @@ class PersonPermissionAuthorIdentifier
     public ?string $value = null;
 
     /**
-     * @param  PersonPermissionsAuthorIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionsAuthorIdentifierType  $type
      * @param  ?string  $value
      * @phpstan-pure
      */

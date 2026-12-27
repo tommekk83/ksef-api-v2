@@ -15,4 +15,5 @@ enum EuEntityPermissionsQueryPermissionType: string
     case InvoiceWrite = 'InvoiceWrite';
     case InvoiceRead = 'InvoiceRead';
     case Introspection = 'Introspection';
+    case CollectiveIdentifierManage = 'CollectiveIdentifierManage';
 }

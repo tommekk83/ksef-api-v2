@@ -14,7 +14,7 @@ class QueryPeppolProvidersResponse
     /**
      * Lista dostawców usług Peppol.
      *
-     * @var array<PeppolProvider> $peppolProviders
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\PeppolProvider> $peppolProviders
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('peppolProviders')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\PeppolProvider>')]
@@ -29,7 +29,7 @@ class QueryPeppolProvidersResponse
     public bool $hasMore;
 
     /**
-     * @param  array<PeppolProvider>  $peppolProviders
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\PeppolProvider>  $peppolProviders
      * @param  bool  $hasMore
      * @phpstan-pure
      */

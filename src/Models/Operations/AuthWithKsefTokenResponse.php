@@ -42,7 +42,7 @@ class AuthWithKsefTokenResponse
     /**
      * Accepted
      *
-     * @var ?Components\AuthenticationInitResponse $authenticationInitResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationInitResponse $authenticationInitResponse
      */
     public ?Components\AuthenticationInitResponse $authenticationInitResponse = null;
 
@@ -51,7 +51,7 @@ class AuthWithKsefTokenResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\AuthenticationInitResponse  $authenticationInitResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationInitResponse  $authenticationInitResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\AuthenticationInitResponse $authenticationInitResponse = null, ?array $headers = [])

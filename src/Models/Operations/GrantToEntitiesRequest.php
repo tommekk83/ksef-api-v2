@@ -18,7 +18,7 @@ class GrantToEntitiesRequest
      * | --- | --- |
      * | Nip | 10 cyfrowy numer NIP |
      *
-     * @var GrantToEntitiesSubjectIdentifier $subjectIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantToEntitiesSubjectIdentifier $subjectIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantToEntitiesSubjectIdentifier')]
@@ -27,7 +27,7 @@ class GrantToEntitiesRequest
     /**
      * Lista nadawanych uprawnień. Każda wartość może wystąpić tylko raz.
      *
-     * @var array<Components\EntityPermission> $permissions
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\EntityPermission> $permissions
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissions')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\EntityPermission>')]
@@ -44,17 +44,17 @@ class GrantToEntitiesRequest
     /**
      * Dane podmiotu, któremu nadawane są uprawnienia.
      *
-     * @var GrantToEntitiesSubjectDetails $subjectDetails
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantToEntitiesSubjectDetails $subjectDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetails')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantToEntitiesSubjectDetails')]
     public GrantToEntitiesSubjectDetails $subjectDetails;
 
     /**
-     * @param  GrantToEntitiesSubjectIdentifier  $subjectIdentifier
-     * @param  array<Components\EntityPermission>  $permissions
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantToEntitiesSubjectIdentifier  $subjectIdentifier
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\EntityPermission>  $permissions
      * @param  string  $description
-     * @param  GrantToEntitiesSubjectDetails  $subjectDetails
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantToEntitiesSubjectDetails  $subjectDetails
      * @phpstan-pure
      */
     public function __construct(GrantToEntitiesSubjectIdentifier $subjectIdentifier, array $permissions, string $description, GrantToEntitiesSubjectDetails $subjectDetails)

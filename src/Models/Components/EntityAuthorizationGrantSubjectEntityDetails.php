@@ -20,7 +20,7 @@ class EntityAuthorizationGrantSubjectEntityDetails
      * | EntityByIdentifier | Podmiot identyfikowany numerem NIP. |
      *
      *
-     * @var EntitySubjectByIdentifierDetailsType $subjectDetailsType
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EntitySubjectByIdentifierDetailsType $subjectDetailsType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetailsType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EntitySubjectByIdentifierDetailsType')]
@@ -35,7 +35,7 @@ class EntityAuthorizationGrantSubjectEntityDetails
     public string $fullName;
 
     /**
-     * @param  EntitySubjectByIdentifierDetailsType  $subjectDetailsType
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EntitySubjectByIdentifierDetailsType  $subjectDetailsType
      * @param  string  $fullName
      * @phpstan-pure
      */

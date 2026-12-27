@@ -31,22 +31,34 @@ class BatchFile
     /**
      * Informacje o częściach pliku paczki. Maksymalna liczba części to 50. Maksymalny dozwolony rozmiar części przed zaszyfrowaniem to 100MB.
      *
-     * @var array<Components\BatchFilePartInfo> $fileParts
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\BatchFilePartInfo> $fileParts
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('fileParts')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\BatchFilePartInfo>')]
     public array $fileParts;
 
     /**
+     * Typ kompresji pliku paczki. Obsługiwane typy: Zip oraz TarGz. Domyślna kompresja to Zip.
+     *
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\OpenBatchSessionCompressionType $compressionType
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('compressionType')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\OpenBatchSessionCompressionType|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?OpenBatchSessionCompressionType $compressionType = null;
+
+    /**
      * @param  int  $fileSize
      * @param  string  $fileHash
-     * @param  array<Components\BatchFilePartInfo>  $fileParts
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\BatchFilePartInfo>  $fileParts
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\OpenBatchSessionCompressionType  $compressionType
      * @phpstan-pure
      */
-    public function __construct(int $fileSize, string $fileHash, array $fileParts)
+    public function __construct(int $fileSize, string $fileHash, array $fileParts, ?OpenBatchSessionCompressionType $compressionType = null)
     {
         $this->fileSize = $fileSize;
         $this->fileHash = $fileHash;
         $this->fileParts = $fileParts;
+        $this->compressionType = $compressionType;
     }
 }

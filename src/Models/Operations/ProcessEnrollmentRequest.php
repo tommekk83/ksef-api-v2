@@ -28,7 +28,7 @@ class ProcessEnrollmentRequest
      * | Offline | Certyfikat używany wyłącznie do potwierdzania autentyczności wystawcy i integralności faktury w trybie offline |
      *
      *
-     * @var Components\KsefCertificateType $certificateType
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\KsefCertificateType $certificateType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('certificateType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\KsefCertificateType')]
@@ -55,7 +55,7 @@ class ProcessEnrollmentRequest
 
     /**
      * @param  string  $certificateName
-     * @param  Components\KsefCertificateType  $certificateType
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\KsefCertificateType  $certificateType
      * @param  string  $csr
      * @param  ?\DateTime  $validFrom
      * @phpstan-pure

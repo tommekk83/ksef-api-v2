@@ -36,15 +36,25 @@ class AuthenticationChallengeResponse
     public int $timestampMs;
 
     /**
+     * Adres IP klienta.
+     *
+     * @var string $clientIp
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('clientIp')]
+    public string $clientIp;
+
+    /**
      * @param  string  $challenge
      * @param  \DateTime  $timestamp
      * @param  int  $timestampMs
+     * @param  string  $clientIp
      * @phpstan-pure
      */
-    public function __construct(string $challenge, \DateTime $timestamp, int $timestampMs)
+    public function __construct(string $challenge, \DateTime $timestamp, int $timestampMs, string $clientIp)
     {
         $this->challenge = $challenge;
         $this->timestamp = $timestamp;
         $this->timestampMs = $timestampMs;
+        $this->clientIp = $clientIp;
     }
 }

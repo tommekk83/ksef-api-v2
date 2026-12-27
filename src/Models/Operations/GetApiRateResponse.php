@@ -42,7 +42,7 @@ class GetApiRateResponse
     /**
      * OK
      *
-     * @var ?Components\EffectiveApiRateLimits $effectiveApiRateLimits
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\EffectiveApiRateLimits $effectiveApiRateLimits
      */
     public ?Components\EffectiveApiRateLimits $effectiveApiRateLimits = null;
 
@@ -51,7 +51,7 @@ class GetApiRateResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\EffectiveApiRateLimits  $effectiveApiRateLimits
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\EffectiveApiRateLimits  $effectiveApiRateLimits
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\EffectiveApiRateLimits $effectiveApiRateLimits = null, ?array $headers = [])

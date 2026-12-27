@@ -42,7 +42,7 @@ class GetSubunitsGrantsResponse
     /**
      * OK
      *
-     * @var ?Components\QuerySubunitPermissionsResponse $querySubunitPermissionsResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\QuerySubunitPermissionsResponse $querySubunitPermissionsResponse
      */
     public ?Components\QuerySubunitPermissionsResponse $querySubunitPermissionsResponse = null;
 
@@ -51,7 +51,7 @@ class GetSubunitsGrantsResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\QuerySubunitPermissionsResponse  $querySubunitPermissionsResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\QuerySubunitPermissionsResponse  $querySubunitPermissionsResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\QuerySubunitPermissionsResponse $querySubunitPermissionsResponse = null, ?array $headers = [])

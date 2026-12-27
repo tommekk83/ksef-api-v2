@@ -14,7 +14,7 @@ class GetInvoicesListRequest
     /**
      * Kryteria filtrowania.
      *
-     * @var ?GetInvoicesListRequestBody $requestBody
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\GetInvoicesListRequestBody $requestBody
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
     public ?GetInvoicesListRequestBody $requestBody = null;
@@ -28,7 +28,7 @@ class GetInvoicesListRequest
      * | Desc | Sortowanie malejąco. |
      *
      *
-     * @var ?SortOrder $sortOrder
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\SortOrder $sortOrder
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=sortOrder')]
     public ?SortOrder $sortOrder = null;
@@ -50,10 +50,10 @@ class GetInvoicesListRequest
     public ?int $pageSize = null;
 
     /**
-     * @param  ?SortOrder  $sortOrder
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\SortOrder  $sortOrder
      * @param  ?int  $pageOffset
      * @param  ?int  $pageSize
-     * @param  ?GetInvoicesListRequestBody  $requestBody
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\GetInvoicesListRequestBody  $requestBody
      * @phpstan-pure
      */
     public function __construct(?GetInvoicesListRequestBody $requestBody = null, ?SortOrder $sortOrder = SortOrder::Asc, ?int $pageOffset = 0, ?int $pageSize = 10)

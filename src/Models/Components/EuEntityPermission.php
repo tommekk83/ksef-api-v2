@@ -28,7 +28,7 @@ class EuEntityPermission
      * | Pesel | 11 cyfrowy numer PESEL |
      * | Fingerprint | Odcisk palca certyfikatu |
      *
-     * @var EuEntityPermissionAuthorIdentifier $authorIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionAuthorIdentifier $authorIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionAuthorIdentifier')]
@@ -61,7 +61,7 @@ class EuEntityPermission
     /**
      * Uprawnienie.
      *
-     * @var EuEntityPermissionsQueryPermissionType $permissionScope
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionsQueryPermissionType $permissionScope
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissionScope')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionsQueryPermissionType')]
@@ -86,7 +86,7 @@ class EuEntityPermission
     /**
      * Dane osoby uprawnionej.
      *
-     * @var ?EuEntityPermissionSubjectPersonDetails $subjectPersonDetails
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionSubjectPersonDetails $subjectPersonDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectPersonDetails')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionSubjectPersonDetails|null')]
@@ -96,7 +96,7 @@ class EuEntityPermission
     /**
      * Dane podmiotu uprawnionego.
      *
-     * @var ?EuEntityPermissionSubjectEntityDetails $subjectEntityDetails
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionSubjectEntityDetails $subjectEntityDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectEntityDetails')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionSubjectEntityDetails|null')]
@@ -106,7 +106,7 @@ class EuEntityPermission
     /**
      * Dane podmiotu unijnego, w kontekście którego nadane jest uprawnienie.
      *
-     * @var ?EuEntityDetails $euEntityDetails
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\EuEntityDetails $euEntityDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('euEntityDetails')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EuEntityDetails|null')]
@@ -115,16 +115,16 @@ class EuEntityPermission
 
     /**
      * @param  string  $id
-     * @param  EuEntityPermissionAuthorIdentifier  $authorIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionAuthorIdentifier  $authorIdentifier
      * @param  string  $vatUeIdentifier
      * @param  string  $euEntityName
      * @param  string  $authorizedFingerprintIdentifier
-     * @param  EuEntityPermissionsQueryPermissionType  $permissionScope
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionsQueryPermissionType  $permissionScope
      * @param  string  $description
      * @param  \DateTime  $startDate
-     * @param  ?EuEntityPermissionSubjectPersonDetails  $subjectPersonDetails
-     * @param  ?EuEntityPermissionSubjectEntityDetails  $subjectEntityDetails
-     * @param  ?EuEntityDetails  $euEntityDetails
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionSubjectPersonDetails  $subjectPersonDetails
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionSubjectEntityDetails  $subjectEntityDetails
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\EuEntityDetails  $euEntityDetails
      * @phpstan-pure
      */
     public function __construct(string $id, EuEntityPermissionAuthorIdentifier $authorIdentifier, string $vatUeIdentifier, string $euEntityName, string $authorizedFingerprintIdentifier, EuEntityPermissionsQueryPermissionType $permissionScope, string $description, \DateTime $startDate, ?EuEntityPermissionSubjectPersonDetails $subjectPersonDetails = null, ?EuEntityPermissionSubjectEntityDetails $subjectEntityDetails = null, ?EuEntityDetails $euEntityDetails = null)

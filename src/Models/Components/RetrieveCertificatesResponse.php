@@ -14,14 +14,14 @@ class RetrieveCertificatesResponse
     /**
      * Pobrane certyfikaty.
      *
-     * @var array<RetrieveCertificatesListItem> $certificates
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\RetrieveCertificatesListItem> $certificates
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('certificates')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\RetrieveCertificatesListItem>')]
     public array $certificates;
 
     /**
-     * @param  array<RetrieveCertificatesListItem>  $certificates
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\RetrieveCertificatesListItem>  $certificates
      * @phpstan-pure
      */
     public function __construct(array $certificates)

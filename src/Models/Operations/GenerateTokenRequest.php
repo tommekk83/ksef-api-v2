@@ -14,7 +14,7 @@ class GenerateTokenRequest
     /**
      * Uprawnienia przypisane tokenowi.
      *
-     * @var array<Components\TokenPermissionType> $permissions
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\TokenPermissionType> $permissions
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissions')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\TokenPermissionType>')]
@@ -29,7 +29,7 @@ class GenerateTokenRequest
     public string $description;
 
     /**
-     * @param  array<Components\TokenPermissionType>  $permissions
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\TokenPermissionType>  $permissions
      * @param  string  $description
      * @phpstan-pure
      */

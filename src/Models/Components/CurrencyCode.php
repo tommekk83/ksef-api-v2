@@ -193,4 +193,9 @@ enum CurrencyCode: string
     case Zar = 'ZAR';
     case Zmw = 'ZMW';
     case Zwl = 'ZWL';
+    case Cnh = 'CNH';
+    case Ved = 'VED';
+    case Xts = 'XTS';
+    case Zwg = 'ZWG';
+    case Sle = 'SLE';
 }

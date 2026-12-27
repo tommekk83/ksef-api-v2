@@ -14,7 +14,7 @@ class EntityPermission
     /**
      * Rodzaj uprawnienia.
      *
-     * @var EntityPermissionType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EntityPermissionType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EntityPermissionType')]
@@ -30,7 +30,7 @@ class EntityPermission
     public ?bool $canDelegate = null;
 
     /**
-     * @param  EntityPermissionType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EntityPermissionType  $type
      * @param  ?bool  $canDelegate
      * @phpstan-pure
      */

@@ -42,7 +42,7 @@ class GetEuEntityGrantsResponse
     /**
      * OK
      *
-     * @var ?Components\QueryEuEntityPermissionsResponse $queryEuEntityPermissionsResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\QueryEuEntityPermissionsResponse $queryEuEntityPermissionsResponse
      */
     public ?Components\QueryEuEntityPermissionsResponse $queryEuEntityPermissionsResponse = null;
 
@@ -51,7 +51,7 @@ class GetEuEntityGrantsResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\QueryEuEntityPermissionsResponse  $queryEuEntityPermissionsResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\QueryEuEntityPermissionsResponse  $queryEuEntityPermissionsResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\QueryEuEntityPermissionsResponse $queryEuEntityPermissionsResponse = null, ?array $headers = [])

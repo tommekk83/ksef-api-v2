@@ -23,7 +23,7 @@ class GrantToSubunitsSubjectIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var Components\SubunitPermissionsSubjectIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionsSubjectIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionsSubjectIdentifierType')]
@@ -38,7 +38,7 @@ class GrantToSubunitsSubjectIdentifier
     public string $value;
 
     /**
-     * @param  Components\SubunitPermissionsSubjectIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionsSubjectIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

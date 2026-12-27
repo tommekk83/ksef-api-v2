@@ -1,4 +1,4 @@
-# Type
+# TypeEnum
 
 Typ certyfikatu KSeF.
 | Wartość | Opis |

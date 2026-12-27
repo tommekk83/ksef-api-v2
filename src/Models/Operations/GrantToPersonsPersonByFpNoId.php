@@ -43,7 +43,7 @@ class GrantToPersonsPersonByFpNoId
     /**
      * Dane dokumentu tożsamości osoby fizycznej.
      *
-     * @var GrantToPersonsIdDocument $idDocument
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantToPersonsIdDocument $idDocument
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('idDocument')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantToPersonsIdDocument')]
@@ -53,7 +53,7 @@ class GrantToPersonsPersonByFpNoId
      * @param  string  $firstName
      * @param  string  $lastName
      * @param  LocalDate  $birthDate
-     * @param  GrantToPersonsIdDocument  $idDocument
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantToPersonsIdDocument  $idDocument
      * @phpstan-pure
      */
     public function __construct(string $firstName, string $lastName, LocalDate $birthDate, GrantToPersonsIdDocument $idDocument)

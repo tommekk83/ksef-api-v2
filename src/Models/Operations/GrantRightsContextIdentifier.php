@@ -21,7 +21,7 @@ class GrantRightsContextIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var Components\EuEntityAdministrationPermissionsContextIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EuEntityAdministrationPermissionsContextIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EuEntityAdministrationPermissionsContextIdentifierType')]
@@ -36,7 +36,7 @@ class GrantRightsContextIdentifier
     public string $value;
 
     /**
-     * @param  Components\EuEntityAdministrationPermissionsContextIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EuEntityAdministrationPermissionsContextIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

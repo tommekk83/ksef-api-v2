@@ -18,7 +18,7 @@ class GrantRightsRequest
      * | --- | --- |
      * | Fingerprint | Odcisk palca certyfikatu |
      *
-     * @var GrantRightsSubjectIdentifier $subjectIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantRightsSubjectIdentifier $subjectIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantRightsSubjectIdentifier')]
@@ -31,7 +31,7 @@ class GrantRightsRequest
      * | --- | --- |
      * | NipVatUe | Dwuczłonowy identyfikator składający się z numeru NIP i numeru VAT-UE: `{nip}-{vat_ue}` |
      *
-     * @var GrantRightsContextIdentifier $contextIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantRightsContextIdentifier $contextIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('contextIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantRightsContextIdentifier')]
@@ -58,7 +58,7 @@ class GrantRightsRequest
     /**
      * Dane podmiotu, któremu nadawane są uprawnienia.
      *
-     * @var GrantRightsSubjectDetails $subjectDetails
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantRightsSubjectDetails $subjectDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetails')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantRightsSubjectDetails')]
@@ -67,19 +67,19 @@ class GrantRightsRequest
     /**
      * Dane podmiotu unijnego, w kontekście którego nadawane są uprawnienia.
      *
-     * @var EuEntityDetails $euEntityDetails
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\EuEntityDetails $euEntityDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('euEntityDetails')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\EuEntityDetails')]
     public EuEntityDetails $euEntityDetails;
 
     /**
-     * @param  GrantRightsSubjectIdentifier  $subjectIdentifier
-     * @param  GrantRightsContextIdentifier  $contextIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantRightsSubjectIdentifier  $subjectIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantRightsContextIdentifier  $contextIdentifier
      * @param  string  $description
      * @param  string  $euEntityName
-     * @param  GrantRightsSubjectDetails  $subjectDetails
-     * @param  EuEntityDetails  $euEntityDetails
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantRightsSubjectDetails  $subjectDetails
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\EuEntityDetails  $euEntityDetails
      * @phpstan-pure
      */
     public function __construct(GrantRightsSubjectIdentifier $subjectIdentifier, GrantRightsContextIdentifier $contextIdentifier, string $description, string $euEntityName, GrantRightsSubjectDetails $subjectDetails, EuEntityDetails $euEntityDetails)

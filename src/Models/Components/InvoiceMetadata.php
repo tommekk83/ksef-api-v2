@@ -62,7 +62,7 @@ class InvoiceMetadata
     /**
      * Dane identyfikujące sprzedawcę.
      *
-     * @var Seller $seller
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\Seller $seller
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('seller')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\Seller')]
@@ -71,7 +71,7 @@ class InvoiceMetadata
     /**
      * Dane identyfikujące nabywcę.
      *
-     * @var Buyer $buyer
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\Buyer $buyer
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('buyer')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\Buyer')]
@@ -94,7 +94,7 @@ class InvoiceMetadata
     public float $grossAmount;
 
     /**
-     * Łączna kwota VAT.
+     * Łączna kwota VAT wyrażona w PLN.
      *
      * @var float $vatAmount
      */
@@ -112,7 +112,7 @@ class InvoiceMetadata
     /**
      * Tryb fakturowania (online/offline).
      *
-     * @var InvoicingMode $invoicingMode
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\InvoicingMode $invoicingMode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('invoicingMode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\InvoicingMode')]
@@ -133,11 +133,11 @@ class InvoiceMetadata
      * | VatPef | (PEF) Podstawowa |
      * | VatPefSp | (PEF) Specjalizowana |
      * | KorPef | (PEF) Korygująca |
-     * | VatRr | (RR) Podstawowa |
-     * | KorVatRr | (RR) Korygująca |
+     * | VatRr | (FA_RR) Podstawowa |
+     * | KorVatRr | (FA_RR) Korygująca |
      *
      *
-     * @var InvoiceType $invoiceType
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\InvoiceType $invoiceType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('invoiceType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\InvoiceType')]
@@ -148,16 +148,16 @@ class InvoiceMetadata
      *
      *
      * Obsługiwane schematy:
-     * | SystemCode | SchemaVersion | Value |
-     * | --- | --- | --- |
-     * | [FA (2)](https://github.com/CIRFMF/ksef-docs/blob/main/faktury/schemy/FA/schemat_FA(2)_v1-0E.xsd) | 1-0E | FA |
-     * | [FA (3)](https://github.com/CIRFMF/ksef-docs/blob/main/faktury/schemy/FA/schemat_FA(3)_v1-0E.xsd) | 1-0E | FA |
-     * | [PEF (3)](https://github.com/CIRFMF/ksef-docs/blob/main/faktury/schemy/PEF/Schemat_PEF(3)_v2-1.xsd) | 2-1 | PEF |
-     * | [PEF_KOR (3)](https://github.com/CIRFMF/ksef-docs/blob/main/faktury/schemy/PEF/Schemat_PEF_KOR(3)_v2-1.xsd) | 2-1 | PEF |
-     * | FA_RR (1) | 1-0E | RR |
+     * | SystemCode | SchemaVersion | Value | ValidFrom | ValidTo |
+     * | --- | --- | --- | --- | --- |
+     * | [FA (2)](https://github.com/CIRFMF/ksef-api/blob/main/faktury/schemy/FA/schemat_FA(2)_v1-0E.xsd) | 1-0E | FA |  |  |
+     * | [FA (3)](https://github.com/CIRFMF/ksef-api/blob/main/faktury/schemy/FA/schemat_FA(3)_v1-0E.xsd) | 1-0E | FA |  |  |
+     * | [PEF (3)](https://github.com/CIRFMF/ksef-api/blob/main/faktury/schemy/PEF/Schemat_PEF(3)_v2-1.xsd) | 2-1 | PEF |  |  |
+     * | [PEF_KOR (3)](https://github.com/CIRFMF/ksef-api/blob/main/faktury/schemy/PEF/Schemat_PEF_KOR(3)_v2-1.xsd) | 2-1 | PEF |  |  |
+     * | [FA_RR (1)](https://github.com/CIRFMF/ksef-api/blob/main/faktury/schemy/RR/schemat_FA_RR(1)_v1-1E.xsd) | 1-1E | FA_RR | 01.04.2026 |  |
      *
      *
-     * @var FormCode $formCode
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\FormCode $formCode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('formCode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\FormCode')]
@@ -199,7 +199,7 @@ class InvoiceMetadata
     /**
      * Lista podmiotów trzecich.
      *
-     * @var ?array<InvoiceMetadataThirdSubject> $thirdSubjects
+     * @var ?array<\Intermedia\Ksef\Apiv2\Models\Components\InvoiceMetadataThirdSubject> $thirdSubjects
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('thirdSubjects')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\InvoiceMetadataThirdSubject>|null')]
@@ -209,7 +209,7 @@ class InvoiceMetadata
     /**
      * Podmiot upoważniony.
      *
-     * @var ?AuthorizedSubject $authorizedSubject
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\AuthorizedSubject $authorizedSubject
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorizedSubject')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\AuthorizedSubject|null')]
@@ -223,21 +223,21 @@ class InvoiceMetadata
      * @param  \DateTime  $invoicingDate
      * @param  \DateTime  $acquisitionDate
      * @param  \DateTime  $permanentStorageDate
-     * @param  Seller  $seller
-     * @param  Buyer  $buyer
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\Seller  $seller
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\Buyer  $buyer
      * @param  float  $netAmount
      * @param  float  $grossAmount
      * @param  float  $vatAmount
      * @param  string  $currency
-     * @param  InvoicingMode  $invoicingMode
-     * @param  InvoiceType  $invoiceType
-     * @param  FormCode  $formCode
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\InvoicingMode  $invoicingMode
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\InvoiceType  $invoiceType
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\FormCode  $formCode
      * @param  bool  $isSelfInvoicing
      * @param  bool  $hasAttachment
      * @param  string  $invoiceHash
      * @param  ?string  $hashOfCorrectedInvoice
-     * @param  ?array<InvoiceMetadataThirdSubject>  $thirdSubjects
-     * @param  ?AuthorizedSubject  $authorizedSubject
+     * @param  ?array<\Intermedia\Ksef\Apiv2\Models\Components\InvoiceMetadataThirdSubject>  $thirdSubjects
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\AuthorizedSubject  $authorizedSubject
      * @phpstan-pure
      */
     public function __construct(string $ksefNumber, string $invoiceNumber, LocalDate $issueDate, \DateTime $invoicingDate, \DateTime $acquisitionDate, \DateTime $permanentStorageDate, Seller $seller, Buyer $buyer, float $netAmount, float $grossAmount, float $vatAmount, string $currency, InvoicingMode $invoicingMode, InvoiceType $invoiceType, FormCode $formCode, bool $isSelfInvoicing, bool $hasAttachment, string $invoiceHash, ?string $hashOfCorrectedInvoice = null, ?array $thirdSubjects = null, ?AuthorizedSubject $authorizedSubject = null)

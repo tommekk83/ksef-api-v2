@@ -22,7 +22,7 @@ class QueryTokensResponseItem
     /**
      * Identyfikator osoby która wygenerowała token.
      *
-     * @var QueryTokensResponseItemAuthorIdentifier $authorIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\QueryTokensResponseItemAuthorIdentifier $authorIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\QueryTokensResponseItemAuthorIdentifier')]
@@ -31,7 +31,7 @@ class QueryTokensResponseItem
     /**
      * Identyfikator kontekstu, w którym został wygenerowany token i do którego daje dostęp.
      *
-     * @var QueryTokensResponseItemContextIdentifier $contextIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\QueryTokensResponseItemContextIdentifier $contextIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('contextIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\QueryTokensResponseItemContextIdentifier')]
@@ -48,7 +48,7 @@ class QueryTokensResponseItem
     /**
      * Uprawnienia przypisane tokenowi.
      *
-     * @var array<TokenPermissionType> $requestedPermissions
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\TokenPermissionType> $requestedPermissions
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('requestedPermissions')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\TokenPermissionType>')]
@@ -74,7 +74,7 @@ class QueryTokensResponseItem
      * | Failed | Nie udało się aktywować tokena. Należy wygenerować nowy token, obecny nie może być wykorzystywany do uwierzytelniania. |
      *
      *
-     * @var AuthenticationTokenStatus $status
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\AuthenticationTokenStatus $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationTokenStatus')]
@@ -101,12 +101,12 @@ class QueryTokensResponseItem
 
     /**
      * @param  string  $referenceNumber
-     * @param  QueryTokensResponseItemAuthorIdentifier  $authorIdentifier
-     * @param  QueryTokensResponseItemContextIdentifier  $contextIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\QueryTokensResponseItemAuthorIdentifier  $authorIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\QueryTokensResponseItemContextIdentifier  $contextIdentifier
      * @param  string  $description
-     * @param  array<TokenPermissionType>  $requestedPermissions
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\TokenPermissionType>  $requestedPermissions
      * @param  \DateTime  $dateCreated
-     * @param  AuthenticationTokenStatus  $status
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\AuthenticationTokenStatus  $status
      * @param  ?\DateTime  $lastUseDate
      * @param  ?array<string>  $statusDetails
      * @phpstan-pure

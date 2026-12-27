@@ -62,7 +62,7 @@ class SessionInvoiceStatusResponse
      * | 500 | Nieznany błąd ({statusCode}) | - | - |
      * | 550 | Operacja została anulowana przez system | Przetwarzanie zostało przerwane z przyczyn wewnętrznych systemu. Spróbuj ponownie |- |
      *
-     * @var InvoiceStatusInfo $status
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\InvoiceStatusInfo $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\InvoiceStatusInfo')]
@@ -140,7 +140,7 @@ class SessionInvoiceStatusResponse
     /**
      * Tryb fakturowania (online/offline).
      *
-     * @var ?SessionInvoiceStatusResponseInvoicingMode $invoicingMode
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\SessionInvoiceStatusResponseInvoicingMode $invoicingMode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('invoicingMode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SessionInvoiceStatusResponseInvoicingMode|null')]
@@ -152,7 +152,7 @@ class SessionInvoiceStatusResponse
      * @param  string  $referenceNumber
      * @param  string  $invoiceHash
      * @param  \DateTime  $invoicingDate
-     * @param  InvoiceStatusInfo  $status
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\InvoiceStatusInfo  $status
      * @param  ?string  $invoiceNumber
      * @param  ?string  $ksefNumber
      * @param  ?string  $invoiceFileName
@@ -160,7 +160,7 @@ class SessionInvoiceStatusResponse
      * @param  ?\DateTime  $permanentStorageDate
      * @param  ?string  $upoDownloadUrl
      * @param  ?\DateTime  $upoDownloadUrlExpirationDate
-     * @param  ?SessionInvoiceStatusResponseInvoicingMode  $invoicingMode
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\SessionInvoiceStatusResponseInvoicingMode  $invoicingMode
      * @phpstan-pure
      */
     public function __construct(int $ordinalNumber, string $referenceNumber, string $invoiceHash, \DateTime $invoicingDate, InvoiceStatusInfo $status, ?string $invoiceNumber = null, ?string $ksefNumber = null, ?string $invoiceFileName = null, ?\DateTime $acquisitionDate = null, ?\DateTime $permanentStorageDate = null, ?string $upoDownloadUrl = null, ?\DateTime $upoDownloadUrlExpirationDate = null, ?SessionInvoiceStatusResponseInvoicingMode $invoicingMode = null)

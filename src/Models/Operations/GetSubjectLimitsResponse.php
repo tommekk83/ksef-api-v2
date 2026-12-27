@@ -42,7 +42,7 @@ class GetSubjectLimitsResponse
     /**
      * OK
      *
-     * @var ?Components\EffectiveSubjectLimits $effectiveSubjectLimits
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\EffectiveSubjectLimits $effectiveSubjectLimits
      */
     public ?Components\EffectiveSubjectLimits $effectiveSubjectLimits = null;
 
@@ -51,7 +51,7 @@ class GetSubjectLimitsResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\EffectiveSubjectLimits  $effectiveSubjectLimits
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\EffectiveSubjectLimits  $effectiveSubjectLimits
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\EffectiveSubjectLimits $effectiveSubjectLimits = null, ?array $headers = [])

@@ -14,14 +14,14 @@ class AuthenticationTokenRefreshResponse
     /**
      * Token dostępu, którego należy używać w wywołaniach chronionych zasobów API.
      *
-     * @var AuthenticationTokenRefreshResponseAccessToken $accessToken
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\AuthenticationTokenRefreshResponseAccessToken $accessToken
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('accessToken')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationTokenRefreshResponseAccessToken')]
     public AuthenticationTokenRefreshResponseAccessToken $accessToken;
 
     /**
-     * @param  AuthenticationTokenRefreshResponseAccessToken  $accessToken
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\AuthenticationTokenRefreshResponseAccessToken  $accessToken
      * @phpstan-pure
      */
     public function __construct(AuthenticationTokenRefreshResponseAccessToken $accessToken)

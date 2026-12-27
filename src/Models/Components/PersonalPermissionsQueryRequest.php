@@ -17,8 +17,9 @@ class PersonalPermissionsQueryRequest
      * | Type | Value |
      * | --- | --- |
      * | Nip | 10 cyfrowy numer NIP |
+     * | InternalId | Dwuczłonowy identyfikator składający się z numeru NIP i 5 cyfr: `{nip}-{5_cyfr}` |
      *
-     * @var ?PersonalPermissionsQueryRequestContextIdentifier $contextIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsQueryRequestContextIdentifier $contextIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('contextIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsQueryRequestContextIdentifier|null')]
@@ -34,7 +35,7 @@ class PersonalPermissionsQueryRequest
      * | AllPartners | Identyfikator oznaczający, że wyszukiwanie dotyczy uprawnień generalnych nadanych w sposób pośredni |
      * | InternalId | Dwuczłonowy identyfikator składający się z numeru NIP i 5 cyfr: `{nip}-{5_cyfr}` |
      *
-     * @var ?PersonalPermissionsQueryRequestTargetIdentifier $targetIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsQueryRequestTargetIdentifier $targetIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('targetIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsQueryRequestTargetIdentifier|null')]
@@ -44,7 +45,7 @@ class PersonalPermissionsQueryRequest
     /**
      * Lista rodzajów wyszukiwanych uprawnień.
      *
-     * @var ?array<PersonalPermissionType> $permissionTypes
+     * @var ?array<\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionType> $permissionTypes
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissionTypes')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionType>|null')]
@@ -59,7 +60,7 @@ class PersonalPermissionsQueryRequest
      * | Active | Uprawnienia aktywne |
      * | Inactive | Uprawnienia nieaktywne |
      *
-     * @var ?PersonalPermissionsQueryRequestPermissionState $permissionState
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsQueryRequestPermissionState $permissionState
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissionState')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsQueryRequestPermissionState|null')]
@@ -67,10 +68,10 @@ class PersonalPermissionsQueryRequest
     public ?PersonalPermissionsQueryRequestPermissionState $permissionState = null;
 
     /**
-     * @param  ?PersonalPermissionsQueryRequestContextIdentifier  $contextIdentifier
-     * @param  ?PersonalPermissionsQueryRequestTargetIdentifier  $targetIdentifier
-     * @param  ?array<PersonalPermissionType>  $permissionTypes
-     * @param  ?PersonalPermissionsQueryRequestPermissionState  $permissionState
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsQueryRequestContextIdentifier  $contextIdentifier
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsQueryRequestTargetIdentifier  $targetIdentifier
+     * @param  ?array<\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionType>  $permissionTypes
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsQueryRequestPermissionState  $permissionState
      * @phpstan-pure
      */
     public function __construct(?PersonalPermissionsQueryRequestContextIdentifier $contextIdentifier = null, ?PersonalPermissionsQueryRequestTargetIdentifier $targetIdentifier = null, ?array $permissionTypes = null, ?PersonalPermissionsQueryRequestPermissionState $permissionState = null)

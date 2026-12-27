@@ -14,7 +14,7 @@ class GetInvoicesListAmount
 {
     /**
      *
-     * @var Components\AmountType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\AmountType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\AmountType')]
@@ -37,7 +37,7 @@ class GetInvoicesListAmount
     public ?float $to = null;
 
     /**
-     * @param  Components\AmountType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\AmountType  $type
      * @param  ?float  $from
      * @param  ?float  $to
      * @phpstan-pure

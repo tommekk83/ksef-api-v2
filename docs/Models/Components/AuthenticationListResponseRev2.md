@@ -1,0 +1,9 @@
+# AuthenticationListResponseRev2
+
+
+## Fields
+
+| Field                                                                                                 | Type                                                                                                  | Required                                                                                              | Description                                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `continuationToken`                                                                                   | *?string*                                                                                             | :heavy_minus_sign:                                                                                    | Token służący do pobrania kolejnej strony wyników. Jeśli jest pusty, to nie ma kolejnych stron.       |
+| `items`                                                                                               | array<[Components\AuthenticationListItemRev2](../../Models/Components/AuthenticationListItemRev2.md)> | :heavy_check_mark:                                                                                    | Lista sesji uwierzytelniania.                                                                         |

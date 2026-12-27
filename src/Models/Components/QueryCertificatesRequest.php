@@ -38,12 +38,12 @@ class QueryCertificatesRequest
      * | Offline | Certyfikat używany wyłącznie do potwierdzania autentyczności wystawcy i integralności faktury w trybie offline |
      *
      *
-     * @var ?Type $type
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\TypeEnum $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\Type|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\TypeEnum|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?Type $type = null;
+    public ?TypeEnum $type = null;
 
     /**
      * Status certyfikatu.
@@ -56,7 +56,7 @@ class QueryCertificatesRequest
      * | Expired | Certyfikat wygasł i nie może zostać użyty do uwierzytelnienia i realizacji operacji w trybie offline. |
      *
      *
-     * @var ?StatusEnum $status
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\StatusEnum $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\StatusEnum|null')]
@@ -75,12 +75,12 @@ class QueryCertificatesRequest
     /**
      * @param  ?string  $certificateSerialNumber
      * @param  ?string  $name
-     * @param  ?Type  $type
-     * @param  ?StatusEnum  $status
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\TypeEnum  $type
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\StatusEnum  $status
      * @param  ?\DateTime  $expiresAfter
      * @phpstan-pure
      */
-    public function __construct(?string $certificateSerialNumber = null, ?string $name = null, ?Type $type = null, ?StatusEnum $status = null, ?\DateTime $expiresAfter = null)
+    public function __construct(?string $certificateSerialNumber = null, ?string $name = null, ?TypeEnum $type = null, ?StatusEnum $status = null, ?\DateTime $expiresAfter = null)
     {
         $this->certificateSerialNumber = $certificateSerialNumber;
         $this->name = $name;

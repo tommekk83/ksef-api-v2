@@ -42,7 +42,7 @@ class GetInvoicesListResponse
     /**
      * OK
      *
-     * @var ?Components\QueryInvoicesMetadataResponse $queryInvoicesMetadataResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\QueryInvoicesMetadataResponse $queryInvoicesMetadataResponse
      */
     public ?Components\QueryInvoicesMetadataResponse $queryInvoicesMetadataResponse = null;
 
@@ -51,7 +51,7 @@ class GetInvoicesListResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\QueryInvoicesMetadataResponse  $queryInvoicesMetadataResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\QueryInvoicesMetadataResponse  $queryInvoicesMetadataResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\QueryInvoicesMetadataResponse $queryInvoicesMetadataResponse = null, ?array $headers = [])

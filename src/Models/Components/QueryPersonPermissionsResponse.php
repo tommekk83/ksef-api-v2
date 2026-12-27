@@ -14,7 +14,7 @@ class QueryPersonPermissionsResponse
     /**
      * Lista odczytanych uprawnień.
      *
-     * @var array<PersonPermission> $permissions
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\PersonPermission> $permissions
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissions')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\PersonPermission>')]
@@ -29,7 +29,7 @@ class QueryPersonPermissionsResponse
     public bool $hasMore;
 
     /**
-     * @param  array<PersonPermission>  $permissions
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\PersonPermission>  $permissions
      * @param  bool  $hasMore
      * @phpstan-pure
      */

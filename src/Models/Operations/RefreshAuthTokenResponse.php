@@ -42,7 +42,7 @@ class RefreshAuthTokenResponse
     /**
      * OK
      *
-     * @var ?Components\AuthenticationTokenRefreshResponse $authenticationTokenRefreshResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationTokenRefreshResponse $authenticationTokenRefreshResponse
      */
     public ?Components\AuthenticationTokenRefreshResponse $authenticationTokenRefreshResponse = null;
 
@@ -51,7 +51,7 @@ class RefreshAuthTokenResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\AuthenticationTokenRefreshResponse  $authenticationTokenRefreshResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationTokenRefreshResponse  $authenticationTokenRefreshResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\AuthenticationTokenRefreshResponse $authenticationTokenRefreshResponse = null, ?array $headers = [])

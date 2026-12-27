@@ -18,6 +18,7 @@
 * [getPersonalGrants](#getpersonalgrants) - Pobranie listy własnych uprawnień
 * [getPersonGrants](#getpersongrants) - Pobranie listy uprawnień do pracy w KSeF nadanych osobom fizycznym lub podmiotom
 * [getSubunitsGrants](#getsubunitsgrants) - Pobranie listy uprawnień administratorów jednostek i podmiotów podrzędnych
+* [getEntityGrants](#getentitygrants) - Pobranie listy uprawnień do obsługi faktur w bieżącym kontekście
 * [getEntityRoles](#getentityroles) - Pobranie listy ról podmiotu
 * [getSubordinateEntitiesRoles](#getsubordinateentitiesroles) - Pobranie listy podmiotów podrzędnych
 * [getAuthorizationsGrants](#getauthorizationsgrants) - Pobranie listy uprawnień podmiotowych do obsługi faktur
@@ -36,6 +37,7 @@ W żądaniu określane są nadawane uprawnienia ze zbioru:
 - **Introspection** – przeglądanie historii sesji i generowanie UPO,  
 - **SubunitManage** – zarządzanie jednostkami podrzędnymi,  
 - **EnforcementOperations** – wykonywanie operacji egzekucyjnych.
+- **CollectiveIdentifierManage** – zarządzanie identyfikatorami zbiorczymi  
             
 Metoda pozwala na wybór dowolnej kombinacji powyższych uprawnień.  
 Uprawnienie **EnforcementOperations** może być nadane wyłącznie wtedy,  
@@ -43,9 +45,13 @@ gdy podmiot kontekstu ma rolę **EnforcementAuthority** (organ egzekucyjny)
 lub **CourtBailiff** (komornik sądowy).
 
 > Więcej informacji:
-> - [Nadawanie uprawnień](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#nadawanie-uprawnie%C5%84-osobom-fizycznym-do-pracy-w-ksef)
+> - [Nadawanie uprawnień](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#nadawanie-uprawnie%C5%84-osobom-fizycznym-do-pracy-w-ksef)
 
-**Wymagane uprawnienia**: `CredentialsManage`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane uprawnienie**: `CredentialsManage`.
 
 ### Example Usage
 
@@ -78,7 +84,11 @@ $request = new Operations\GrantToPersonsRequest(
     ],
     description: 'Opis uprawnienia',
     subjectDetails: new Operations\GrantToPersonsSubjectDetails(
-        subjectDetailsType: Components\PersonPermissionSubjectDetailsType::PersonByFingerprintWithIdentifier,
+        subjectDetailsType: Components\PersonPermissionSubjectDetailsType::PersonByIdentifier,
+        personById: new Operations\GrantToPersonsPersonById(
+            firstName: 'Adam',
+            lastName: 'Abacki',
+        ),
     ),
 );
 
@@ -103,11 +113,15 @@ if ($response->permissionsOperationResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## grantToEntities
 
@@ -115,14 +129,19 @@ Metoda pozwala na nadanie podmiotowi wskazanemu w żądaniu uprawnień do obsłu
 W żądaniu określane są nadawane uprawnienia ze zbioru:  
 - **InvoiceWrite** – wystawianie faktur  
 - **InvoiceRead** – przeglądanie faktur  
+- **CollectiveIdentifierManage** – zarządzanie identyfikatorami zbiorczymi  
             
 Metoda pozwala na wybór dowolnej kombinacji powyższych uprawnień.  
 Dla każdego uprawnienia może być ustawiona flaga **canDelegate**, mówiąca o możliwości jego dalszego przekazywania poprzez nadawanie w sposób pośredni.
 
 > Więcej informacji:
-> - [Nadawanie uprawnień](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#nadanie-podmiotom-uprawnie%C5%84-do-obs%C5%82ugi-faktur)
+> - [Nadawanie uprawnień](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#nadanie-podmiotom-uprawnie%C5%84-do-obs%C5%82ugi-faktur)
 
-**Wymagane uprawnienia**: `CredentialsManage`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane uprawnienie**: `CredentialsManage`.
 
 ### Example Usage
 
@@ -159,7 +178,7 @@ $request = new Operations\GrantToEntitiesRequest(
     ],
     description: 'Opis uprawnienia',
     subjectDetails: new Operations\GrantToEntitiesSubjectDetails(
-        fullName: 'Freda Tremblay',
+        fullName: 'Firma sp. z o.o.',
     ),
 );
 
@@ -184,20 +203,28 @@ if ($response->permissionsOperationResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## grantAuthorizations
 
 Metoda pozwala na nadanie jednego z uprawnień podmiotowych do obsługi podmiotu kontekstu  podmiotowi wskazanemu w żądaniu.
 
 > Więcej informacji:
-> - [Nadawanie uprawnień](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#nadanie-uprawnie%C5%84-podmiotowych)
+> - [Nadawanie uprawnień](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#nadanie-uprawnie%C5%84-podmiotowych)
 
-**Wymagane uprawnienia**: `CredentialsManage`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane uprawnienie**: `CredentialsManage`.
 
 ### Example Usage
 
@@ -225,7 +252,7 @@ $request = new Operations\GrantAuthorizationsRequest(
     permission: Components\EntityAuthorizationPermissionType::SelfInvoicing,
     description: 'działanie w imieniu 3393244202 w kontekście 7762811692, Firma sp. z o.o.',
     subjectDetails: new Operations\GrantAuthorizationsSubjectDetails(
-        fullName: 'Jon Wuckert',
+        fullName: 'Firma sp. z o.o.',
     ),
 );
 
@@ -250,11 +277,15 @@ if ($response->permissionsOperationResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## grantIndirectly
 
@@ -268,13 +299,18 @@ Uprawnienie selektywne może być nadane wyłącznie wtedy, gdy klient nadał wc
 W żądaniu określane są nadawane uprawnienia ze zbioru:  
 - **InvoiceWrite** – wystawianie faktur  
 - **InvoiceRead** – przeglądanie faktur  
+- **CollectiveIdentifierManage** – zarządzanie identyfikatorami zbiorczymi  
             
 Metoda pozwala na wybór dowolnej kombinacji powyższych uprawnień.
 
 > Więcej informacji:
-> - [Nadawanie uprawnień](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#nadanie-uprawnie%C5%84-w-spos%C3%B3b-po%C5%9Bredni)
+> - [Nadawanie uprawnień](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#nadanie-uprawnie%C5%84-w-spos%C3%B3b-po%C5%9Bredni)
 
-**Wymagane uprawnienia**: `CredentialsManage`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane uprawnienie**: `CredentialsManage`.
 
 ### Example Usage
 
@@ -309,7 +345,11 @@ $request = new Operations\GrantIndirectlyRequest(
     ],
     description: 'praca dla klienta 5687926712; uprawniony PESEL: 22271569167, Adam Abacki; pośrednik 3936518395',
     subjectDetails: new Operations\GrantIndirectlySubjectDetails(
-        subjectDetailsType: Components\PersonPermissionSubjectDetailsType::PersonByFingerprintWithIdentifier,
+        subjectDetailsType: Components\PersonPermissionSubjectDetailsType::PersonByIdentifier,
+        personById: new Operations\GrantIndirectlyPersonById(
+            firstName: 'Adam',
+            lastName: 'Abacki',
+        ),
     ),
 );
 
@@ -334,11 +374,15 @@ if ($response->permissionsOperationResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## grantToSubunits
 
@@ -380,9 +424,13 @@ Uprawnienia administratora jednostki podrzędnej obejmują:
 Metoda automatycznie nadaje powyższe uprawnienie, bez konieczności podawania go w żądaniu.
             
 > Więcej informacji:
-> - [Nadawanie uprawnień](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#nadanie-uprawnie%C5%84-administratora-podmiotu-podrz%C4%99dnego)
+> - [Nadawanie uprawnień](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#nadanie-uprawnie%C5%84-administratora-podmiotu-podrz%C4%99dnego)
 
-**Wymagane uprawnienia**: `SubunitManage`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane uprawnienie**: `SubunitManage`.
 
 ### Example Usage
 
@@ -415,6 +463,10 @@ $request = new Operations\GrantToSubunitsRequest(
     subunitName: 'Jednostka 014',
     subjectDetails: new Operations\GrantToSubunitsSubjectDetails(
         subjectDetailsType: Components\PersonPermissionSubjectDetailsType::PersonByIdentifier,
+        personById: new Operations\GrantToSubunitsPersonById(
+            firstName: 'Adam',
+            lastName: 'Abacki',
+        ),
     ),
 );
 
@@ -439,11 +491,15 @@ if ($response->permissionsOperationResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## grantRights
 
@@ -460,13 +516,18 @@ Uprawnienia administratora podmiotu unijnego obejmują:
 - **InvoiceWrite** – wystawianie faktur  
 - **InvoiceRead** – przeglądanie faktur  
 - **Introspection** – przeglądanie historii sesji  
+- **CollectiveIdentifierManage** – zarządzanie identyfikatorami zbiorczymi 
             
 Metoda automatycznie nadaje wszystkie powyższe uprawnienia, bez konieczności ich wskazywania w żądaniu.
             
 > Więcej informacji:
-> - [Nadawanie uprawnień](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#nadanie-uprawnie%C5%84-administratora-podmiotu-unijnego)
+> - [Nadawanie uprawnień](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#nadanie-uprawnie%C5%84-administratora-podmiotu-unijnego)
 
-**Wymagane uprawnienia**: `CredentialsManage`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane uprawnienie**: `CredentialsManage`.
 
 ### Example Usage
 
@@ -493,16 +554,24 @@ $request = new Operations\GrantRightsRequest(
     ),
     contextIdentifier: new Operations\GrantRightsContextIdentifier(
         type: Components\EuEntityAdministrationPermissionsContextIdentifierType::NipVatUe,
-        value: '7762811692-DE123456789012',
+        value: '7762811692-DE123456789',
     ),
     description: 'Opis uprawnienia',
     euEntityName: 'Firma G.m.b.H.',
     subjectDetails: new Operations\GrantRightsSubjectDetails(
         subjectDetailsType: Components\EuEntityPermissionSubjectDetailsType::PersonByFingerprintWithIdentifier,
+        personByFpWithId: new Operations\GrantRightsPersonByFpWithId(
+            firstName: 'Adam',
+            lastName: 'Abacki',
+            identifier: new Operations\GrantRightsIdentifier(
+                type: Components\PersonIdentifierType::Pesel,
+                value: '15062788702',
+            ),
+        ),
     ),
     euEntityDetails: new Operations\EuEntityDetails(
-        fullName: 'Ismael Koelpin',
-        address: '111 Hessel Land',
+        fullName: 'Firma G.m.b.H.',
+        address: 'Warszawa ul. Świętokrzyska 4824 00-916 Warszawa',
     ),
 );
 
@@ -527,11 +596,15 @@ if ($response->permissionsOperationResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## grantToEuEntities
 
@@ -544,13 +617,18 @@ Jedynym sposobem identyfikacji uprawnianego jest odcisk palca certyfikatu kwalif
 W żądaniu określane są nadawane uprawnienia ze zbioru:  
 - **InvoiceWrite** – wystawianie faktur  
 - **InvoiceRead** – przeglądanie faktur  
+- **CollectiveIdentifierManage** – zarządzanie identyfikatorami zbiorczymi 
             
 Metoda pozwala na wybór dowolnej kombinacji powyższych uprawnień.
 
 > Więcej informacji:
-> - [Nadawanie uprawnień](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#nadanie-uprawnie%C5%84-reprezentanta-podmiotu-unijnego)
+> - [Nadawanie uprawnień](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#nadanie-uprawnie%C5%84-reprezentanta-podmiotu-unijnego)
 
-**Wymagane uprawnienia**: `VatUeManage`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane uprawnienie**: `VatUeManage`.
 
 ### Example Usage
 
@@ -581,7 +659,15 @@ $request = new Operations\GrantToEuEntitiesRequest(
     ],
     description: 'Opis uprawnienia',
     subjectDetails: new Operations\GrantToEuEntitiesSubjectDetails(
-        subjectDetailsType: Components\EuEntityPermissionSubjectDetailsType::PersonByFingerprintWithoutIdentifier,
+        subjectDetailsType: Components\EuEntityPermissionSubjectDetailsType::PersonByFingerprintWithIdentifier,
+        personByFpWithId: new Operations\GrantToEuEntitiesPersonByFpWithId(
+            firstName: 'Adam',
+            lastName: 'Abacki',
+            identifier: new Operations\GrantToEuEntitiesIdentifier(
+                type: Components\PersonIdentifierType::Pesel,
+                value: '15062788702',
+            ),
+        ),
     ),
 );
 
@@ -606,11 +692,15 @@ if ($response->permissionsOperationResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## revoke
 
@@ -619,9 +709,13 @@ Wymagane jest wcześniejsze odczytanie uprawnień w celu uzyskania
 identyfikatora uprawnienia, które ma zostać odebrane.
 
 > Więcej informacji:
-> - [Odbieranie uprawnień](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#odebranie-uprawnie%C5%84)
+> - [Odbieranie uprawnień](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#odebranie-uprawnie%C5%84)
 
-**Wymagane uprawnienia**: `CredentialsManage`, `VatUeManage`, `SubunitManage`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane jedno z uprawnień**: `CredentialsManage`, `VatUeManage`, `SubunitManage`.
 
 ### Example Usage
 
@@ -662,11 +756,15 @@ if ($response->permissionsOperationResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## revokeAuthorizations
 
@@ -675,9 +773,13 @@ Wymagane jest wcześniejsze odczytanie uprawnień w celu uzyskania
 identyfikatora uprawnienia, które ma zostać odebrane.
             
 > Więcej informacji:
-> - [Odbieranie uprawnień](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#odebranie-uprawnie%C5%84-podmiotowych)
+> - [Odbieranie uprawnień](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#odebranie-uprawnie%C5%84-podmiotowych)
 
-**Wymagane uprawnienia**: `CredentialsManage`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane uprawnienie**: `CredentialsManage`.
 
 ### Example Usage
 
@@ -718,15 +820,25 @@ if ($response->permissionsOperationResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getOperationStatus
 
-Zwraca status operacji asynchronicznej związanej z nadaniem lub odebraniem uprawnień.
+Zwraca status operacji asynchronicznej związanej z nadaniem lub odebraniem uprawnień.       
+
+Status operacji jest dostępny przez 30 dni.
+
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
 
 ### Example Usage
 
@@ -767,17 +879,26 @@ if ($response->permissionsOperationStatusResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\GoneProblemDetailsException            | 410                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## checkAttachmentStatus
 
 Sprawdzenie czy obecny kontekst posiada zgodę na wystawianie faktur z załącznikiem.
 
-**Wymagane uprawnienia**: `CredentialsManage`, `CredentialsRead`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane jedno z uprawnień**: `CredentialsManage`, `CredentialsRead`.
 
 ### Example Usage
 
@@ -812,15 +933,20 @@ if ($response->checkAttachmentPermissionStatusResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getPersonalGrants
 
- Metoda pozwala na odczytanie własnych uprawnień uwierzytelnionego klienta API w bieżącym kontekście logowania.  
+ Metoda pozwala na odczytanie własnych uprawnień uwierzytelnionego
+klienta API w bieżącym kontekście logowania.  
 
  W odpowiedzi przekazywane są następujące uprawnienia:  
  - nadane w sposób bezpośredni w bieżącym kontekście  
@@ -837,6 +963,7 @@ if ($response->checkAttachmentPermissionStatusResponse !== null) {
  - **SubunitManage** – zarządzanie podmiotami podrzędnymi  
  - **EnforcementOperations** – wykonywanie operacji egzekucyjnych  
  - **VatEuManage** – zarządzanie uprawnieniami w ramach podmiotu unijnego  
+ - **CollectiveIdentifierManage** – zarządzanie identyfikatorami zbiorczymi  
 
  Odpowiedź może być filtrowana na podstawie następujących parametrów:  
  - **contextIdentifier** – identyfikator podmiotu, który nadał uprawnienie do obsługi faktur  
@@ -851,7 +978,11 @@ Zapytanie zwraca **jedną stronę wyników** o numerze i rozmiarze podanym w śc
 - W takim przypadku można wywołać zapytanie ponownie z kolejnym numerem strony.
 
  > Więcej informacji:
- > - [Pobieranie listy uprawnień](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#pobranie-listy-w%C5%82asnych-uprawnie%C5%84)
+ > - [Pobieranie listy uprawnień](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#pobranie-listy-w%C5%82asnych-uprawnie%C5%84)
+
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
 
 **Sortowanie:**
 
@@ -914,15 +1045,20 @@ if ($response->queryPersonalPermissionsResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getPersonGrants
 
- Metoda pozwala na odczytanie uprawnień nadanych osobie fizycznej lub podmiotowi.  
+ Metoda pozwala na odczytanie uprawnień nadanych osobie fizycznej lub
+podmiotowi.  
  Lista pobranych uprawnień może być dwóch rodzajów:  
  - Lista wszystkich uprawnień obowiązujących w bieżącym kontekście logowania (używana, gdy administrator chce przejrzeć uprawnienia wszystkich użytkowników w bieżącym kontekście)  
  - Lista wszystkich uprawnień nadanych w bieżącym kontekście przez uwierzytelnionego klienta API (używana, gdy administrator chce przejrzeć listę nadanych przez siebie uprawnień w bieżącym kontekście)  
@@ -943,6 +1079,7 @@ if ($response->queryPersonalPermissionsResponse !== null) {
  - **Introspection** – przeglądanie historii sesji  
  - **SubunitManage** – zarządzanie podmiotami podrzędnymi  
  - **EnforcementOperations** – wykonywanie operacji egzekucyjnych  
+ - **CollectiveIdentifierManage** – zarządzanie identyfikatorami zbiorczymi  
 
  Odpowiedź może być filtrowana na podstawie parametrów:  
  - **authorIdentifier** – identyfikator osoby, która nadała uprawnienie  
@@ -959,7 +1096,11 @@ Zapytanie zwraca **jedną stronę wyników** o numerze i rozmiarze podanym w śc
 - W takim przypadku można wywołać zapytanie ponownie z kolejnym numerem strony.
 
  > Więcej informacji:
- > - [Pobieranie listy uprawnień](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#pobranie-listy-uprawnie%C5%84-do-pracy-w-ksef-nadanych-osobom-fizycznym-lub-podmiotom)
+ > - [Pobieranie listy uprawnień](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#pobranie-listy-uprawnie%C5%84-do-pracy-w-ksef-nadanych-osobom-fizycznym-lub-podmiotom)
+
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
 
 **Sortowanie:**
 
@@ -968,7 +1109,7 @@ Zapytanie zwraca **jedną stronę wyników** o numerze i rozmiarze podanym w śc
 
 
 
-**Wymagane uprawnienia**: `CredentialsManage`, `CredentialsRead`, `SubunitManage`.
+**Wymagane jedno z uprawnień**: `CredentialsManage`, `CredentialsRead`, `SubunitManage`.
 
 ### Example Usage
 
@@ -1028,15 +1169,20 @@ if ($response->queryPersonPermissionsResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getSubunitsGrants
 
- Metoda pozwala na odczytanie uprawnień do zarządzania uprawnieniami nadanych administratorom:  
+ Metoda pozwala na odczytanie uprawnień do zarządzania uprawnieniami
+nadanych administratorom:  
  - jednostek podrzędnych identyfikowanych identyfikatorem wewnętrznym  
  - podmiotów podrzędnych (podrzędnych JST lub członków grupy VAT) identyfikowanych przez NIP  
 
@@ -1053,7 +1199,11 @@ Zapytanie zwraca **jedną stronę wyników** o numerze i rozmiarze podanym w śc
 - W takim przypadku można wywołać zapytanie ponownie z kolejnym numerem strony.
 
  > Więcej informacji:
- > - [Pobieranie listy uprawnień](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#pobranie-listy-uprawnie%C5%84-administrator%C3%B3w-jednostek-i-podmiot%C3%B3w-podrz%C4%99dnych)
+ > - [Pobieranie listy uprawnień](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#pobranie-listy-uprawnie%C5%84-administrator%C3%B3w-jednostek-i-podmiot%C3%B3w-podrz%C4%99dnych)
+
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
 
 **Sortowanie:**
 
@@ -1062,7 +1212,7 @@ Zapytanie zwraca **jedną stronę wyników** o numerze i rozmiarze podanym w śc
 
 
 
-**Wymagane uprawnienia**: `CredentialsManage`, `CredentialsRead`, `SubunitManage`.
+**Wymagane jedno z uprawnień**: `CredentialsManage`, `CredentialsRead`, `SubunitManage`.
 
 ### Example Usage
 
@@ -1114,16 +1264,118 @@ if ($response->querySubunitPermissionsResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
+
+## getEntityGrants
+
+ Metoda pozwala na odczytanie otrzymanych uprawnień do obsługi faktur w
+bieżącym kontekście logowania.  
+
+ W odpowiedzi przekazywane są następujące uprawnienia:  
+ - nadane podmiotowi do obsługi faktur przez inny podmiot 
+
+ Uprawnienia zwracane przez operację obejmują:  
+ - **InvoiceWrite** – wystawianie faktur  
+ - **InvoiceRead** – przeglądanie faktur  
+ - **CollectiveIdentifierManage** – zarządzanie identyfikatorami zbiorczymi  
+
+ Odpowiedź może być filtrowana na podstawie następujących parametrów:  
+ - **contextIdentifier** – identyfikator podmiotu, który nadał uprawnienie do obsługi faktur  
+
+#### Stronicowanie wyników
+Zapytanie zwraca **jedną stronę wyników** o numerze i rozmiarze podanym w ścieżce.
+- Przy pierwszym wywołaniu należy ustawić parametr `pageOffset = 0`.  
+- Jeżeli dostępna jest kolejna strona wyników, w odpowiedzi pojawi się flaga **`hasMore`**.  
+- W takim przypadku można wywołać zapytanie ponownie z kolejnym numerem strony.
+
+ > Więcej informacji:
+ > - [Pobieranie listy uprawnień](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#pobranie-listy-uprawnie%C5%84-do-obs%C5%82ugi-faktur-w-bie%C5%BC%C4%85cym-kontek%C5%9Bcie)
+
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Sortowanie:**
+
+- startDate (Desc)
+- id (Asc)
+
+
+
+**Wymagane jedno z uprawnień**: `CredentialsManage`, `CredentialsRead`.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="getEntityGrants" method="post" path="/permissions/query/entities/grants" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Intermedia\Ksef\Apiv2;
+use Intermedia\Ksef\Apiv2\Models\Components;
+
+$sdk = Apiv2\Client::builder()
+    ->setSecurity(
+        '<YOUR_BEARER_TOKEN_HERE>'
+    )
+    ->build();
+
+$entityPermissionsQueryRequest = new Components\EntityPermissionsQueryRequest(
+    contextIdentifier: new Components\EntityPermissionsQueryRequestContextIdentifier(
+        type: Components\EntityPermissionsContextIdentifierType::Nip,
+        value: '3568707925',
+    ),
+);
+
+$response = $sdk->permissions->getEntityGrants(
+    pageOffset: 0,
+    pageSize: 10,
+    entityPermissionsQueryRequest: $entityPermissionsQueryRequest
+
+);
+
+if ($response->queryEntityPermissionsResponse !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                             | Type                                                                                                  | Required                                                                                              | Description                                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `pageOffset`                                                                                          | *?int*                                                                                                | :heavy_minus_sign:                                                                                    | Numer strony wyników.                                                                                 |
+| `pageSize`                                                                                            | *?int*                                                                                                | :heavy_minus_sign:                                                                                    | Rozmiar strony wyników.                                                                               |
+| `entityPermissionsQueryRequest`                                                                       | [?Components\EntityPermissionsQueryRequest](../../Models/Components/EntityPermissionsQueryRequest.md) | :heavy_minus_sign:                                                                                    | N/A                                                                                                   |
+
+### Response
+
+**[?Operations\GetEntityGrantsResponse](../../Models/Operations/GetEntityGrantsResponse.md)**
+
+### Errors
+
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getEntityRoles
 
- Metoda pozwala na **odczytanie listy ról podmiotu bieżącego kontekstu logowania**.
-
+ Metoda pozwala na **odczytanie listy ról podmiotu bieżącego kontekstu
+logowania**.
 #### Role podmiotów zwracane przez operację:
 - **CourtBailiff** – komornik sądowy  
 - **EnforcementAuthority** – organ egzekucyjny  
@@ -1139,7 +1391,11 @@ Zapytanie zwraca **jedną stronę wyników** o numerze i rozmiarze podanym w śc
 - W takim przypadku można wywołać zapytanie ponownie z kolejnym numerem strony.
  
  > Więcej informacji:
- > - [Pobieranie listy ról](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#pobranie-listy-r%C3%B3l-podmiotu)
+ > - [Pobieranie listy ról](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#pobranie-listy-r%C3%B3l-podmiotu)
+
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
 
 **Sortowanie:**
 
@@ -1148,7 +1404,7 @@ Zapytanie zwraca **jedną stronę wyników** o numerze i rozmiarze podanym w śc
 
 
 
-**Wymagane uprawnienia**: `CredentialsManage`, `CredentialsRead`.
+**Wymagane jedno z uprawnień**: `CredentialsManage`, `CredentialsRead`.
 
 ### Example Usage
 
@@ -1192,11 +1448,15 @@ if ($response->queryEntityRolesResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getSubordinateEntitiesRoles
 
@@ -1219,7 +1479,11 @@ Zapytanie zwraca **jedną stronę wyników** o numerze i rozmiarze podanym w śc
 - W takim przypadku można wywołać zapytanie ponownie z kolejnym numerem strony.
   
  > Więcej informacji:
- > - [Pobieranie listy podmiotów podrzędnych](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#pobranie-listy-podmiot%C3%B3w-podrz%C4%99dnych)
+ > - [Pobieranie listy podmiotów podrzędnych](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#pobranie-listy-podmiot%C3%B3w-podrz%C4%99dnych)
+
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
 
 **Sortowanie:**
 
@@ -1228,7 +1492,7 @@ Zapytanie zwraca **jedną stronę wyników** o numerze i rozmiarze podanym w śc
 
 
 
-**Wymagane uprawnienia**: `CredentialsManage`, `CredentialsRead`, `SubunitManage`.
+**Wymagane jedno z uprawnień**: `CredentialsManage`, `CredentialsRead`, `SubunitManage`.
 
 ### Example Usage
 
@@ -1280,11 +1544,15 @@ if ($response->querySubordinateEntityRolesResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getAuthorizationsGrants
 
@@ -1312,7 +1580,11 @@ Zapytanie zwraca **jedną stronę wyników** o numerze i rozmiarze podanym w śc
 - W takim przypadku można wywołać zapytanie ponownie z kolejnym numerem strony.
 
  > Więcej informacji:
- > - [Pobieranie listy uprawnień](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#pobranie-listy-uprawnie%C5%84-podmiotowych-do-obs%C5%82ugi-faktur)
+ > - [Pobieranie listy uprawnień](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#pobranie-listy-uprawnie%C5%84-podmiotowych-do-obs%C5%82ugi-faktur)
+
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
 
 **Sortowanie:**
 
@@ -1321,7 +1593,7 @@ Zapytanie zwraca **jedną stronę wyników** o numerze i rozmiarze podanym w śc
 
 
 
-**Wymagane uprawnienia**: `CredentialsManage`, `CredentialsRead`, `PefInvoiceWrite`.
+**Wymagane jedno z uprawnień**: `CredentialsManage`, `CredentialsRead`, `PefInvoiceWrite`.
 
 ### Example Usage
 
@@ -1380,15 +1652,20 @@ if ($response->queryEntityAuthorizationPermissionsResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getEuEntityGrants
 
- Metoda pozwala na odczytanie uprawnień administratorów lub reprezentantów podmiotów unijnych:  
+ Metoda pozwala na odczytanie uprawnień administratorów lub
+reprezentantów podmiotów unijnych:  
  - Jeżeli kontekstem logowania jest NIP, możliwe jest odczytanie uprawnień administratorów podmiotów unijnych powiązanych z podmiotem bieżącego kontekstu, czyli takich, dla których pierwszy człon kontekstu złożonego jest równy NIP-owi kontekstu logowania.  
  - Jeżeli kontekst logowania jest złożony (NIP-VAT UE), możliwe jest pobranie wszystkich uprawnień administratorów i reprezentantów podmiotu w bieżącym kontekście złożonym.  
 
@@ -1397,6 +1674,7 @@ if ($response->queryEntityAuthorizationPermissionsResponse !== null) {
  - **InvoiceWrite** – wystawianie faktur  
  - **InvoiceRead** – przeglądanie faktur  
  - **Introspection** – przeglądanie historii sesji  
+ - **CollectiveIdentifierManage** – zarządzanie identyfikatorami zbiorczymi 
 
  Odpowiedź może być filtrowana na podstawie następujących parametrów:  
  - **vatUeIdentifier** – identyfikator podmiotu unijnego  
@@ -1410,7 +1688,11 @@ Zapytanie zwraca **jedną stronę wyników** o numerze i rozmiarze podanym w śc
 - W takim przypadku można wywołać zapytanie ponownie z kolejnym numerem strony.
  
  > Więcej informacji:
- > - [Pobieranie listy uprawnień](https://github.com/CIRFMF/ksef-docs/blob/main/uprawnienia.md#pobranie-listy-uprawnie%C5%84-administrator%C3%B3w-lub-reprezentant%C3%B3w-podmiot%C3%B3w-unijnych-uprawnionych-do-samofakturowania)
+ > - [Pobieranie listy uprawnień](https://github.com/CIRFMF/ksef-api/blob/main/uprawnienia.md#pobranie-listy-uprawnie%C5%84-administrator%C3%B3w-lub-reprezentant%C3%B3w-podmiot%C3%B3w-unijnych-uprawnionych-do-samofakturowania)
+
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
 
 **Sortowanie:**
 
@@ -1419,7 +1701,7 @@ Zapytanie zwraca **jedną stronę wyników** o numerze i rozmiarze podanym w śc
 
 
 
-**Wymagane uprawnienia**: `CredentialsManage`, `CredentialsRead`, `VatUeManage`.
+**Wymagane jedno z uprawnień**: `CredentialsManage`, `CredentialsRead`, `VatUeManage`.
 
 ### Example Usage
 
@@ -1439,7 +1721,7 @@ $sdk = Apiv2\Client::builder()
     ->build();
 
 $euEntityPermissionsQueryRequest = new Components\EuEntityPermissionsQueryRequest(
-    vatUeIdentifier: 'DE123456789012',
+    vatUeIdentifier: 'DE123456789',
     permissionTypes: [
         Components\EuEntityPermissionsQueryPermissionType::VatUeManage,
         Components\EuEntityPermissionsQueryPermissionType::Introspection,
@@ -1472,8 +1754,12 @@ if ($response->queryEuEntityPermissionsResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |

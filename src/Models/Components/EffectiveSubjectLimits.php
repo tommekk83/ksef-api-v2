@@ -13,7 +13,7 @@ class EffectiveSubjectLimits
 {
     /**
      *
-     * @var ?EffectiveSubjectLimitsEnrollment $enrollment
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\EffectiveSubjectLimitsEnrollment $enrollment
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('enrollment')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EffectiveSubjectLimitsEnrollment|null')]
@@ -22,7 +22,7 @@ class EffectiveSubjectLimits
 
     /**
      *
-     * @var ?EffectiveSubjectLimitsCertificate $certificate
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\EffectiveSubjectLimitsCertificate $certificate
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('certificate')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EffectiveSubjectLimitsCertificate|null')]
@@ -30,8 +30,8 @@ class EffectiveSubjectLimits
     public ?EffectiveSubjectLimitsCertificate $certificate = null;
 
     /**
-     * @param  ?EffectiveSubjectLimitsEnrollment  $enrollment
-     * @param  ?EffectiveSubjectLimitsCertificate  $certificate
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\EffectiveSubjectLimitsEnrollment  $enrollment
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\EffectiveSubjectLimitsCertificate  $certificate
      * @phpstan-pure
      */
     public function __construct(?EffectiveSubjectLimitsEnrollment $enrollment = null, ?EffectiveSubjectLimitsCertificate $certificate = null)

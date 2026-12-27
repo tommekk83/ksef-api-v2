@@ -14,7 +14,7 @@ class QueryCertificatesResponse
     /**
      * Lista certyfikatów spełniających kryteria wyszukiwania.
      *
-     * @var array<CertificateListItem> $certificates
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\CertificateListItem> $certificates
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('certificates')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\CertificateListItem>')]
@@ -29,7 +29,7 @@ class QueryCertificatesResponse
     public bool $hasMore;
 
     /**
-     * @param  array<CertificateListItem>  $certificates
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\CertificateListItem>  $certificates
      * @param  bool  $hasMore
      * @phpstan-pure
      */

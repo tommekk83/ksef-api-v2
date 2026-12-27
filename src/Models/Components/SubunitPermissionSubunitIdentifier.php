@@ -22,7 +22,7 @@ class SubunitPermissionSubunitIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var SubunitPermissionsSubunitIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionsSubunitIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionsSubunitIdentifierType')]
@@ -37,7 +37,7 @@ class SubunitPermissionSubunitIdentifier
     public string $value;
 
     /**
-     * @param  SubunitPermissionsSubunitIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionsSubunitIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

@@ -22,7 +22,7 @@ class SessionsQueryResponseItem
     /**
      * Status sesji.
      *
-     * @var StatusInfo $status
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\StatusInfo $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\StatusInfo')]
@@ -79,7 +79,7 @@ class SessionsQueryResponseItem
 
     /**
      * @param  string  $referenceNumber
-     * @param  StatusInfo  $status
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\StatusInfo  $status
      * @param  \DateTime  $dateCreated
      * @param  \DateTime  $dateUpdated
      * @param  int  $totalInvoiceCount

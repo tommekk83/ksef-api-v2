@@ -23,7 +23,7 @@ class GrantIndirectlyTargetIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var Components\IndirectPermissionsTargetIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\IndirectPermissionsTargetIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\IndirectPermissionsTargetIdentifierType')]
@@ -39,7 +39,7 @@ class GrantIndirectlyTargetIdentifier
     public ?string $value = null;
 
     /**
-     * @param  Components\IndirectPermissionsTargetIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\IndirectPermissionsTargetIdentifierType  $type
      * @param  ?string  $value
      * @phpstan-pure
      */

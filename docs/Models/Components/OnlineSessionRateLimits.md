@@ -1,6 +1,6 @@
 # OnlineSessionRateLimits
 
-Limity dla otwierania/zamykania sesji interaktywnych.
+Limity dla otwierania sesji interaktywnych.
 
 
 ## Fields

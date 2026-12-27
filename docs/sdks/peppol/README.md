@@ -10,10 +10,15 @@
 
 Zwraca listę dostawców usług Peppol zarejestrowanych w systemie.
 
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
 **Sortowanie:**
 
 - dateCreated (Desc)
 - id (Asc)
+
 
 
 
@@ -59,8 +64,10 @@ if ($response->queryPeppolProvidersResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |

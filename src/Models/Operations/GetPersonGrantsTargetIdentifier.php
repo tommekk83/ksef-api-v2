@@ -23,7 +23,7 @@ class GetPersonGrantsTargetIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var Components\PersonPermissionsTargetIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionsTargetIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionsTargetIdentifierType')]
@@ -39,7 +39,7 @@ class GetPersonGrantsTargetIdentifier
     public ?string $value = null;
 
     /**
-     * @param  Components\PersonPermissionsTargetIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionsTargetIdentifierType  $type
      * @param  ?string  $value
      * @phpstan-pure
      */

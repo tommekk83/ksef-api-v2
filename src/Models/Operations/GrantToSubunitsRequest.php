@@ -20,7 +20,7 @@ class GrantToSubunitsRequest
      * | Pesel | 11 cyfrowy numer PESEL |
      * | Fingerprint | Odcisk palca certyfikatu |
      *
-     * @var GrantToSubunitsSubjectIdentifier $subjectIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantToSubunitsSubjectIdentifier $subjectIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantToSubunitsSubjectIdentifier')]
@@ -34,7 +34,7 @@ class GrantToSubunitsRequest
      * | Nip | 10 cyfrowy numer NIP |
      * | InternalId | Dwuczłonowy identyfikator składający się z numeru NIP i 5 cyfr: `{nip}-{5_cyfr}` |
      *
-     * @var GrantToSubunitsContextIdentifier $contextIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantToSubunitsContextIdentifier $contextIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('contextIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantToSubunitsContextIdentifier')]
@@ -51,7 +51,7 @@ class GrantToSubunitsRequest
     /**
      * Dane podmiotu, któremu nadawane są uprawnienia.
      *
-     * @var GrantToSubunitsSubjectDetails $subjectDetails
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantToSubunitsSubjectDetails $subjectDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetails')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantToSubunitsSubjectDetails')]
@@ -67,10 +67,10 @@ class GrantToSubunitsRequest
     public ?string $subunitName = null;
 
     /**
-     * @param  GrantToSubunitsSubjectIdentifier  $subjectIdentifier
-     * @param  GrantToSubunitsContextIdentifier  $contextIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantToSubunitsSubjectIdentifier  $subjectIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantToSubunitsContextIdentifier  $contextIdentifier
      * @param  string  $description
-     * @param  GrantToSubunitsSubjectDetails  $subjectDetails
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantToSubunitsSubjectDetails  $subjectDetails
      * @param  ?string  $subunitName
      * @phpstan-pure
      */

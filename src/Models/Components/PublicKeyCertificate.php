@@ -20,6 +20,22 @@ class PublicKeyCertificate
     public string $certificate;
 
     /**
+     * Identyfikator certyfikatu.
+     *
+     * @var string $certificateId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('certificateId')]
+    public string $certificateId;
+
+    /**
+     * Identyfikator klucza, używany jako selektor w wywołaniach, w których klient wskazuje, jakiego klucza publicznego użył do szyfrowania.
+     *
+     * @var string $publicKeyId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('publicKeyId')]
+    public string $publicKeyId;
+
+    /**
      * Data początku obowiązywania certyfikatu.
      *
      * @var \DateTime $validFrom
@@ -44,7 +60,7 @@ class PublicKeyCertificate
      * | SymmetricKeyEncryption | Szyfrowanie klucza symetrycznego wykorzystywanego do szyfrowania przesyłanych faktur. |
      *
      *
-     * @var array<PublicKeyCertificateUsage> $usage
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\PublicKeyCertificateUsage> $usage
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('usage')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\PublicKeyCertificateUsage>')]
@@ -52,14 +68,18 @@ class PublicKeyCertificate
 
     /**
      * @param  string  $certificate
+     * @param  string  $certificateId
+     * @param  string  $publicKeyId
      * @param  \DateTime  $validFrom
      * @param  \DateTime  $validTo
-     * @param  array<PublicKeyCertificateUsage>  $usage
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\PublicKeyCertificateUsage>  $usage
      * @phpstan-pure
      */
-    public function __construct(string $certificate, \DateTime $validFrom, \DateTime $validTo, array $usage)
+    public function __construct(string $certificate, string $certificateId, string $publicKeyId, \DateTime $validFrom, \DateTime $validTo, array $usage)
     {
         $this->certificate = $certificate;
+        $this->certificateId = $certificateId;
+        $this->publicKeyId = $publicKeyId;
         $this->validFrom = $validFrom;
         $this->validTo = $validTo;
         $this->usage = $usage;

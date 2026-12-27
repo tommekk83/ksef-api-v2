@@ -187,3 +187,8 @@
 | `Zar` | ZAR   |
 | `Zmw` | ZMW   |
 | `Zwl` | ZWL   |
+| `Cnh` | CNH   |
+| `Ved` | VED   |
+| `Xts` | XTS   |
+| `Zwg` | ZWG   |
+| `Sle` | SLE   |

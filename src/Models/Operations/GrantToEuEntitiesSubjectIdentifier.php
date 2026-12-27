@@ -21,7 +21,7 @@ class GrantToEuEntitiesSubjectIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var Components\EuEntityPermissionsSubjectIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionsSubjectIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionsSubjectIdentifierType')]
@@ -36,7 +36,7 @@ class GrantToEuEntitiesSubjectIdentifier
     public string $value;
 
     /**
-     * @param  Components\EuEntityPermissionsSubjectIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionsSubjectIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

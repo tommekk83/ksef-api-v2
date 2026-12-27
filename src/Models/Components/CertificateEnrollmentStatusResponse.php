@@ -31,7 +31,7 @@ class CertificateEnrollmentStatusResponse
      * | 500 | Nieznany błąd | - |
      * | 550 | Operacja została anulowana przez system | Przetwarzanie zostało przerwane z przyczyn wewnętrznych systemu. Spróbuj ponownie |
      *
-     * @var StatusInfo $status
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\StatusInfo $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\StatusInfo')]
@@ -50,7 +50,7 @@ class CertificateEnrollmentStatusResponse
 
     /**
      * @param  \DateTime  $requestDate
-     * @param  StatusInfo  $status
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\StatusInfo  $status
      * @param  ?string  $certificateSerialNumber
      * @phpstan-pure
      */

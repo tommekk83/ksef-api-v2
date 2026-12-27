@@ -13,4 +13,5 @@ enum EuEntityPermissionType: string
 {
     case InvoiceWrite = 'InvoiceWrite';
     case InvoiceRead = 'InvoiceRead';
+    case CollectiveIdentifierManage = 'CollectiveIdentifierManage';
 }

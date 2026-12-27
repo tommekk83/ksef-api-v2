@@ -10,11 +10,16 @@ namespace Intermedia\Ksef\Apiv2\Models\Errors;
 
 use Intermedia\Ksef\Apiv2\Models\Components;
 use Intermedia\Ksef\Apiv2\Utils;
+/**
+ * ExceptionResponse
+ *
+ * @deprecated  class: This will be removed in a future release, please migrate away from it as soon as possible.
+ */
 class ExceptionResponse
 {
     /**
      *
-     * @var ?Components\Exception $exception
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\Exception $exception
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('exception')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\Exception|null')]
@@ -32,7 +37,7 @@ class ExceptionResponse
 
     /**
      * @param  ?\Psr\Http\Message\ResponseInterface  $rawResponse
-     * @param  ?Components\Exception  $exception
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\Exception  $exception
      * @phpstan-pure
      */
     public function __construct(?\Psr\Http\Message\ResponseInterface $rawResponse = null, ?Components\Exception $exception = null)

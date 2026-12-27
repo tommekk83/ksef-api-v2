@@ -40,7 +40,7 @@ class OpenBatchSessionResponse
      *  * <b>401</b> – nieprawidłowe uwierzytelnienie,
      *  * <b>403</b> – brak uprawnień do zapisu (np.upłynął czas na zapis).
      *
-     * @var array<PartUploadRequest> $partUploadRequests
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\PartUploadRequest> $partUploadRequests
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('partUploadRequests')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\PartUploadRequest>')]
@@ -48,7 +48,7 @@ class OpenBatchSessionResponse
 
     /**
      * @param  string  $referenceNumber
-     * @param  array<PartUploadRequest>  $partUploadRequests
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\PartUploadRequest>  $partUploadRequests
      * @phpstan-pure
      */
     public function __construct(string $referenceNumber, array $partUploadRequests)

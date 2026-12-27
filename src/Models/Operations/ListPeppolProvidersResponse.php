@@ -42,7 +42,7 @@ class ListPeppolProvidersResponse
     /**
      * OK
      *
-     * @var ?Components\QueryPeppolProvidersResponse $queryPeppolProvidersResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\QueryPeppolProvidersResponse $queryPeppolProvidersResponse
      */
     public ?Components\QueryPeppolProvidersResponse $queryPeppolProvidersResponse = null;
 
@@ -51,7 +51,7 @@ class ListPeppolProvidersResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\QueryPeppolProvidersResponse  $queryPeppolProvidersResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\QueryPeppolProvidersResponse  $queryPeppolProvidersResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\QueryPeppolProvidersResponse $queryPeppolProvidersResponse = null, ?array $headers = [])

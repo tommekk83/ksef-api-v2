@@ -19,7 +19,7 @@ class GetAuthorizationsGrantsRequestBody
      * | Granted | Uprawnienia nadane innym podmiotom |
      * | Received | Uprawnienia otrzymane od innych podmiotów |
      *
-     * @var Components\QueryType $queryType
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\QueryType $queryType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('queryType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\QueryType')]
@@ -32,7 +32,7 @@ class GetAuthorizationsGrantsRequestBody
      * | --- | --- |
      * | Nip | 10 cyfrowy numer NIP |
      *
-     * @var ?AuthorizingIdentifier $authorizingIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\AuthorizingIdentifier $authorizingIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorizingIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\AuthorizingIdentifier|null')]
@@ -47,7 +47,7 @@ class GetAuthorizationsGrantsRequestBody
      * | Nip | 10 cyfrowy numer NIP |
      * | PeppolId | Identyfikator dostawcy usług Peppol |
      *
-     * @var ?GetAuthorizationsGrantsAuthorizedIdentifier $authorizedIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\GetAuthorizationsGrantsAuthorizedIdentifier $authorizedIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorizedIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GetAuthorizationsGrantsAuthorizedIdentifier|null')]
@@ -57,7 +57,7 @@ class GetAuthorizationsGrantsRequestBody
     /**
      * Lista rodzajów wyszukiwanych uprawnień.
      *
-     * @var ?array<Components\InvoicePermissionType> $permissionTypes
+     * @var ?array<\Intermedia\Ksef\Apiv2\Models\Components\InvoicePermissionType> $permissionTypes
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissionTypes')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\InvoicePermissionType>|null')]
@@ -65,10 +65,10 @@ class GetAuthorizationsGrantsRequestBody
     public ?array $permissionTypes = null;
 
     /**
-     * @param  Components\QueryType  $queryType
-     * @param  ?AuthorizingIdentifier  $authorizingIdentifier
-     * @param  ?GetAuthorizationsGrantsAuthorizedIdentifier  $authorizedIdentifier
-     * @param  ?array<Components\InvoicePermissionType>  $permissionTypes
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\QueryType  $queryType
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\AuthorizingIdentifier  $authorizingIdentifier
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\GetAuthorizationsGrantsAuthorizedIdentifier  $authorizedIdentifier
+     * @param  ?array<\Intermedia\Ksef\Apiv2\Models\Components\InvoicePermissionType>  $permissionTypes
      * @phpstan-pure
      */
     public function __construct(Components\QueryType $queryType, ?AuthorizingIdentifier $authorizingIdentifier = null, ?GetAuthorizationsGrantsAuthorizedIdentifier $authorizedIdentifier = null, ?array $permissionTypes = null)

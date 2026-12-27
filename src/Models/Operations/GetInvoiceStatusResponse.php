@@ -42,7 +42,7 @@ class GetInvoiceStatusResponse
     /**
      * OK
      *
-     * @var ?Components\SessionInvoiceStatusResponse $sessionInvoiceStatusResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\SessionInvoiceStatusResponse $sessionInvoiceStatusResponse
      */
     public ?Components\SessionInvoiceStatusResponse $sessionInvoiceStatusResponse = null;
 
@@ -51,7 +51,7 @@ class GetInvoiceStatusResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\SessionInvoiceStatusResponse  $sessionInvoiceStatusResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\SessionInvoiceStatusResponse  $sessionInvoiceStatusResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\SessionInvoiceStatusResponse $sessionInvoiceStatusResponse = null, ?array $headers = [])

@@ -42,7 +42,7 @@ class GetEnrollmentDataResponse
     /**
      * OK
      *
-     * @var ?Components\CertificateEnrollmentDataResponse $certificateEnrollmentDataResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\CertificateEnrollmentDataResponse $certificateEnrollmentDataResponse
      */
     public ?Components\CertificateEnrollmentDataResponse $certificateEnrollmentDataResponse = null;
 
@@ -51,7 +51,7 @@ class GetEnrollmentDataResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\CertificateEnrollmentDataResponse  $certificateEnrollmentDataResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\CertificateEnrollmentDataResponse  $certificateEnrollmentDataResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\CertificateEnrollmentDataResponse $certificateEnrollmentDataResponse = null, ?array $headers = [])

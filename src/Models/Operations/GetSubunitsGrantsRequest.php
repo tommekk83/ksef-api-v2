@@ -14,7 +14,7 @@ class GetSubunitsGrantsRequest
 {
     /**
      *
-     * @var ?Components\SubunitPermissionsQueryRequest $subunitPermissionsQueryRequest
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionsQueryRequest $subunitPermissionsQueryRequest
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
     public ?Components\SubunitPermissionsQueryRequest $subunitPermissionsQueryRequest = null;
@@ -38,7 +38,7 @@ class GetSubunitsGrantsRequest
     /**
      * @param  ?int  $pageOffset
      * @param  ?int  $pageSize
-     * @param  ?Components\SubunitPermissionsQueryRequest  $subunitPermissionsQueryRequest
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionsQueryRequest  $subunitPermissionsQueryRequest
      * @phpstan-pure
      */
     public function __construct(?Components\SubunitPermissionsQueryRequest $subunitPermissionsQueryRequest = null, ?int $pageOffset = 0, ?int $pageSize = 10)

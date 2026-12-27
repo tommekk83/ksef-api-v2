@@ -42,7 +42,7 @@ class GetEntityRolesResponse
     /**
      * OK
      *
-     * @var ?Components\QueryEntityRolesResponse $queryEntityRolesResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\QueryEntityRolesResponse $queryEntityRolesResponse
      */
     public ?Components\QueryEntityRolesResponse $queryEntityRolesResponse = null;
 
@@ -51,7 +51,7 @@ class GetEntityRolesResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\QueryEntityRolesResponse  $queryEntityRolesResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\QueryEntityRolesResponse  $queryEntityRolesResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\QueryEntityRolesResponse $queryEntityRolesResponse = null, ?array $headers = [])

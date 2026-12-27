@@ -22,7 +22,7 @@ class AuthorizedEntityIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var EntityAuthorizationsAuthorizedEntityIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationsAuthorizedEntityIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationsAuthorizedEntityIdentifierType')]
@@ -37,7 +37,7 @@ class AuthorizedEntityIdentifier
     public string $value;
 
     /**
-     * @param  EntityAuthorizationsAuthorizedEntityIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationsAuthorizedEntityIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

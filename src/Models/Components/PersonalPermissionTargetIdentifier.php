@@ -23,7 +23,7 @@ class PersonalPermissionTargetIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var PersonalPermissionsTargetIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsTargetIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsTargetIdentifierType')]
@@ -39,7 +39,7 @@ class PersonalPermissionTargetIdentifier
     public ?string $value = null;
 
     /**
-     * @param  PersonalPermissionsTargetIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsTargetIdentifierType  $type
      * @param  ?string  $value
      * @phpstan-pure
      */

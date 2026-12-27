@@ -18,7 +18,7 @@ class SubordinateEntityRolesQueryRequest
      * | --- | --- |
      * | Nip | 10 cyfrowy numer NIP |
      *
-     * @var ?SubordinateEntityRolesQueryRequestSubordinateEntityIdentifier $subordinateEntityIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\SubordinateEntityRolesQueryRequestSubordinateEntityIdentifier $subordinateEntityIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subordinateEntityIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SubordinateEntityRolesQueryRequestSubordinateEntityIdentifier|null')]
@@ -26,7 +26,7 @@ class SubordinateEntityRolesQueryRequest
     public ?SubordinateEntityRolesQueryRequestSubordinateEntityIdentifier $subordinateEntityIdentifier = null;
 
     /**
-     * @param  ?SubordinateEntityRolesQueryRequestSubordinateEntityIdentifier  $subordinateEntityIdentifier
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\SubordinateEntityRolesQueryRequestSubordinateEntityIdentifier  $subordinateEntityIdentifier
      * @phpstan-pure
      */
     public function __construct(?SubordinateEntityRolesQueryRequestSubordinateEntityIdentifier $subordinateEntityIdentifier = null)

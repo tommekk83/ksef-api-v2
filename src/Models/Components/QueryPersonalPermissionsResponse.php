@@ -14,7 +14,7 @@ class QueryPersonalPermissionsResponse
     /**
      * Lista odczytanych uprawnień.
      *
-     * @var array<PersonalPermission> $permissions
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermission> $permissions
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissions')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermission>')]
@@ -29,13 +29,25 @@ class QueryPersonalPermissionsResponse
     public bool $hasMore;
 
     /**
-     * @param  array<PersonalPermission>  $permissions
+     * Lista uprawnień właścicielskich.
+     *
+     * @var ?array<\Intermedia\Ksef\Apiv2\Models\Components\OwnerPermissionScope> $ownerPermissions
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('ownerPermissions')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\OwnerPermissionScope>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $ownerPermissions = null;
+
+    /**
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermission>  $permissions
      * @param  bool  $hasMore
+     * @param  ?array<\Intermedia\Ksef\Apiv2\Models\Components\OwnerPermissionScope>  $ownerPermissions
      * @phpstan-pure
      */
-    public function __construct(array $permissions, bool $hasMore)
+    public function __construct(array $permissions, bool $hasMore, ?array $ownerPermissions = null)
     {
         $this->permissions = $permissions;
         $this->hasMore = $hasMore;
+        $this->ownerPermissions = $ownerPermissions;
     }
 }

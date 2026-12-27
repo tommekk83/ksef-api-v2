@@ -15,13 +15,14 @@ namespace Intermedia\Ksef\Apiv2\Models\Components;
  * | Type | Value |
  * | --- | --- |
  * | Nip | 10 cyfrowy numer NIP |
+ * | InternalId | Dwuczłonowy identyfikator składający się z numeru NIP i 5 cyfr: `{nip}-{5_cyfr}` |
  */
 class PersonalPermissionsQueryRequestContextIdentifier
 {
     /**
      * Typ identyfikatora.
      *
-     * @var PersonalPermissionsContextIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsContextIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsContextIdentifierType')]
@@ -36,7 +37,7 @@ class PersonalPermissionsQueryRequestContextIdentifier
     public string $value;
 
     /**
-     * @param  PersonalPermissionsContextIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsContextIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

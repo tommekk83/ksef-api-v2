@@ -1,0 +1,11 @@
+# TokenStatusResponseRev2AuthorIdentifier
+
+Identyfikator osoby która wygenerowała token.
+
+
+## Fields
+
+| Field                                                                                                                            | Type                                                                                                                             | Required                                                                                                                         | Description                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `type`                                                                                                                           | [Components\TokenStatusResponseRev2AuthorIdentifierType](../../Models/Components/TokenStatusResponseRev2AuthorIdentifierType.md) | :heavy_check_mark:                                                                                                               | Informacje o typie identyfikatora.                                                                                               |
+| `value`                                                                                                                          | *string*                                                                                                                         | :heavy_check_mark:                                                                                                               | Wartość identyfikatora.                                                                                                          |

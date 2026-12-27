@@ -15,7 +15,7 @@ class GrantToEuEntitiesIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var Components\PersonIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\PersonIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonIdentifierType')]
@@ -30,7 +30,7 @@ class GrantToEuEntitiesIdentifier
     public string $value;
 
     /**
-     * @param  Components\PersonIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\PersonIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

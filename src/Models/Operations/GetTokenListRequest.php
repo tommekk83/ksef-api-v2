@@ -24,7 +24,7 @@ class GetTokenListRequest
      * | Failed | Nie udało się aktywować tokena. Należy wygenerować nowy token, obecny nie może być wykorzystywany do uwierzytelniania. |
      *
      *
-     * @var ?array<Components\AuthenticationTokenStatus> $status
+     * @var ?array<\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationTokenStatus> $status
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=status')]
     public ?array $status = null;
@@ -55,7 +55,7 @@ class GetTokenListRequest
      * | Fingerprint | Odcisk palca certyfikatu. |
      *
      *
-     * @var ?Components\TokenAuthorIdentifierType $authorIdentifierType
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\TokenAuthorIdentifierType $authorIdentifierType
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=authorIdentifierType')]
     public ?Components\TokenAuthorIdentifierType $authorIdentifierType = null;
@@ -77,10 +77,10 @@ class GetTokenListRequest
     public ?int $pageSize = null;
 
     /**
-     * @param  ?array<Components\AuthenticationTokenStatus>  $status
+     * @param  ?array<\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationTokenStatus>  $status
      * @param  ?string  $description
      * @param  ?string  $authorIdentifier
-     * @param  ?Components\TokenAuthorIdentifierType  $authorIdentifierType
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\TokenAuthorIdentifierType  $authorIdentifierType
      * @param  ?int  $pageSize
      * @param  ?string  $xContinuationToken
      * @phpstan-pure

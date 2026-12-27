@@ -42,7 +42,7 @@ class GetTokenStatusResponse
     /**
      * OK
      *
-     * @var ?Components\TokenStatusResponse $tokenStatusResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\TokenStatusResponse $tokenStatusResponse
      */
     public ?Components\TokenStatusResponse $tokenStatusResponse = null;
 
@@ -51,7 +51,7 @@ class GetTokenStatusResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\TokenStatusResponse  $tokenStatusResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\TokenStatusResponse  $tokenStatusResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\TokenStatusResponse $tokenStatusResponse = null, ?array $headers = [])

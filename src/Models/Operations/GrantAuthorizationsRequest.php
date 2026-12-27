@@ -19,7 +19,7 @@ class GrantAuthorizationsRequest
      * | Nip | 10 cyfrowy numer NIP |
      * | PeppolId | Identyfikator dostawcy usług Peppol |
      *
-     * @var GrantAuthorizationsSubjectIdentifier $subjectIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantAuthorizationsSubjectIdentifier $subjectIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantAuthorizationsSubjectIdentifier')]
@@ -28,7 +28,7 @@ class GrantAuthorizationsRequest
     /**
      * Rodzaj uprawnienia.
      *
-     * @var Components\EntityAuthorizationPermissionType $permission
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationPermissionType $permission
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permission')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationPermissionType')]
@@ -45,17 +45,17 @@ class GrantAuthorizationsRequest
     /**
      * Dane podmiotu, któremu nadawane są uprawnienia.
      *
-     * @var GrantAuthorizationsSubjectDetails $subjectDetails
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantAuthorizationsSubjectDetails $subjectDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetails')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantAuthorizationsSubjectDetails')]
     public GrantAuthorizationsSubjectDetails $subjectDetails;
 
     /**
-     * @param  GrantAuthorizationsSubjectIdentifier  $subjectIdentifier
-     * @param  Components\EntityAuthorizationPermissionType  $permission
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantAuthorizationsSubjectIdentifier  $subjectIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationPermissionType  $permission
      * @param  string  $description
-     * @param  GrantAuthorizationsSubjectDetails  $subjectDetails
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantAuthorizationsSubjectDetails  $subjectDetails
      * @phpstan-pure
      */
     public function __construct(GrantAuthorizationsSubjectIdentifier $subjectIdentifier, Components\EntityAuthorizationPermissionType $permission, string $description, GrantAuthorizationsSubjectDetails $subjectDetails)

@@ -18,7 +18,7 @@ class SubordinateEntityRole
      * | --- | --- |
      * | Nip | 10 cyfrowy numer NIP |
      *
-     * @var SubordinateEntityRoleSubordinateEntityIdentifier $subordinateEntityIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\SubordinateEntityRoleSubordinateEntityIdentifier $subordinateEntityIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subordinateEntityIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SubordinateEntityRoleSubordinateEntityIdentifier')]
@@ -27,7 +27,7 @@ class SubordinateEntityRole
     /**
      * Typ roli - powiązania z podmiotem nadrzędnym.
      *
-     * @var SubordinateEntityRoleType $role
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\SubordinateEntityRoleType $role
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('role')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SubordinateEntityRoleType')]
@@ -50,8 +50,8 @@ class SubordinateEntityRole
     public \DateTime $startDate;
 
     /**
-     * @param  SubordinateEntityRoleSubordinateEntityIdentifier  $subordinateEntityIdentifier
-     * @param  SubordinateEntityRoleType  $role
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\SubordinateEntityRoleSubordinateEntityIdentifier  $subordinateEntityIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\SubordinateEntityRoleType  $role
      * @param  string  $description
      * @param  \DateTime  $startDate
      * @phpstan-pure

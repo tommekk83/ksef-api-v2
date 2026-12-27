@@ -15,7 +15,7 @@ class ExportRequest
     /**
      * Informacje wymagane do zaszyfrowania wyniku zapytania.
      *
-     * @var ExportEncryption $encryption
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\ExportEncryption $encryption
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('encryption')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\ExportEncryption')]
@@ -24,20 +24,43 @@ class ExportRequest
     /**
      * Zestaw filtrów do wyszukiwania faktur.
      *
-     * @var Filters $filters
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\Filters $filters
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('filters')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\Filters')]
     public Filters $filters;
 
     /**
-     * @param  ExportEncryption  $encryption
-     * @param  Filters  $filters
+     * Typ kompresji. Obsługiwane typy: Zip oraz TarGz. Domyślna kompresja to Zip.
+     *
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\ExportCompressionType $compressionType
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('compressionType')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\ExportCompressionType|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?ExportCompressionType $compressionType = null;
+
+    /**
+     * Określa, czy zwrócić tylko metadane faktur (plik _metadata.json bez faktur).
+     *
+     * @var ?bool $onlyMetadata
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('onlyMetadata')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $onlyMetadata = null;
+
+    /**
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\ExportEncryption  $encryption
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\Filters  $filters
+     * @param  ?bool  $onlyMetadata
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\ExportCompressionType  $compressionType
      * @phpstan-pure
      */
-    public function __construct(ExportEncryption $encryption, Filters $filters)
+    public function __construct(ExportEncryption $encryption, Filters $filters, ?ExportCompressionType $compressionType = null, ?bool $onlyMetadata = false)
     {
         $this->encryption = $encryption;
         $this->filters = $filters;
+        $this->compressionType = $compressionType;
+        $this->onlyMetadata = $onlyMetadata;
     }
 }

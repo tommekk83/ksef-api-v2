@@ -21,7 +21,7 @@ class ParentEntityIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var EntityRolesParentEntityIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EntityRolesParentEntityIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EntityRolesParentEntityIdentifierType')]
@@ -36,7 +36,7 @@ class ParentEntityIdentifier
     public string $value;
 
     /**
-     * @param  EntityRolesParentEntityIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EntityRolesParentEntityIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

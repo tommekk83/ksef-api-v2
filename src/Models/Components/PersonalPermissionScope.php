@@ -19,4 +19,5 @@ enum PersonalPermissionScope: string
     case SubunitManage = 'SubunitManage';
     case EnforcementOperations = 'EnforcementOperations';
     case VatUeManage = 'VatUeManage';
+    case CollectiveIdentifierManage = 'CollectiveIdentifierManage';
 }

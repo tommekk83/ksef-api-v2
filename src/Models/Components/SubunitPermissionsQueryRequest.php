@@ -19,7 +19,7 @@ class SubunitPermissionsQueryRequest
      * | InternalId | Dwuczłonowy identyfikator składający się z numeru NIP i 5 cyfr: `{nip}-{5_cyfr}` |
      * | Nip | 10 cyfrowy numer NIP |
      *
-     * @var ?SubunitPermissionsQueryRequestSubunitIdentifier $subunitIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionsQueryRequestSubunitIdentifier $subunitIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subunitIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionsQueryRequestSubunitIdentifier|null')]
@@ -27,7 +27,7 @@ class SubunitPermissionsQueryRequest
     public ?SubunitPermissionsQueryRequestSubunitIdentifier $subunitIdentifier = null;
 
     /**
-     * @param  ?SubunitPermissionsQueryRequestSubunitIdentifier  $subunitIdentifier
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionsQueryRequestSubunitIdentifier  $subunitIdentifier
      * @phpstan-pure
      */
     public function __construct(?SubunitPermissionsQueryRequestSubunitIdentifier $subunitIdentifier = null)

@@ -22,7 +22,7 @@ class Buyer
      * | Other | Inny identyfikator|
      * | None  | Brak identyfikatora nabywcy |
      *
-     * @var Identifier $identifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\Identifier $identifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('identifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\Identifier')]
@@ -38,7 +38,7 @@ class Buyer
     public ?string $name = null;
 
     /**
-     * @param  Identifier  $identifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\Identifier  $identifier
      * @param  ?string  $name
      * @phpstan-pure
      */

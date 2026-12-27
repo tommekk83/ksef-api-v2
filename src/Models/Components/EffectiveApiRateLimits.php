@@ -12,27 +12,45 @@ namespace Intermedia\Ksef\Apiv2\Models\Components;
 class EffectiveApiRateLimits
 {
     /**
-     * Limity dla otwierania/zamykania sesji interaktywnych.
+     * Limity dla otwierania sesji interaktywnych.
      *
-     * @var OnlineSessionRateLimits $onlineSessionRateLimits
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\OnlineSessionRateLimits $onlineSessionRateLimits
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('onlineSession')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\OnlineSessionRateLimits')]
     public OnlineSessionRateLimits $onlineSessionRateLimits;
 
     /**
-     * Limity dla otwierania/zamykania sesji wsadowych.
+     * Limity dla zamykania sesji interaktywnych.
      *
-     * @var BatchSessionRateLimits $batchSessionRateLimits
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\OnlineSessionClose $onlineSessionClose
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('onlineSessionClose')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\OnlineSessionClose')]
+    public OnlineSessionClose $onlineSessionClose;
+
+    /**
+     * Limity dla otwierania sesji wsadowych.
+     *
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\BatchSessionRateLimits $batchSessionRateLimits
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('batchSession')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\BatchSessionRateLimits')]
     public BatchSessionRateLimits $batchSessionRateLimits;
 
     /**
+     * Limity dla zamykania sesji wsadowych.
+     *
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\BatchSessionClose $batchSessionClose
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('batchSessionClose')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\BatchSessionClose')]
+    public BatchSessionClose $batchSessionClose;
+
+    /**
      * Limity dla wysyłki faktur.
      *
-     * @var InvoiceSendRateLimits $invoiceSendRateLimits
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\InvoiceSendRateLimits $invoiceSendRateLimits
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('invoiceSend')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\InvoiceSendRateLimits')]
@@ -41,7 +59,7 @@ class EffectiveApiRateLimits
     /**
      * Limity dla pobierania statusu faktury z sesji.
      *
-     * @var InvoiceStatusRateLimits $invoiceStatusRateLimits
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\InvoiceStatusRateLimits $invoiceStatusRateLimits
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('invoiceStatus')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\InvoiceStatusRateLimits')]
@@ -50,7 +68,7 @@ class EffectiveApiRateLimits
     /**
      * Limity dla pobierania listy sesji.
      *
-     * @var SessionListRateLimits $sessionListRateLimits
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\SessionListRateLimits $sessionListRateLimits
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('sessionList')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SessionListRateLimits')]
@@ -59,7 +77,7 @@ class EffectiveApiRateLimits
     /**
      * Limity dla pobierania listy faktur w sesji.
      *
-     * @var SessionInvoiceListRateLimits $sessionInvoiceListRateLimits
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\SessionInvoiceListRateLimits $sessionInvoiceListRateLimits
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('sessionInvoiceList')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SessionInvoiceListRateLimits')]
@@ -68,7 +86,7 @@ class EffectiveApiRateLimits
     /**
      * Limity dla pozostałych operacji w ramach sesji.
      *
-     * @var SessionMiscRateLimits $sessionMiscRateLimits
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\SessionMiscRateLimits $sessionMiscRateLimits
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('sessionMisc')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SessionMiscRateLimits')]
@@ -77,7 +95,7 @@ class EffectiveApiRateLimits
     /**
      * Limity dla pobierania metadanych faktur.
      *
-     * @var InvoiceMetadataRateLimits $invoiceMetadataRateLimits
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\InvoiceMetadataRateLimits $invoiceMetadataRateLimits
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('invoiceMetadata')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\InvoiceMetadataRateLimits')]
@@ -86,7 +104,7 @@ class EffectiveApiRateLimits
     /**
      * Limity dla eksportu paczki faktur.
      *
-     * @var InvoiceExportRateLimits $invoiceExportRateLimits
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\InvoiceExportRateLimits $invoiceExportRateLimits
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('invoiceExport')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\InvoiceExportRateLimits')]
@@ -95,7 +113,7 @@ class EffectiveApiRateLimits
     /**
      * Limity dla pobierana statusu eksportu paczki faktur.
      *
-     * @var InvoiceExportStatus $invoiceExportStatus
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\InvoiceExportStatus $invoiceExportStatus
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('invoiceExportStatus')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\InvoiceExportStatus')]
@@ -104,40 +122,74 @@ class EffectiveApiRateLimits
     /**
      * Limity dla pobierania faktur po numerze KSeF.
      *
-     * @var InvoiceDownloadRateLimits $invoiceDownloadRateLimits
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\InvoiceDownloadRateLimits $invoiceDownloadRateLimits
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('invoiceDownload')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\InvoiceDownloadRateLimits')]
     public InvoiceDownloadRateLimits $invoiceDownloadRateLimits;
 
     /**
+     * Limity dla identyfikatorów zbiorczych
+     *
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EffectiveApiRateLimitsCollectiveIdentifier $collectiveIdentifier
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('collectiveIdentifier')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EffectiveApiRateLimitsCollectiveIdentifier')]
+    public EffectiveApiRateLimitsCollectiveIdentifier $collectiveIdentifier;
+
+    /**
      * Limity dla pozostałych operacji API.
      *
-     * @var OtherRateLimits $otherRateLimits
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\OtherRateLimits $otherRateLimits
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('other')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\OtherRateLimits')]
     public OtherRateLimits $otherRateLimits;
 
     /**
-     * @param  OnlineSessionRateLimits  $onlineSessionRateLimits
-     * @param  BatchSessionRateLimits  $batchSessionRateLimits
-     * @param  InvoiceSendRateLimits  $invoiceSendRateLimits
-     * @param  InvoiceStatusRateLimits  $invoiceStatusRateLimits
-     * @param  SessionListRateLimits  $sessionListRateLimits
-     * @param  SessionInvoiceListRateLimits  $sessionInvoiceListRateLimits
-     * @param  SessionMiscRateLimits  $sessionMiscRateLimits
-     * @param  InvoiceMetadataRateLimits  $invoiceMetadataRateLimits
-     * @param  InvoiceExportRateLimits  $invoiceExportRateLimits
-     * @param  InvoiceExportStatus  $invoiceExportStatus
-     * @param  InvoiceDownloadRateLimits  $invoiceDownloadRateLimits
-     * @param  OtherRateLimits  $otherRateLimits
+     * Limity dla anonimowych operacji API (nieuwierzytelnionych).
+     *
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\Anonymous $anonymous
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('anonymous')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\Anonymous')]
+    public Anonymous $anonymous;
+
+    /**
+     * Limity globalne dla wszystkich operacji API (per adres IP).
+     *
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\GlobalT $global
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('global')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\GlobalT')]
+    public GlobalT $global;
+
+    /**
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\OnlineSessionRateLimits  $onlineSessionRateLimits
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\OnlineSessionClose  $onlineSessionClose
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\BatchSessionRateLimits  $batchSessionRateLimits
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\BatchSessionClose  $batchSessionClose
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\InvoiceSendRateLimits  $invoiceSendRateLimits
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\InvoiceStatusRateLimits  $invoiceStatusRateLimits
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\SessionListRateLimits  $sessionListRateLimits
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\SessionInvoiceListRateLimits  $sessionInvoiceListRateLimits
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\SessionMiscRateLimits  $sessionMiscRateLimits
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\InvoiceMetadataRateLimits  $invoiceMetadataRateLimits
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\InvoiceExportRateLimits  $invoiceExportRateLimits
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\InvoiceExportStatus  $invoiceExportStatus
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\InvoiceDownloadRateLimits  $invoiceDownloadRateLimits
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EffectiveApiRateLimitsCollectiveIdentifier  $collectiveIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\OtherRateLimits  $otherRateLimits
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\Anonymous  $anonymous
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\GlobalT  $global
      * @phpstan-pure
      */
-    public function __construct(OnlineSessionRateLimits $onlineSessionRateLimits, BatchSessionRateLimits $batchSessionRateLimits, InvoiceSendRateLimits $invoiceSendRateLimits, InvoiceStatusRateLimits $invoiceStatusRateLimits, SessionListRateLimits $sessionListRateLimits, SessionInvoiceListRateLimits $sessionInvoiceListRateLimits, SessionMiscRateLimits $sessionMiscRateLimits, InvoiceMetadataRateLimits $invoiceMetadataRateLimits, InvoiceExportRateLimits $invoiceExportRateLimits, InvoiceExportStatus $invoiceExportStatus, InvoiceDownloadRateLimits $invoiceDownloadRateLimits, OtherRateLimits $otherRateLimits)
+    public function __construct(OnlineSessionRateLimits $onlineSessionRateLimits, OnlineSessionClose $onlineSessionClose, BatchSessionRateLimits $batchSessionRateLimits, BatchSessionClose $batchSessionClose, InvoiceSendRateLimits $invoiceSendRateLimits, InvoiceStatusRateLimits $invoiceStatusRateLimits, SessionListRateLimits $sessionListRateLimits, SessionInvoiceListRateLimits $sessionInvoiceListRateLimits, SessionMiscRateLimits $sessionMiscRateLimits, InvoiceMetadataRateLimits $invoiceMetadataRateLimits, InvoiceExportRateLimits $invoiceExportRateLimits, InvoiceExportStatus $invoiceExportStatus, InvoiceDownloadRateLimits $invoiceDownloadRateLimits, EffectiveApiRateLimitsCollectiveIdentifier $collectiveIdentifier, OtherRateLimits $otherRateLimits, Anonymous $anonymous, GlobalT $global)
     {
         $this->onlineSessionRateLimits = $onlineSessionRateLimits;
+        $this->onlineSessionClose = $onlineSessionClose;
         $this->batchSessionRateLimits = $batchSessionRateLimits;
+        $this->batchSessionClose = $batchSessionClose;
         $this->invoiceSendRateLimits = $invoiceSendRateLimits;
         $this->invoiceStatusRateLimits = $invoiceStatusRateLimits;
         $this->sessionListRateLimits = $sessionListRateLimits;
@@ -147,6 +199,9 @@ class EffectiveApiRateLimits
         $this->invoiceExportRateLimits = $invoiceExportRateLimits;
         $this->invoiceExportStatus = $invoiceExportStatus;
         $this->invoiceDownloadRateLimits = $invoiceDownloadRateLimits;
+        $this->collectiveIdentifier = $collectiveIdentifier;
         $this->otherRateLimits = $otherRateLimits;
+        $this->anonymous = $anonymous;
+        $this->global = $global;
     }
 }

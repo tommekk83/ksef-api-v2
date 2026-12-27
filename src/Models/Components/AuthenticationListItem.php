@@ -33,11 +33,21 @@ class AuthenticationListItem
      * | PeppolSignature | Podpis dostawcy usług Peppol. |
      *
      *
-     * @var AuthenticationMethod $authenticationMethod
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\AuthenticationListItemAuthenticationMethod $authenticationMethod
+     * @deprecated  field: This will be removed in a future release, please migrate away from it as soon as possible.
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authenticationMethod')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationMethod')]
-    public AuthenticationMethod $authenticationMethod;
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationListItemAuthenticationMethod')]
+    public AuthenticationListItemAuthenticationMethod $authenticationMethod;
+
+    /**
+     * Użyta metoda uwierzytelnienia.
+     *
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\AuthenticationListItemAuthenticationMethodInfo $authenticationMethodInfo
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('authenticationMethodInfo')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationListItemAuthenticationMethodInfo')]
+    public AuthenticationListItemAuthenticationMethodInfo $authenticationMethodInfo;
 
     /**
      * Informacje o aktualnym statusie.
@@ -53,17 +63,22 @@ class AuthenticationListItem
      * | 450 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędnego tokenu | Nieprawidłowy czas tokena |
      * | 450 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędnego tokenu | Token unieważniony |
      * | 450 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędnego tokenu | Token nieaktywny |
+     * | 450 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędnego tokenu | Token poza okresem ważności |
+     * | 450 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędnego tokenu | Nieprawidłowe szyfrowanie tokena |
+     * | 450 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędnego tokenu | Nieprawidłowe kodowanie tokena |
+     * | 450 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędnego tokenu | Token nie może być użyty w kontekście {contextIdentifier} |
      * | 460 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędu certyfikatu | Nieważny certyfikat |
      * | 460 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędu certyfikatu | Błąd weryfikacji łańcucha certyfikatów |
      * | 460 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędu certyfikatu | Niezaufany łańcuch certyfikatów |
      * | 460 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędu certyfikatu | Certyfikat odwołany |
+     * | 460 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędu certyfikatu | Certyfikat zawieszony |
      * | 460 | Uwierzytelnianie zakończone niepowodzeniem z powodu błędu certyfikatu | Niepoprawny certyfikat |
      * | 470 | Uwierzytelnianie zakończone niepowodzeniem | Próba wykorzystania metod autoryzacyjnych osoby zmarłej |
      * | 480 | Uwierzytelnienie zablokowane | Podejrzenie incydentu bezpieczeństwa. Skontaktuj się z Ministerstwem Finansów przez formularz zgłoszeniowy. |
      * | 500 | Nieznany błąd | - |
      * | 550 | Operacja została anulowana przez system | Przetwarzanie zostało przerwane z przyczyn wewnętrznych systemu. Spróbuj ponownie |
      *
-     * @var StatusInfo $status
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\StatusInfo $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\StatusInfo')]
@@ -115,8 +130,9 @@ class AuthenticationListItem
 
     /**
      * @param  \DateTime  $startDate
-     * @param  AuthenticationMethod  $authenticationMethod
-     * @param  StatusInfo  $status
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\AuthenticationListItemAuthenticationMethod  $authenticationMethod
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\AuthenticationListItemAuthenticationMethodInfo  $authenticationMethodInfo
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\StatusInfo  $status
      * @param  string  $referenceNumber
      * @param  ?bool  $isCurrent
      * @param  ?bool  $isTokenRedeemed
@@ -124,10 +140,11 @@ class AuthenticationListItem
      * @param  ?\DateTime  $refreshTokenValidUntil
      * @phpstan-pure
      */
-    public function __construct(\DateTime $startDate, AuthenticationMethod $authenticationMethod, StatusInfo $status, string $referenceNumber, ?bool $isCurrent = null, ?bool $isTokenRedeemed = null, ?\DateTime $lastTokenRefreshDate = null, ?\DateTime $refreshTokenValidUntil = null)
+    public function __construct(\DateTime $startDate, AuthenticationListItemAuthenticationMethod $authenticationMethod, AuthenticationListItemAuthenticationMethodInfo $authenticationMethodInfo, StatusInfo $status, string $referenceNumber, ?bool $isCurrent = null, ?bool $isTokenRedeemed = null, ?\DateTime $lastTokenRefreshDate = null, ?\DateTime $refreshTokenValidUntil = null)
     {
         $this->startDate = $startDate;
         $this->authenticationMethod = $authenticationMethod;
+        $this->authenticationMethodInfo = $authenticationMethodInfo;
         $this->status = $status;
         $this->referenceNumber = $referenceNumber;
         $this->isCurrent = $isCurrent;

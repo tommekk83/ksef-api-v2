@@ -9,7 +9,17 @@ declare(strict_types=1);
 namespace Intermedia\Ksef\Apiv2\Models\Operations;
 
 use Intermedia\Ksef\Apiv2\Models\Components;
-/** ExportDateRange - Typ i zakres dat, według którego mają być filtrowane faktury. Dozwolony maksymalny okres wynosi 3 miesiące. */
+/**
+ * ExportDateRange - Typ i zakres dat, według którego filtrowane są faktury.
+ *
+ * Maksymalny dozwolony okres wynosi 100 dni w strefie UTC
+ *             
+ * Format daty:
+ *  * Daty muszą być przekazane w formacie ISO 8601, np. `yyyy-MM-ddTHH:mm:ss`.
+ *  * Dopuszczalne są następujące warianty:
+ *    - z sufiksem `Z` (czas UTC),
+ *    - z jawnym offsetem, np. `+01:00`, `+03:00`
+ */
 class ExportDateRange
 {
     /**
@@ -22,14 +32,14 @@ class ExportDateRange
      * | PermanentStorage | Data trwałego zapisu faktury w repozytorium systemu KSeF. |
      *
      *
-     * @var Components\InvoiceQueryDateType $dateType
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\InvoiceQueryDateType $dateType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('dateType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\InvoiceQueryDateType')]
     public Components\InvoiceQueryDateType $dateType;
 
     /**
-     * Data początkowa zakresu(UTC).
+     * Data początkowa zakresu w formacie ISO-8601 np. 2026-01-03T13:45:00+00:00.
      *
      * @var \DateTime $from
      */
@@ -37,7 +47,7 @@ class ExportDateRange
     public \DateTime $from;
 
     /**
-     * Data końcowa zakresu(UTC). Jeśli nie zostanie podana, przyjmowana jest bieżąca data i czas w UTC.
+     * Data końcowa zakresu w formacie ISO-8601. Jeśli nie zostanie podana, przyjmowana jest bieżąca data i czas w UTC.
      *
      * @var ?\DateTime $to
      */
@@ -60,7 +70,7 @@ class ExportDateRange
     public ?bool $restrictToPermanentStorageHwmDate = null;
 
     /**
-     * @param  Components\InvoiceQueryDateType  $dateType
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\InvoiceQueryDateType  $dateType
      * @param  \DateTime  $from
      * @param  ?\DateTime  $to
      * @param  ?bool  $restrictToPermanentStorageHwmDate

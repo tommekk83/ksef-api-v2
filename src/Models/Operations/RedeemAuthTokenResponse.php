@@ -42,7 +42,7 @@ class RedeemAuthTokenResponse
     /**
      * OK
      *
-     * @var ?Components\AuthenticationTokensResponse $authenticationTokensResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationTokensResponse $authenticationTokensResponse
      */
     public ?Components\AuthenticationTokensResponse $authenticationTokensResponse = null;
 
@@ -51,7 +51,7 @@ class RedeemAuthTokenResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\AuthenticationTokensResponse  $authenticationTokensResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationTokensResponse  $authenticationTokensResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\AuthenticationTokensResponse $authenticationTokensResponse = null, ?array $headers = [])

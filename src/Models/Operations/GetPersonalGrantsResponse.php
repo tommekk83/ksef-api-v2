@@ -42,7 +42,7 @@ class GetPersonalGrantsResponse
     /**
      * OK
      *
-     * @var ?Components\QueryPersonalPermissionsResponse $queryPersonalPermissionsResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\QueryPersonalPermissionsResponse $queryPersonalPermissionsResponse
      */
     public ?Components\QueryPersonalPermissionsResponse $queryPersonalPermissionsResponse = null;
 
@@ -51,7 +51,7 @@ class GetPersonalGrantsResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\QueryPersonalPermissionsResponse  $queryPersonalPermissionsResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\QueryPersonalPermissionsResponse  $queryPersonalPermissionsResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\QueryPersonalPermissionsResponse $queryPersonalPermissionsResponse = null, ?array $headers = [])

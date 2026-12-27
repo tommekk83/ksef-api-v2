@@ -21,7 +21,7 @@ class EuEntityPermissionSubjectPersonDetails
      * | PersonByFingerprintWithoutIdentifier | Osoba fizyczna posługująca się certyfikatem niezawierającym identyfikatora NIP ani PESEL i niemająca NIP ani PESEL. |
      *
      *
-     * @var PersonSubjectByFingerprintDetailsType $subjectDetailsType
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\PersonSubjectByFingerprintDetailsType $subjectDetailsType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetailsType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonSubjectByFingerprintDetailsType')]
@@ -46,7 +46,7 @@ class EuEntityPermissionSubjectPersonDetails
     /**
      * Identyfikator osoby fizycznej.
      *
-     * @var ?EuEntityPermissionPersonIdentifier $personIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionPersonIdentifier $personIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('personIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionPersonIdentifier|null')]
@@ -65,7 +65,7 @@ class EuEntityPermissionSubjectPersonDetails
     /**
      * Dane dokumentu tożsamości osoby fizycznej.
      *
-     * @var ?EuEntityPermissionIdDocument $idDocument
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionIdDocument $idDocument
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('idDocument')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionIdDocument|null')]
@@ -73,12 +73,12 @@ class EuEntityPermissionSubjectPersonDetails
     public ?EuEntityPermissionIdDocument $idDocument = null;
 
     /**
-     * @param  PersonSubjectByFingerprintDetailsType  $subjectDetailsType
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\PersonSubjectByFingerprintDetailsType  $subjectDetailsType
      * @param  string  $firstName
      * @param  string  $lastName
-     * @param  ?EuEntityPermissionPersonIdentifier  $personIdentifier
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionPersonIdentifier  $personIdentifier
      * @param  ?LocalDate  $birthDate
-     * @param  ?EuEntityPermissionIdDocument  $idDocument
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionIdDocument  $idDocument
      * @phpstan-pure
      */
     public function __construct(PersonSubjectByFingerprintDetailsType $subjectDetailsType, string $firstName, string $lastName, ?EuEntityPermissionPersonIdentifier $personIdentifier = null, ?LocalDate $birthDate = null, ?EuEntityPermissionIdDocument $idDocument = null)

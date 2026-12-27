@@ -27,14 +27,14 @@ class PermissionsOperationStatusResponse
      * | 500 | Nieznany błąd | - |
      * | 550 | Operacja została anulowana przez system | Przetwarzanie zostało przerwane z przyczyn wewnętrznych systemu. Spróbuj ponownie później. |
      *
-     * @var StatusInfo $status
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\StatusInfo $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\StatusInfo')]
     public StatusInfo $status;
 
     /**
-     * @param  StatusInfo  $status
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\StatusInfo  $status
      * @phpstan-pure
      */
     public function __construct(StatusInfo $status)

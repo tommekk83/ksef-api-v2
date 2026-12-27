@@ -14,7 +14,7 @@ class SessionInvoicesResponse
     /**
      * Lista pobranych faktur.
      *
-     * @var array<SessionInvoiceStatusResponse> $invoices
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\SessionInvoiceStatusResponse> $invoices
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('invoices')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\SessionInvoiceStatusResponse>')]
@@ -30,7 +30,7 @@ class SessionInvoicesResponse
     public ?string $continuationToken = null;
 
     /**
-     * @param  array<SessionInvoiceStatusResponse>  $invoices
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\SessionInvoiceStatusResponse>  $invoices
      * @param  ?string  $continuationToken
      * @phpstan-pure
      */

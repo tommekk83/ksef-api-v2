@@ -1,6 +1,6 @@
 # BatchSessionRateLimits
 
-Limity dla otwierania/zamykania sesji wsadowych.
+Limity dla otwierania sesji wsadowych.
 
 
 ## Fields

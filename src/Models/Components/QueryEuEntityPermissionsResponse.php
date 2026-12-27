@@ -14,7 +14,7 @@ class QueryEuEntityPermissionsResponse
     /**
      * Lista odczytanych uprawnień.
      *
-     * @var array<EuEntityPermission> $permissions
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermission> $permissions
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissions')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermission>')]
@@ -29,7 +29,7 @@ class QueryEuEntityPermissionsResponse
     public bool $hasMore;
 
     /**
-     * @param  array<EuEntityPermission>  $permissions
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermission>  $permissions
      * @param  bool  $hasMore
      * @phpstan-pure
      */

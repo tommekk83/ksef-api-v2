@@ -22,7 +22,7 @@ class Exception
     /**
      * $exceptionDetailList
      *
-     * @var ?array<ExceptionDetails> $exceptionDetailList
+     * @var ?array<\Intermedia\Ksef\Apiv2\Models\Components\ExceptionDetails> $exceptionDetailList
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('exceptionDetailList')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\ExceptionDetails>|null')]
@@ -63,7 +63,7 @@ class Exception
 
     /**
      * @param  ?\DateTime  $timestamp
-     * @param  ?array<ExceptionDetails>  $exceptionDetailList
+     * @param  ?array<\Intermedia\Ksef\Apiv2\Models\Components\ExceptionDetails>  $exceptionDetailList
      * @param  ?string  $referenceNumber
      * @param  ?string  $serviceCode
      * @param  ?string  $serviceCtx

@@ -10,7 +10,7 @@
   "require": {
     "php": ">=8.2",
     "galbar/jsonpath": ">=3.0",
-    "guzzlehttp/guzzle": "^7.0",
+    "guzzlehttp/guzzle": "^7.15.2",
     "speakeasy/serializer": "^4.0.3",
     "brick/date-time": ">=0.7.0",
     "phpdocumentor/type-resolver": ">=1.8",
@@ -20,10 +20,9 @@
     "phpseclib/phpseclib": "^3.0"
   },
   "require-dev": {
-    "laravel/pint": ">=1.21.2",
-    "phpstan/phpstan": ">=2.1.0",
-    "phpunit/phpunit": ">=10",
-    "roave/security-advisories": "dev-latest"
+    "laravel/pint": "1.32.3",
+    "phpstan/phpstan": "2.1.44",
+    "phpunit/phpunit": "^11.5.50 || ^12.5.8 || >=13.0.0"
   },
   "minimum-stability": "stable",
   "prefer-stable": true,

@@ -22,7 +22,7 @@ class GrantToEuEntitiesSubjectDetails
      * | EntityByFingerprint | Podmiot identyfikowany odciskiem palca pieczęci kwalifikowanej. |
      *
      *
-     * @var Components\EuEntityPermissionSubjectDetailsType $subjectDetailsType
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionSubjectDetailsType $subjectDetailsType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetailsType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionSubjectDetailsType')]
@@ -33,7 +33,7 @@ class GrantToEuEntitiesSubjectDetails
      *
      * *Wymagane, gdy subjectDetailsType = PersonByFingerprintWithIdentifier.*
      *
-     * @var ?GrantToEuEntitiesPersonByFpWithId $personByFpWithId
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesPersonByFpWithId $personByFpWithId
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('personByFpWithId')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesPersonByFpWithId|null')]
@@ -45,7 +45,7 @@ class GrantToEuEntitiesSubjectDetails
      *
      * *Wymagane, gdy subjectDetailsType = PersonByFingerprintWithoutIdentifier.*
      *
-     * @var ?GrantToEuEntitiesPersonByFpNoId $personByFpNoId
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesPersonByFpNoId $personByFpNoId
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('personByFpNoId')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesPersonByFpNoId|null')]
@@ -57,7 +57,7 @@ class GrantToEuEntitiesSubjectDetails
      *
      * *Wymagane, gdy subjectDetailsType = EntityByFingerprint.*
      *
-     * @var ?GrantToEuEntitiesEntityByFp $entityByFp
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesEntityByFp $entityByFp
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('entityByFp')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesEntityByFp|null')]
@@ -65,10 +65,10 @@ class GrantToEuEntitiesSubjectDetails
     public ?GrantToEuEntitiesEntityByFp $entityByFp = null;
 
     /**
-     * @param  Components\EuEntityPermissionSubjectDetailsType  $subjectDetailsType
-     * @param  ?GrantToEuEntitiesPersonByFpWithId  $personByFpWithId
-     * @param  ?GrantToEuEntitiesPersonByFpNoId  $personByFpNoId
-     * @param  ?GrantToEuEntitiesEntityByFp  $entityByFp
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionSubjectDetailsType  $subjectDetailsType
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesPersonByFpWithId  $personByFpWithId
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesPersonByFpNoId  $personByFpNoId
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesEntityByFp  $entityByFp
      * @phpstan-pure
      */
     public function __construct(Components\EuEntityPermissionSubjectDetailsType $subjectDetailsType, ?GrantToEuEntitiesPersonByFpWithId $personByFpWithId = null, ?GrantToEuEntitiesPersonByFpNoId $personByFpNoId = null, ?GrantToEuEntitiesEntityByFp $entityByFp = null)

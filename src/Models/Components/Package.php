@@ -31,7 +31,7 @@ class Package
     /**
      * Lista dostępnych części paczki do pobrania.
      *
-     * @var array<InvoicePackagePart> $parts
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\InvoicePackagePart> $parts
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('parts')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\InvoicePackagePart>')]
@@ -44,6 +44,14 @@ class Package
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('isTruncated')]
     public bool $isTruncated;
+
+    /**
+     *
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\CompressionType $compressionType
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('compressionType')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\CompressionType')]
+    public CompressionType $compressionType;
 
     /**
      * Data wystawienia ostatniej faktury ujętej w paczce.
@@ -98,20 +106,22 @@ class Package
     /**
      * @param  int  $invoiceCount
      * @param  int  $size
-     * @param  array<InvoicePackagePart>  $parts
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\InvoicePackagePart>  $parts
      * @param  bool  $isTruncated
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\CompressionType  $compressionType
      * @param  ?LocalDate  $lastIssueDate
      * @param  ?\DateTime  $lastInvoicingDate
      * @param  ?\DateTime  $lastPermanentStorageDate
      * @param  ?\DateTime  $permanentStorageHwmDate
      * @phpstan-pure
      */
-    public function __construct(int $invoiceCount, int $size, array $parts, bool $isTruncated, ?LocalDate $lastIssueDate = null, ?\DateTime $lastInvoicingDate = null, ?\DateTime $lastPermanentStorageDate = null, ?\DateTime $permanentStorageHwmDate = null)
+    public function __construct(int $invoiceCount, int $size, array $parts, bool $isTruncated, CompressionType $compressionType, ?LocalDate $lastIssueDate = null, ?\DateTime $lastInvoicingDate = null, ?\DateTime $lastPermanentStorageDate = null, ?\DateTime $permanentStorageHwmDate = null)
     {
         $this->invoiceCount = $invoiceCount;
         $this->size = $size;
         $this->parts = $parts;
         $this->isTruncated = $isTruncated;
+        $this->compressionType = $compressionType;
         $this->lastIssueDate = $lastIssueDate;
         $this->lastInvoicingDate = $lastInvoicingDate;
         $this->lastPermanentStorageDate = $lastPermanentStorageDate;

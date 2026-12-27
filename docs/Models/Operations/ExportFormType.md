@@ -5,14 +5,14 @@ Typ dokumentu.
 | --- | --- |
 | FA | Faktura VAT |
 | PEF | Faktura PEF |
-| RR | Faktura RR |
+| FA_RR | Faktura RR |
 
 
 
 ## Values
 
-| Name  | Value |
-| ----- | ----- |
-| `Fa`  | FA    |
-| `Pef` | PEF   |
-| `Rr`  | RR    |
+| Name   | Value  |
+| ------ | ------ |
+| `Fa`   | FA     |
+| `Pef`  | PEF    |
+| `FaRr` | FA_RR  |

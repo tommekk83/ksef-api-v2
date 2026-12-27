@@ -19,7 +19,7 @@ class GetPersonGrantsRequestBody
      * | PermissionsInCurrentContext | Lista uprawnień obowiązujących w bieżącym kontekście |
      * | PermissionsGrantedInCurrentContext | Lista uprawnień nadanych w bieżącym kontekście |
      *
-     * @var Components\PersonPermissionsQueryType $queryType
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionsQueryType $queryType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('queryType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionsQueryType')]
@@ -35,7 +35,7 @@ class GetPersonGrantsRequestBody
      * | Fingerprint | Odcisk palca certyfikatu |
      * | System | Identyfikator systemowy KSeF |
      *
-     * @var ?AuthorIdentifier $authorIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\AuthorIdentifier $authorIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\AuthorIdentifier|null')]
@@ -51,7 +51,7 @@ class GetPersonGrantsRequestBody
      * | Pesel | 11 cyfrowy numer PESEL |
      * | Fingerprint | Odcisk palca certyfikatu |
      *
-     * @var ?GetPersonGrantsAuthorizedIdentifier $authorizedIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\GetPersonGrantsAuthorizedIdentifier $authorizedIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorizedIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GetPersonGrantsAuthorizedIdentifier|null')]
@@ -66,7 +66,7 @@ class GetPersonGrantsRequestBody
      * | Nip | 10 cyfrowy numer NIP |
      * | InternalId | Dwuczłonowy identyfikator składający się z numeru NIP i 5 cyfr: `{nip}-{5_cyfr}` |
      *
-     * @var ?GetPersonGrantsContextIdentifier $contextIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\GetPersonGrantsContextIdentifier $contextIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('contextIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GetPersonGrantsContextIdentifier|null')]
@@ -82,7 +82,7 @@ class GetPersonGrantsRequestBody
      * | AllPartners | Identyfikator oznaczający, że uprawnienie nadane w sposób pośredni jest typu generalnego |
      * | InternalId | Dwuczłonowy identyfikator składający się z numeru NIP i 5 cyfr: `{nip}-{5_cyfr}` |
      *
-     * @var ?GetPersonGrantsTargetIdentifier $targetIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\GetPersonGrantsTargetIdentifier $targetIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('targetIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GetPersonGrantsTargetIdentifier|null')]
@@ -92,7 +92,7 @@ class GetPersonGrantsRequestBody
     /**
      * Lista rodzajów wyszukiwanych uprawnień.
      *
-     * @var ?array<Components\PersonPermissionType> $permissionTypes
+     * @var ?array<\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionType> $permissionTypes
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissionTypes')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionType>|null')]
@@ -107,7 +107,7 @@ class GetPersonGrantsRequestBody
      * | Active | Uprawnienia aktywne |
      * | Inactive | Uprawnienia nieaktywne, nadane w sposób pośredni |
      *
-     * @var ?PermissionState $permissionState
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\PermissionState $permissionState
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissionState')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\PermissionState|null')]
@@ -115,13 +115,13 @@ class GetPersonGrantsRequestBody
     public ?PermissionState $permissionState = null;
 
     /**
-     * @param  Components\PersonPermissionsQueryType  $queryType
-     * @param  ?AuthorIdentifier  $authorIdentifier
-     * @param  ?GetPersonGrantsAuthorizedIdentifier  $authorizedIdentifier
-     * @param  ?GetPersonGrantsContextIdentifier  $contextIdentifier
-     * @param  ?GetPersonGrantsTargetIdentifier  $targetIdentifier
-     * @param  ?array<Components\PersonPermissionType>  $permissionTypes
-     * @param  ?PermissionState  $permissionState
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionsQueryType  $queryType
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\AuthorIdentifier  $authorIdentifier
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\GetPersonGrantsAuthorizedIdentifier  $authorizedIdentifier
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\GetPersonGrantsContextIdentifier  $contextIdentifier
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\GetPersonGrantsTargetIdentifier  $targetIdentifier
+     * @param  ?array<\Intermedia\Ksef\Apiv2\Models\Components\PersonPermissionType>  $permissionTypes
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\PermissionState  $permissionState
      * @phpstan-pure
      */
     public function __construct(Components\PersonPermissionsQueryType $queryType, ?AuthorIdentifier $authorIdentifier = null, ?GetPersonGrantsAuthorizedIdentifier $authorizedIdentifier = null, ?GetPersonGrantsContextIdentifier $contextIdentifier = null, ?GetPersonGrantsTargetIdentifier $targetIdentifier = null, ?array $permissionTypes = null, ?PermissionState $permissionState = null)

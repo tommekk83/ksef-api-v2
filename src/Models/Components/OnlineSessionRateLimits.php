@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Intermedia\Ksef\Apiv2\Models\Components;
 
 
-/** OnlineSessionRateLimits - Limity dla otwierania/zamykania sesji interaktywnych. */
+/** OnlineSessionRateLimits - Limity dla otwierania sesji interaktywnych. */
 class OnlineSessionRateLimits
 {
     /**

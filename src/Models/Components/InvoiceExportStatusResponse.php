@@ -25,7 +25,7 @@ class InvoiceExportStatusResponse
      * | 500 | Nieznany błąd ({statusCode}) | - |
      * | 550 | Operacja została anulowana przez system | Przetwarzanie zostało przerwane z przyczyn wewnętrznych systemu. Spróbuj ponownie |
      *
-     * @var StatusInfo $status
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\StatusInfo $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\StatusInfo')]
@@ -54,7 +54,7 @@ class InvoiceExportStatusResponse
     /**
      * Dane paczki faktur przygotowanej do pobrania.
      *
-     * @var ?Package $package
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\Package $package
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('package')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\Package|null')]
@@ -62,10 +62,10 @@ class InvoiceExportStatusResponse
     public ?Package $package = null;
 
     /**
-     * @param  StatusInfo  $status
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\StatusInfo  $status
      * @param  ?\DateTime  $completedDate
      * @param  ?\DateTime  $packageExpirationDate
-     * @param  ?Package  $package
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\Package  $package
      * @phpstan-pure
      */
     public function __construct(StatusInfo $status, ?\DateTime $completedDate = null, ?\DateTime $packageExpirationDate = null, ?Package $package = null)

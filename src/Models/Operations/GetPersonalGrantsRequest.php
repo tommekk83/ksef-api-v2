@@ -14,7 +14,7 @@ class GetPersonalGrantsRequest
 {
     /**
      *
-     * @var ?Components\PersonalPermissionsQueryRequest $personalPermissionsQueryRequest
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsQueryRequest $personalPermissionsQueryRequest
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
     public ?Components\PersonalPermissionsQueryRequest $personalPermissionsQueryRequest = null;
@@ -38,7 +38,7 @@ class GetPersonalGrantsRequest
     /**
      * @param  ?int  $pageOffset
      * @param  ?int  $pageSize
-     * @param  ?Components\PersonalPermissionsQueryRequest  $personalPermissionsQueryRequest
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\PersonalPermissionsQueryRequest  $personalPermissionsQueryRequest
      * @phpstan-pure
      */
     public function __construct(?Components\PersonalPermissionsQueryRequest $personalPermissionsQueryRequest = null, ?int $pageOffset = 0, ?int $pageSize = 10)

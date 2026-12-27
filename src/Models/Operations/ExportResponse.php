@@ -42,7 +42,7 @@ class ExportResponse
     /**
      * Created
      *
-     * @var ?Components\ExportInvoicesResponse $exportInvoicesResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\ExportInvoicesResponse $exportInvoicesResponse
      */
     public ?Components\ExportInvoicesResponse $exportInvoicesResponse = null;
 
@@ -51,7 +51,7 @@ class ExportResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\ExportInvoicesResponse  $exportInvoicesResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\ExportInvoicesResponse  $exportInvoicesResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\ExportInvoicesResponse $exportInvoicesResponse = null, ?array $headers = [])

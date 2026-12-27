@@ -12,14 +12,13 @@ Developer-friendly & type-safe Php SDK specifically catered to leverage *interme
 <!-- Start Summary [summary] -->
 ## Summary
 
-KSeF API TR: **Wersja API:** 2.0.0 (build 2.0.0-tr-20251229.1+4e064b0f8497598eeb393ab74ab9a5ada61f64a5)<br>
+KSeF API PR: **Wersja API:** 2.11.1 (build 2.11.1-pr-20261222.1+6d9b07b5a0e02448dc5beb5135f1718ae1c6b038)<br>
 **Klucze publiczne** Ministerstwa Finansów (dla danego środowiska): [Pobierz klucze](#tag/Certyfikaty-klucza-publicznego)<br>
-**Historia zmian:** [Changelog](https://github.com/CIRFMF/ksef-docs/blob/main/api-changelog.md)<br>
-**Rozszerzona dokumentacja API:** [ksef-docs](https://github.com/CIRFMF/ksef-docs/tree/main)
+**Limity żądań API:** [Limity i ograniczenia](#tag/Limity-i-ograniczenia)<br>
+**Historia zmian:** [Changelog](https://github.com/CIRFMF/ksef-api/blob/main/api-changelog.md)<br>
+**Rozszerzona dokumentacja API:** [ksef-docs](https://github.com/CIRFMF/ksef-api/tree/main)
 
-**Adres serwera API:**
-- Środowisko DEMO: `https://api-demo.ksef.mf.gov.pl/v2`
-- [deprecated] Środowisko DEMO: `https://ksef-demo.mf.gov.pl/api/v2`
+**Adres serwera API:** `https://api.ksef.mf.gov.pl/v2`
 <!-- End Summary [summary] -->
 
 <!-- Start Table of Contents [toc] -->
@@ -69,11 +68,11 @@ $sdk = Apiv2\Client::builder()
 
 
 
-$response = $sdk->auth->getCurrentSessions(
+$response = $sdk->auth->getCurrentSessionsRev2(
     pageSize: 10
 );
 
-if ($response->authenticationListResponse !== null) {
+if ($response->authenticationListResponseRev2 !== null) {
     // handle response
 }
 ```
@@ -127,11 +126,11 @@ $sdk = Apiv2\Client::builder()
 
 
 
-$response = $sdk->auth->getCurrentSessions(
+$response = $sdk->auth->getCurrentSessionsRev2(
     pageSize: 10
 );
 
-if ($response->authenticationListResponse !== null) {
+if ($response->authenticationListResponseRev2 !== null) {
     // handle response
 }
 ```
@@ -145,13 +144,15 @@ if ($response->authenticationListResponse !== null) {
 
 ### [Auth](docs/sdks/auth/README.md)
 
-* [getCurrentSessions](docs/sdks/auth/README.md#getcurrentsessions) - Pobranie listy aktywnych sesji
+* [~~getCurrentSessions~~](docs/sdks/auth/README.md#getcurrentsessions) - Pobranie listy aktywnych sesji :warning: **Deprecated**
+* [getCurrentSessionsRev2](docs/sdks/auth/README.md#getcurrentsessionsrev2) - Pobranie listy aktywnych sesji (rev2)
 * [revokeCurrentSession](docs/sdks/auth/README.md#revokecurrentsession) - Unieważnienie aktualnej sesji uwierzytelnienia
 * [revokeSession](docs/sdks/auth/README.md#revokesession) - Unieważnienie sesji uwierzytelnienia
 * [challenge](docs/sdks/auth/README.md#challenge) - Inicjalizacja uwierzytelnienia
 * [withXades](docs/sdks/auth/README.md#withxades) - Uwierzytelnienie z wykorzystaniem podpisu XAdES
 * [withKsefToken](docs/sdks/auth/README.md#withkseftoken) - Uwierzytelnienie z wykorzystaniem tokena KSeF
-* [getStatus](docs/sdks/auth/README.md#getstatus) - Pobranie statusu uwierzytelniania
+* [~~getStatus~~](docs/sdks/auth/README.md#getstatus) - Pobranie statusu uwierzytelniania :warning: **Deprecated**
+* [getStatusRev2](docs/sdks/auth/README.md#getstatusrev2) - Pobranie statusu uwierzytelniania (rev2)
 * [redeemToken](docs/sdks/auth/README.md#redeemtoken) - Pobranie tokenów dostępowych
 * [refreshToken](docs/sdks/auth/README.md#refreshtoken) - Odświeżenie tokena dostępowego
 
@@ -161,9 +162,24 @@ if ($response->authenticationListResponse !== null) {
 * [getEnrollmentData](docs/sdks/certificates/README.md#getenrollmentdata) - Pobranie danych do wniosku certyfikacyjnego
 * [processEnrollment](docs/sdks/certificates/README.md#processenrollment) - Wysyłka wniosku certyfikacyjnego
 * [getEnrollmentStatus](docs/sdks/certificates/README.md#getenrollmentstatus) - Pobranie statusu przetwarzania wniosku certyfikacyjnego
+
+Status wniosku jest dostępny przez 30 dni.
 * [retrieve](docs/sdks/certificates/README.md#retrieve) - Pobranie certyfikatu lub listy certyfikatów
 * [revoke](docs/sdks/certificates/README.md#revoke) - Unieważnienie certyfikatu
 * [getList](docs/sdks/certificates/README.md#getlist) - Pobranie listy metadanych certyfikatów
+
+### [CollectiveIdentifiers](docs/sdks/collectiveidentifiers/README.md)
+
+* [generate](docs/sdks/collectiveidentifiers/README.md#generate) - Generowanie identyfikatora zbiorczego
+* [getList](docs/sdks/collectiveidentifiers/README.md#getlist) - Pobranie listy identyfikatorów zbiorczych powiązanych z kontekstem
+* [getInvoices](docs/sdks/collectiveidentifiers/README.md#getinvoices) - Pobranie listy faktur wchodzących w skład identyfikatora zbiorczego
+* [getListByKsefNumber](docs/sdks/collectiveidentifiers/README.md#getlistbyksefnumber) - Pobranie listy identyfikatorów zbiorczych po numerze KSeF
+
+### [InternalIds](docs/sdks/internalids/README.md)
+
+* [create](docs/sdks/internalids/README.md#create) - Tworzenie identyfikatora wewnętrznego
+* [update](docs/sdks/internalids/README.md#update) - Aktualizacja identyfikatora wewnętrznego
+* [getList](docs/sdks/internalids/README.md#getlist) - Pobranie listy identyfikatorów wewnętrznych
 
 ### [Invoices](docs/sdks/invoices/README.md)
 
@@ -198,6 +214,7 @@ if ($response->authenticationListResponse !== null) {
 * [getPersonalGrants](docs/sdks/permissions/README.md#getpersonalgrants) - Pobranie listy własnych uprawnień
 * [getPersonGrants](docs/sdks/permissions/README.md#getpersongrants) - Pobranie listy uprawnień do pracy w KSeF nadanych osobom fizycznym lub podmiotom
 * [getSubunitsGrants](docs/sdks/permissions/README.md#getsubunitsgrants) - Pobranie listy uprawnień administratorów jednostek i podmiotów podrzędnych
+* [getEntityGrants](docs/sdks/permissions/README.md#getentitygrants) - Pobranie listy uprawnień do obsługi faktur w bieżącym kontekście
 * [getEntityRoles](docs/sdks/permissions/README.md#getentityroles) - Pobranie listy ról podmiotu
 * [getSubordinateEntitiesRoles](docs/sdks/permissions/README.md#getsubordinateentitiesroles) - Pobranie listy podmiotów podrzędnych
 * [getAuthorizationsGrants](docs/sdks/permissions/README.md#getauthorizationsgrants) - Pobranie listy uprawnień podmiotowych do obsługi faktur
@@ -228,10 +245,15 @@ if ($response->authenticationListResponse !== null) {
 
 ### [Tokens](docs/sdks/tokens/README.md)
 
-* [generate](docs/sdks/tokens/README.md#generate) - Wygenerowanie nowego tokena
-* [getList](docs/sdks/tokens/README.md#getlist) - Pobranie listy wygenerowanych tokenów
-* [getStatus](docs/sdks/tokens/README.md#getstatus) - Pobranie statusu tokena
+* [~~generate~~](docs/sdks/tokens/README.md#generate) - Wygenerowanie nowego tokena :warning: **Deprecated**
+* [~~getList~~](docs/sdks/tokens/README.md#getlist) - Pobranie listy wygenerowanych tokenów :warning: **Deprecated**
+* [generateRev2](docs/sdks/tokens/README.md#generaterev2) - Wygenerowanie nowego tokena o określonym okresie ważności (rev2)
+* [getListRev2](docs/sdks/tokens/README.md#getlistrev2) - Pobranie listy wygenerowanych tokenów (rev2)
+* [getLimits](docs/sdks/tokens/README.md#getlimits) - Pobranie danych o limicie tokenów
+* [~~getStatus~~](docs/sdks/tokens/README.md#getstatus) - Pobranie statusu tokena :warning: **Deprecated**
 * [revoke](docs/sdks/tokens/README.md#revoke) - Unieważnienie tokena
+* [getStatusRev2](docs/sdks/tokens/README.md#getstatusrev2) - Pobranie statusu tokena (rev2)
+* [approve](docs/sdks/tokens/README.md#approve) - Zatwierdzenie tokena
 
 </details>
 <!-- End Available Resources and Operations [operations] -->
@@ -250,13 +272,17 @@ By default an API error will raise a `Errors\APIException` exception, which has 
 | `$rawResponse` | *?\Psr\Http\Message\ResponseInterface*  | The raw HTTP response |
 | `$body`        | *string*                                | The response content  |
 
-When custom error responses are specified for an operation, the SDK may also throw their associated exception. You can refer to respective *Errors* tables in SDK docs for more details on possible exception types for each operation. For example, the `getCurrentSessions` method throws the following exceptions:
+When custom error responses are specified for an operation, the SDK may also throw their associated exception. You can refer to respective *Errors* tables in SDK docs for more details on possible exception types for each operation. For example, the `getCurrentSessionsRev2` method throws the following exceptions:
 
-| Error Type                              | Status Code | Content Type     |
-| --------------------------------------- | ----------- | ---------------- |
-| Errors\ExceptionResponse                | 400         | application/json |
-| Errors\TooManyRequestsResponseException | 429         | application/json |
-| Errors\APIException                     | 4XX, 5XX    | \*/\*            |
+| Error Type                                    | Status Code | Content Type             |
+| --------------------------------------------- | ----------- | ------------------------ |
+| Errors\ExceptionResponse                      | 400         | application/json         |
+| Errors\BadRequestProblemDetailsException      | 400         | application/problem+json |
+| Errors\UnauthorizedProblemDetailsException    | 401         | application/problem+json |
+| Errors\ForbiddenProblemDetailsException       | 403         | application/problem+json |
+| Errors\TooManyRequestsResponseException       | 429         | application/json         |
+| Errors\TooManyRequestsProblemDetailsException | 429         | application/problem+json |
+| Errors\APIException                           | 4XX, 5XX    | \*/\*                    |
 
 ### Example
 
@@ -275,17 +301,29 @@ $sdk = Apiv2\Client::builder()
     ->build();
 
 try {
-    $response = $sdk->auth->getCurrentSessions(
+    $response = $sdk->auth->getCurrentSessionsRev2(
         pageSize: 10
     );
 
-    if ($response->authenticationListResponse !== null) {
+    if ($response->authenticationListResponseRev2 !== null) {
         // handle response
     }
 } catch (Errors\ExceptionResponseThrowable $e) {
     // handle $e->$container data
     throw $e;
+} catch (Errors\BadRequestProblemDetailsExceptionThrowable $e) {
+    // handle $e->$container data
+    throw $e;
+} catch (Errors\UnauthorizedProblemDetailsExceptionThrowable $e) {
+    // handle $e->$container data
+    throw $e;
+} catch (Errors\ForbiddenProblemDetailsExceptionThrowable $e) {
+    // handle $e->$container data
+    throw $e;
 } catch (Errors\TooManyRequestsResponseExceptionThrowable $e) {
+    // handle $e->$container data
+    throw $e;
+} catch (Errors\TooManyRequestsProblemDetailsExceptionThrowable $e) {
     // handle $e->$container data
     throw $e;
 } catch (Errors\APIException $e) {
@@ -298,45 +336,9 @@ try {
 <!-- Start Server Selection [server] -->
 ## Server Selection
 
-### Select Server by Index
-
-You can override the default server globally using the `setServerIndex(int $serverIdx)` builder method when initializing the SDK client instance. The selected server will then be used as the default on the operations that use it. This table lists the indexes associated with the available servers:
-
-| #   | Server                               | Description                  |
-| --- | ------------------------------------ | ---------------------------- |
-| 0   | `https://api-demo.ksef.mf.gov.pl/v2` | Środowisko DEMO              |
-| 1   | `https://ksef-demo.mf.gov.pl/api/v2` | [deprecated] Środowisko DEMO |
-
-#### Example
-
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Intermedia\Ksef\Apiv2;
-
-$sdk = Apiv2\Client::builder()
-    ->setServerIndex(0)
-    ->setSecurity(
-        '<YOUR_BEARER_TOKEN_HERE>'
-    )
-    ->build();
-
-
-
-$response = $sdk->auth->getCurrentSessions(
-    pageSize: 10
-);
-
-if ($response->authenticationListResponse !== null) {
-    // handle response
-}
-```
-
 ### Override Server URL Per-Client
 
-The default server can also be overridden globally using the `setServerUrl(string $serverUrl)` builder method when initializing the SDK client instance. For example:
+The default server can be overridden globally using the `setServerUrl(string $serverUrl)` builder method when initializing the SDK client instance. For example:
 ```php
 declare(strict_types=1);
 
@@ -345,7 +347,7 @@ require 'vendor/autoload.php';
 use Intermedia\Ksef\Apiv2;
 
 $sdk = Apiv2\Client::builder()
-    ->setServerURL('https://ksef-demo.mf.gov.pl/api/v2')
+    ->setServerURL('https://api.ksef.mf.gov.pl/v2')
     ->setSecurity(
         '<YOUR_BEARER_TOKEN_HERE>'
     )
@@ -353,11 +355,11 @@ $sdk = Apiv2\Client::builder()
 
 
 
-$response = $sdk->auth->getCurrentSessions(
+$response = $sdk->auth->getCurrentSessionsRev2(
     pageSize: 10
 );
 
-if ($response->authenticationListResponse !== null) {
+if ($response->authenticationListResponseRev2 !== null) {
     // handle response
 }
 ```

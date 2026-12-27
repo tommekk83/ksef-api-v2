@@ -15,7 +15,7 @@ class AuthWithKsefTokenContextIdentifier
     /**
      * Typ identyfikatora
      *
-     * @var Components\AuthenticationContextIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\AuthenticationContextIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationContextIdentifierType')]
@@ -30,7 +30,7 @@ class AuthWithKsefTokenContextIdentifier
     public string $value;
 
     /**
-     * @param  Components\AuthenticationContextIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\AuthenticationContextIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

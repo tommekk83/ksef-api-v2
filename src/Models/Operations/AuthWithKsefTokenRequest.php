@@ -22,7 +22,7 @@ class AuthWithKsefTokenRequest
     /**
      * Identyfikator kontekstu do którego następuje uwierzytelnienie.
      *
-     * @var AuthWithKsefTokenContextIdentifier $contextIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\AuthWithKsefTokenContextIdentifier $contextIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('contextIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\AuthWithKsefTokenContextIdentifier')]
@@ -37,9 +37,18 @@ class AuthWithKsefTokenRequest
     public string $encryptedToken;
 
     /**
+     * Identyfikator klucza publicznego użytego do szyfrowania tokena.
+     *
+     * @var ?string $publicKeyId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('publicKeyId')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $publicKeyId = null;
+
+    /**
      * Polityka autoryzacji żądań przy każdym użyciu tokena dostępu.
      *
-     * @var ?AuthorizationPolicy $authorizationPolicy
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\AuthorizationPolicy $authorizationPolicy
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorizationPolicy')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\AuthorizationPolicy|null')]
@@ -48,16 +57,18 @@ class AuthWithKsefTokenRequest
 
     /**
      * @param  string  $challenge
-     * @param  AuthWithKsefTokenContextIdentifier  $contextIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\AuthWithKsefTokenContextIdentifier  $contextIdentifier
      * @param  string  $encryptedToken
-     * @param  ?AuthorizationPolicy  $authorizationPolicy
+     * @param  ?string  $publicKeyId
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\AuthorizationPolicy  $authorizationPolicy
      * @phpstan-pure
      */
-    public function __construct(string $challenge, AuthWithKsefTokenContextIdentifier $contextIdentifier, string $encryptedToken, ?AuthorizationPolicy $authorizationPolicy = null)
+    public function __construct(string $challenge, AuthWithKsefTokenContextIdentifier $contextIdentifier, string $encryptedToken, ?string $publicKeyId = null, ?AuthorizationPolicy $authorizationPolicy = null)
     {
         $this->challenge = $challenge;
         $this->contextIdentifier = $contextIdentifier;
         $this->encryptedToken = $encryptedToken;
+        $this->publicKeyId = $publicKeyId;
         $this->authorizationPolicy = $authorizationPolicy;
     }
 }

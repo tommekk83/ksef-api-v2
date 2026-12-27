@@ -1,0 +1,12 @@
+# AuthenticationOperationStatusResponseRev2AuthenticationMethodInfo
+
+Użyta metoda uwierzytelnienia.
+
+
+## Fields
+
+| Field                                                                                                      | Type                                                                                                       | Required                                                                                                   | Description                                                                                                |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `category`                                                                                                 | [Components\AuthenticationMethodCategoryRev2](../../Models/Components/AuthenticationMethodCategoryRev2.md) | :heavy_check_mark:                                                                                         | Kategoria metody uwierzytelnienia.                                                                         |
+| `code`                                                                                                     | *string*                                                                                                   | :heavy_check_mark:                                                                                         | Kod metody uwierzytelnienia.                                                                               |
+| `displayName`                                                                                              | *string*                                                                                                   | :heavy_check_mark:                                                                                         | Nazwa metody uwierzytelnienia do wyświetlenia użytkownikowi.                                               |

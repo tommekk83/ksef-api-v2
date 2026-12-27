@@ -18,7 +18,7 @@ class GrantToEuEntitiesRequest
      * | --- | --- |
      * | Fingerprint | Odcisk palca certyfikatu |
      *
-     * @var GrantToEuEntitiesSubjectIdentifier $subjectIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesSubjectIdentifier $subjectIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesSubjectIdentifier')]
@@ -27,7 +27,7 @@ class GrantToEuEntitiesRequest
     /**
      * Lista nadawanych uprawnień. Każda wartość może wystąpić tylko raz.
      *
-     * @var array<Components\EuEntityPermissionType> $permissions
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionType> $permissions
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissions')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionType>')]
@@ -44,17 +44,17 @@ class GrantToEuEntitiesRequest
     /**
      * Dane podmiotu, któremu nadawane są uprawnienia.
      *
-     * @var GrantToEuEntitiesSubjectDetails $subjectDetails
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesSubjectDetails $subjectDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectDetails')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesSubjectDetails')]
     public GrantToEuEntitiesSubjectDetails $subjectDetails;
 
     /**
-     * @param  GrantToEuEntitiesSubjectIdentifier  $subjectIdentifier
-     * @param  array<Components\EuEntityPermissionType>  $permissions
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesSubjectIdentifier  $subjectIdentifier
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionType>  $permissions
      * @param  string  $description
-     * @param  GrantToEuEntitiesSubjectDetails  $subjectDetails
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantToEuEntitiesSubjectDetails  $subjectDetails
      * @phpstan-pure
      */
     public function __construct(GrantToEuEntitiesSubjectIdentifier $subjectIdentifier, array $permissions, string $description, GrantToEuEntitiesSubjectDetails $subjectDetails)

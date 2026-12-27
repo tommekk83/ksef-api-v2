@@ -42,7 +42,7 @@ class OpenOnlineSessionResponse
     /**
      * Created
      *
-     * @var ?Components\OpenOnlineSessionResponse $openOnlineSessionResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\OpenOnlineSessionResponse $openOnlineSessionResponse
      */
     public ?Components\OpenOnlineSessionResponse $openOnlineSessionResponse = null;
 
@@ -51,7 +51,7 @@ class OpenOnlineSessionResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\OpenOnlineSessionResponse  $openOnlineSessionResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\OpenOnlineSessionResponse  $openOnlineSessionResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\OpenOnlineSessionResponse $openOnlineSessionResponse = null, ?array $headers = [])

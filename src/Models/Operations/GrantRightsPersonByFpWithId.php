@@ -35,7 +35,7 @@ class GrantRightsPersonByFpWithId
     /**
      * Identyfikator osoby fizycznej.
      *
-     * @var GrantRightsIdentifier $identifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\GrantRightsIdentifier $identifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('identifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\GrantRightsIdentifier')]
@@ -44,7 +44,7 @@ class GrantRightsPersonByFpWithId
     /**
      * @param  string  $firstName
      * @param  string  $lastName
-     * @param  GrantRightsIdentifier  $identifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\GrantRightsIdentifier  $identifier
      * @phpstan-pure
      */
     public function __construct(string $firstName, string $lastName, GrantRightsIdentifier $identifier)

@@ -27,7 +27,7 @@ class EntityAuthorizationGrant
      * | Nip | 10 cyfrowy numer NIP |
      * | PeppolId | Identyfikator dostawcy usług Peppol |
      *
-     * @var AuthorizedEntityIdentifier $authorizedEntityIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\AuthorizedEntityIdentifier $authorizedEntityIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorizedEntityIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\AuthorizedEntityIdentifier')]
@@ -40,7 +40,7 @@ class EntityAuthorizationGrant
      * | --- | --- |
      * | Nip | 10 cyfrowy numer NIP |
      *
-     * @var AuthorizingEntityIdentifier $authorizingEntityIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\AuthorizingEntityIdentifier $authorizingEntityIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorizingEntityIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\AuthorizingEntityIdentifier')]
@@ -49,7 +49,7 @@ class EntityAuthorizationGrant
     /**
      * Rodzaj uprawnienia.
      *
-     * @var InvoicePermissionType $authorizationScope
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\InvoicePermissionType $authorizationScope
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorizationScope')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\InvoicePermissionType')]
@@ -80,7 +80,7 @@ class EntityAuthorizationGrant
      * | Pesel | 11 cyfrowy numer PESEL |
      * | Fingerprint | Odcisk palca certyfikatu |
      *
-     * @var ?EntityAuthorizationGrantAuthorIdentifier $authorIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationGrantAuthorIdentifier $authorIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationGrantAuthorIdentifier|null')]
@@ -90,7 +90,7 @@ class EntityAuthorizationGrant
     /**
      * Dane podmiotu uprawnionego.
      *
-     * @var ?EntityAuthorizationGrantSubjectEntityDetails $subjectEntityDetails
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationGrantSubjectEntityDetails $subjectEntityDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectEntityDetails')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationGrantSubjectEntityDetails|null')]
@@ -99,13 +99,13 @@ class EntityAuthorizationGrant
 
     /**
      * @param  string  $id
-     * @param  AuthorizedEntityIdentifier  $authorizedEntityIdentifier
-     * @param  AuthorizingEntityIdentifier  $authorizingEntityIdentifier
-     * @param  InvoicePermissionType  $authorizationScope
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\AuthorizedEntityIdentifier  $authorizedEntityIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\AuthorizingEntityIdentifier  $authorizingEntityIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\InvoicePermissionType  $authorizationScope
      * @param  string  $description
      * @param  \DateTime  $startDate
-     * @param  ?EntityAuthorizationGrantAuthorIdentifier  $authorIdentifier
-     * @param  ?EntityAuthorizationGrantSubjectEntityDetails  $subjectEntityDetails
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationGrantAuthorIdentifier  $authorIdentifier
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationGrantSubjectEntityDetails  $subjectEntityDetails
      * @phpstan-pure
      */
     public function __construct(string $id, AuthorizedEntityIdentifier $authorizedEntityIdentifier, AuthorizingEntityIdentifier $authorizingEntityIdentifier, InvoicePermissionType $authorizationScope, string $description, \DateTime $startDate, ?EntityAuthorizationGrantAuthorIdentifier $authorIdentifier = null, ?EntityAuthorizationGrantSubjectEntityDetails $subjectEntityDetails = null)

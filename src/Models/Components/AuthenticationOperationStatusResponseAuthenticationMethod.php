@@ -22,8 +22,10 @@ namespace Intermedia\Ksef\Apiv2\Models\Components;
  * | PersonalSignature | Podpis osobisty. |
  * | PeppolSignature | Podpis dostawcy usług Peppol. |
  *
+ *
+ * @deprecated  enum: This will be removed in a future release, please migrate away from it as soon as possible.
  */
-enum AuthenticationMethod: string
+enum AuthenticationOperationStatusResponseAuthenticationMethod: string
 {
     case Token = 'Token';
     case TrustedProfile = 'TrustedProfile';

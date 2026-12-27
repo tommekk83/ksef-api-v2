@@ -14,7 +14,7 @@ class QueryEntityAuthorizationPermissionsResponse
     /**
      * Lista odczytanych uprawnień.
      *
-     * @var array<EntityAuthorizationGrant> $authorizationGrants
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationGrant> $authorizationGrants
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorizationGrants')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationGrant>')]
@@ -29,7 +29,7 @@ class QueryEntityAuthorizationPermissionsResponse
     public bool $hasMore;
 
     /**
-     * @param  array<EntityAuthorizationGrant>  $authorizationGrants
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationGrant>  $authorizationGrants
      * @param  bool  $hasMore
      * @phpstan-pure
      */

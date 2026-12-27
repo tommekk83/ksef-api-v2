@@ -42,7 +42,7 @@ class GrantRightsResponse
     /**
      * Accepted
      *
-     * @var ?Components\PermissionsOperationResponse $permissionsOperationResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\PermissionsOperationResponse $permissionsOperationResponse
      */
     public ?Components\PermissionsOperationResponse $permissionsOperationResponse = null;
 
@@ -51,7 +51,7 @@ class GrantRightsResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\PermissionsOperationResponse  $permissionsOperationResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\PermissionsOperationResponse  $permissionsOperationResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\PermissionsOperationResponse $permissionsOperationResponse = null, ?array $headers = [])

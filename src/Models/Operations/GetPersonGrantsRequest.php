@@ -13,7 +13,7 @@ class GetPersonGrantsRequest
 {
     /**
      *
-     * @var ?GetPersonGrantsRequestBody $requestBody
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\GetPersonGrantsRequestBody $requestBody
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
     public ?GetPersonGrantsRequestBody $requestBody = null;
@@ -37,7 +37,7 @@ class GetPersonGrantsRequest
     /**
      * @param  ?int  $pageOffset
      * @param  ?int  $pageSize
-     * @param  ?GetPersonGrantsRequestBody  $requestBody
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\GetPersonGrantsRequestBody  $requestBody
      * @phpstan-pure
      */
     public function __construct(?GetPersonGrantsRequestBody $requestBody = null, ?int $pageOffset = 0, ?int $pageSize = 10)

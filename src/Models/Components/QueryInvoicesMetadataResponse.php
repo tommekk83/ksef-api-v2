@@ -30,7 +30,7 @@ class QueryInvoicesMetadataResponse
     /**
      * Lista faktur spełniających kryteria.
      *
-     * @var array<InvoiceMetadata> $invoices
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\InvoiceMetadata> $invoices
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('invoices')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\InvoiceMetadata>')]
@@ -59,7 +59,7 @@ class QueryInvoicesMetadataResponse
     /**
      * @param  bool  $hasMore
      * @param  bool  $isTruncated
-     * @param  array<InvoiceMetadata>  $invoices
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\InvoiceMetadata>  $invoices
      * @param  ?\DateTime  $permanentStorageHwmDate
      * @phpstan-pure
      */

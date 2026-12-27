@@ -17,4 +17,6 @@ enum TokenPermissionType: string
     case CredentialsManage = 'CredentialsManage';
     case SubunitManage = 'SubunitManage';
     case EnforcementOperations = 'EnforcementOperations';
+    case Introspection = 'Introspection';
+    case CollectiveIdentifierManage = 'CollectiveIdentifierManage';
 }

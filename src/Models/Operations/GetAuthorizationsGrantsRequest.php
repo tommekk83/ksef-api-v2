@@ -13,7 +13,7 @@ class GetAuthorizationsGrantsRequest
 {
     /**
      *
-     * @var ?GetAuthorizationsGrantsRequestBody $requestBody
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\GetAuthorizationsGrantsRequestBody $requestBody
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
     public ?GetAuthorizationsGrantsRequestBody $requestBody = null;
@@ -37,7 +37,7 @@ class GetAuthorizationsGrantsRequest
     /**
      * @param  ?int  $pageOffset
      * @param  ?int  $pageSize
-     * @param  ?GetAuthorizationsGrantsRequestBody  $requestBody
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\GetAuthorizationsGrantsRequestBody  $requestBody
      * @phpstan-pure
      */
     public function __construct(?GetAuthorizationsGrantsRequestBody $requestBody = null, ?int $pageOffset = 0, ?int $pageSize = 10)

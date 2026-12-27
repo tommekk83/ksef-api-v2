@@ -42,7 +42,7 @@ class GetContextLimitsResponse
     /**
      * OK
      *
-     * @var ?Components\EffectiveContextLimits $effectiveContextLimits
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\EffectiveContextLimits $effectiveContextLimits
      */
     public ?Components\EffectiveContextLimits $effectiveContextLimits = null;
 
@@ -51,7 +51,7 @@ class GetContextLimitsResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\EffectiveContextLimits  $effectiveContextLimits
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\EffectiveContextLimits  $effectiveContextLimits
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\EffectiveContextLimits $effectiveContextLimits = null, ?array $headers = [])

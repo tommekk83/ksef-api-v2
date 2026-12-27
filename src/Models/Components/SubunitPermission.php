@@ -28,7 +28,7 @@ class SubunitPermission
      * | Pesel | 11 cyfrowy numer PESEL |
      * | Fingerprint | Odcisk palca certyfikatu |
      *
-     * @var SubunitPermissionAuthorizedIdentifier $authorizedIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionAuthorizedIdentifier $authorizedIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorizedIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionAuthorizedIdentifier')]
@@ -42,7 +42,7 @@ class SubunitPermission
      * | InternalId | Dwuczłonowy identyfikator składający się z numeru NIP i 5 cyfr: `{nip}-{5_cyfr}` |
      * | Nip | 10 cyfrowy numer NIP |
      *
-     * @var SubunitPermissionSubunitIdentifier $subunitIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionSubunitIdentifier $subunitIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subunitIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionSubunitIdentifier')]
@@ -57,7 +57,7 @@ class SubunitPermission
      * | Pesel | 11 cyfrowy numer PESEL |
      * | Fingerprint | Odcisk palca certyfikatu |
      *
-     * @var SubunitPermissionAuthorIdentifier $authorIdentifier
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionAuthorIdentifier $authorIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('authorIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionAuthorIdentifier')]
@@ -66,7 +66,7 @@ class SubunitPermission
     /**
      * Rodzaj uprawnienia.
      *
-     * @var SubunitPermissionScope $permissionScope
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionScope $permissionScope
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissionScope')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionScope')]
@@ -91,7 +91,7 @@ class SubunitPermission
     /**
      * Dane osoby uprawnionej.
      *
-     * @var ?SubunitPermissionSubjectPersonDetails $subjectPersonDetails
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionSubjectPersonDetails $subjectPersonDetails
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectPersonDetails')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionSubjectPersonDetails|null')]
@@ -109,13 +109,13 @@ class SubunitPermission
 
     /**
      * @param  string  $id
-     * @param  SubunitPermissionAuthorizedIdentifier  $authorizedIdentifier
-     * @param  SubunitPermissionSubunitIdentifier  $subunitIdentifier
-     * @param  SubunitPermissionAuthorIdentifier  $authorIdentifier
-     * @param  SubunitPermissionScope  $permissionScope
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionAuthorizedIdentifier  $authorizedIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionSubunitIdentifier  $subunitIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionAuthorIdentifier  $authorIdentifier
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionScope  $permissionScope
      * @param  string  $description
      * @param  \DateTime  $startDate
-     * @param  ?SubunitPermissionSubjectPersonDetails  $subjectPersonDetails
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermissionSubjectPersonDetails  $subjectPersonDetails
      * @param  ?string  $subunitName
      * @phpstan-pure
      */

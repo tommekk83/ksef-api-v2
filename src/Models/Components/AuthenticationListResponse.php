@@ -14,7 +14,7 @@ class AuthenticationListResponse
     /**
      * Lista sesji uwierzytelniania.
      *
-     * @var array<AuthenticationListItem> $items
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationListItem> $items
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('items')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationListItem>')]
@@ -30,7 +30,7 @@ class AuthenticationListResponse
     public ?string $continuationToken = null;
 
     /**
-     * @param  array<AuthenticationListItem>  $items
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationListItem>  $items
      * @param  ?string  $continuationToken
      * @phpstan-pure
      */

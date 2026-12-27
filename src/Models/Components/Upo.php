@@ -15,14 +15,14 @@ class Upo
     /**
      * Lista stron UPO.
      *
-     * @var array<UpoPageResponse> $pages
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\UpoPageResponse> $pages
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('pages')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\UpoPageResponse>')]
     public array $pages;
 
     /**
-     * @param  array<UpoPageResponse>  $pages
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\UpoPageResponse>  $pages
      * @phpstan-pure
      */
     public function __construct(array $pages)

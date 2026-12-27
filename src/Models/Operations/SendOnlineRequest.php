@@ -22,14 +22,14 @@ class SendOnlineRequest
     /**
      * Dane faktury
      *
-     * @var ?SendOnlineRequestBody $requestBody
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\SendOnlineRequestBody $requestBody
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
     public ?SendOnlineRequestBody $requestBody = null;
 
     /**
      * @param  string  $referenceNumber
-     * @param  ?SendOnlineRequestBody  $requestBody
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\SendOnlineRequestBody  $requestBody
      * @phpstan-pure
      */
     public function __construct(string $referenceNumber, ?SendOnlineRequestBody $requestBody = null)

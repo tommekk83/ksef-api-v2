@@ -14,7 +14,7 @@ class AuthenticationTokensResponse
     /**
      * Token dostępu.
      *
-     * @var AuthenticationTokensResponseAccessToken $accessToken
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\AuthenticationTokensResponseAccessToken $accessToken
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('accessToken')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationTokensResponseAccessToken')]
@@ -24,17 +24,17 @@ class AuthenticationTokensResponse
      * Token umożliwiający odświeżenie tokenu dostępu.
      *
      * > Więcej informacji:
-     * > - [Odświeżanie tokena](https://github.com/CIRFMF/ksef-docs/blob/main/uwierzytelnianie.md#5-od%C5%9Bwie%C5%BCenie-tokena-dost%C4%99powego-accesstoken)
+     * > - [Odświeżanie tokena](https://github.com/CIRFMF/ksef-api/blob/main/uwierzytelnianie.md#5-od%C5%9Bwie%C5%BCenie-tokena-dost%C4%99powego-accesstoken)
      *
-     * @var RefreshToken $refreshToken
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\RefreshToken $refreshToken
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('refreshToken')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\RefreshToken')]
     public RefreshToken $refreshToken;
 
     /**
-     * @param  AuthenticationTokensResponseAccessToken  $accessToken
-     * @param  RefreshToken  $refreshToken
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\AuthenticationTokensResponseAccessToken  $accessToken
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\RefreshToken  $refreshToken
      * @phpstan-pure
      */
     public function __construct(AuthenticationTokensResponseAccessToken $accessToken, RefreshToken $refreshToken)

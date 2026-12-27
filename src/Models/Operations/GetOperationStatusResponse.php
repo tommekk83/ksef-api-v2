@@ -42,7 +42,7 @@ class GetOperationStatusResponse
     /**
      * OK
      *
-     * @var ?Components\PermissionsOperationStatusResponse $permissionsOperationStatusResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\PermissionsOperationStatusResponse $permissionsOperationStatusResponse
      */
     public ?Components\PermissionsOperationStatusResponse $permissionsOperationStatusResponse = null;
 
@@ -51,7 +51,7 @@ class GetOperationStatusResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\PermissionsOperationStatusResponse  $permissionsOperationStatusResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\PermissionsOperationStatusResponse  $permissionsOperationStatusResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\PermissionsOperationStatusResponse $permissionsOperationStatusResponse = null, ?array $headers = [])

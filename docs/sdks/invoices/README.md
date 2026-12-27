@@ -13,7 +13,11 @@
 
 Zwraca fakturę o podanym numerze KSeF.
 
-**Wymagane uprawnienia**: `InvoiceRead`.
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
+**Wymagane uprawnienie**: `InvoiceRead`.
 
 ### Example Usage
 
@@ -54,11 +58,15 @@ if ($response->res !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getList
 
@@ -73,13 +81,17 @@ Limit techniczny: ≤ 10 000 rekordów na zestaw filtrów, po jego osiągnięciu
 * Gdy <b>hasMore = true</b> i <b>isTruncated = false</b>, należy zwiększyć <b>pageOffset</b>,
 * Gdy <b>hasMore = true</b> i <b>isTruncated = true</b>, należy zawęzić <b>dateRange</b> (ustawić from od daty ostatniego rekordu), wyzerować <b>pageOffset</b> i kontynuować
 
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
 **Sortowanie:**
 
 - permanentStorageDate | invoicingDate | issueDate (Asc | Desc) - pole wybierane na podstawie filtrów
 
 
 
-**Wymagane uprawnienia**: `InvoiceRead`.
+**Wymagane uprawnienie**: `InvoiceRead`.
 
 ### Example Usage
 
@@ -104,8 +116,8 @@ $requestBody = new Operations\GetInvoicesListRequestBody(
     subjectType: Components\InvoiceQuerySubjectType::Subject1,
     dateRange: new Operations\GetInvoicesListDateRange(
         dateType: Components\InvoiceQueryDateType::PermanentStorage,
-        from: Utils\Utils::parseDateTime('2025-08-28T09:22:13.388+00:00'),
-        to: Utils\Utils::parseDateTime('2025-09-28T09:24:13.388+00:00'),
+        from: Utils\Utils::parseDateTime('2025-08-28T09:22:13.388Z'),
+        to: Utils\Utils::parseDateTime('2025-09-28T09:24:13.388Z'),
     ),
     amount: new Operations\GetInvoicesListAmount(
         type: Components\AmountType::Brutto,
@@ -152,11 +164,15 @@ if ($response->queryInvoicesMetadataResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## export
 
@@ -176,13 +192,17 @@ obiekt z tablicą <b>invoices</b>, gdzie każdy element jest obiektem typu <b>In
 
 `Do realizacji pobierania przyrostowego należy stosować filtrowanie po dacie PermanentStorage`.
 
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
 **Sortowanie:**
 
 - permanentStorageDate | invoicingDate | issueDate (Asc) - pole wybierane na podstawie filtrów
 
 
 
-**Wymagane uprawnienia**: `InvoiceRead`.
+**Wymagane uprawnienie**: `InvoiceRead`.
 
 ### Example Usage
 
@@ -207,13 +227,14 @@ $request = new Operations\ExportRequest(
     encryption: new Operations\ExportEncryption(
         encryptedSymmetricKey: 'bdUVjqLj+y2q6aBUuLxxXYAMqeDuIBRTyr+hB96DaWKaGzuVHw9p+Nk9vhzgF/Q5cavK2k6eCh6SdsrWI0s9mFFj4A4UJtsyD8Dn3esLfUZ5A1juuG3q3SBi/XOC/+9W+0T/KdwdE393mbiUNyx1K/0bw31vKJL0COeJIDP7usAMDl42/H1TNvkjk+8iZ80V0qW7D+RZdz+tdiY1xV0f2mfgwJ46V0CpZ+sB9UAssRj+eVffavJ0TOg2b5JaBxE8MCAvrF6rO5K4KBjUmoy7PP7g1qIbm8xI2GO0KnfPOO5OWj8rsotRwBgu7x19Ine3qYUvuvCZlXRGGZ5NHIzWPM4O74+gNalaMgFCsmv8mMhETSU4SfAGmJr9edxPjQSbgD5i2X4eDRDMwvyaAa7CP1b2oICju+0L7Fywd2ZtUcr6El++eTVoi8HYsTArntET++gULT7XXjmb8e3O0nxrYiYsE9GMJ7HBGv3NOoJ1NTm3a7U6+c0ZJiBVLvn6xXw10LQX243xH+ehsKo6djQJKYtqcNPaXtCwM1c9RrsOx/wRXyWCtTffqLiaR0LbYvfMJAcEWceG+RaeAx4p37OiQqdJypd6LAv9/0ECWK8Bip8yyoA+0EYiAJb9YuDz2YlQX9Mx9E9FzFIAsgEQ2w723HZYWgPywLb+dlsum4lTZKQ=',
         initializationVector: 'c29tZUluaXRWZWN0b3I=',
+        publicKeyId: 'tmtCidSRzR4fvNpLU5hMOM6FzamxJf0BBR8IkXIAwsY=',
     ),
     filters: new Operations\Filters(
         subjectType: Components\InvoiceQuerySubjectType::Subject1,
         dateRange: new Operations\ExportDateRange(
             dateType: Components\InvoiceQueryDateType::PermanentStorage,
-            from: Utils\Utils::parseDateTime('2025-08-28T09:22:13.388+00:00'),
-            to: Utils\Utils::parseDateTime('2025-09-28T09:22:13.388+00:00'),
+            from: Utils\Utils::parseDateTime('2025-08-28T09:22:13.388Z'),
+            to: Utils\Utils::parseDateTime('2025-09-28T09:22:13.388Z'),
             restrictToPermanentStorageHwmDate: true,
         ),
     ),
@@ -240,11 +261,15 @@ if ($response->exportInvoicesResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |
 
 ## getExportStatus
 
@@ -252,13 +277,19 @@ Paczka faktur jest dzielona na części o maksymalnym rozmiarze 50 MB. Każda cz
 
 W przypadku ucięcia wyniku eksportu z powodu przekroczenia limitów, zwracana jest flaga <b>IsTruncated = true</b> oraz odpowiednia data, którą należy wykorzystać do wykonania kolejnego eksportu, aż do momentu, gdy flaga <b>IsTruncated = false</b>.
 
+Status eksportu paczki faktur jest dostępny przez 7 dni.
+
+**Headers:**
+
+`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).
+
 **Sortowanie:**
 
 - permanentStorageDate | invoicingDate | issueDate (Asc) - pole wybierane na podstawie filtrów
 
 
 
-**Wymagane uprawnienia**: `InvoiceRead`.
+**Wymagane uprawnienie**: `InvoiceRead`.
 
 ### Example Usage
 
@@ -299,8 +330,13 @@ if ($response->invoiceExportStatusResponse !== null) {
 
 ### Errors
 
-| Error Type                              | Status Code                             | Content Type                            |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| Errors\ExceptionResponse                | 400                                     | application/json                        |
-| Errors\TooManyRequestsResponseException | 429                                     | application/json                        |
-| Errors\APIException                     | 4XX, 5XX                                | \*/\*                                   |
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| Errors\ExceptionResponse                      | 400                                           | application/json                              |
+| Errors\BadRequestProblemDetailsException      | 400                                           | application/problem+json                      |
+| Errors\UnauthorizedProblemDetailsException    | 401                                           | application/problem+json                      |
+| Errors\ForbiddenProblemDetailsException       | 403                                           | application/problem+json                      |
+| Errors\GoneProblemDetailsException            | 410                                           | application/problem+json                      |
+| Errors\TooManyRequestsResponseException       | 429                                           | application/json                              |
+| Errors\TooManyRequestsProblemDetailsException | 429                                           | application/problem+json                      |
+| Errors\APIException                           | 4XX, 5XX                                      | \*/\*                                         |

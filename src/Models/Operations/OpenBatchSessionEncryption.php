@@ -32,13 +32,24 @@ class OpenBatchSessionEncryption
     public string $initializationVector;
 
     /**
+     * Identyfikator klucza publicznego użytego do szyfrowania.
+     *
+     * @var ?string $publicKeyId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('publicKeyId')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $publicKeyId = null;
+
+    /**
      * @param  string  $encryptedSymmetricKey
      * @param  string  $initializationVector
+     * @param  ?string  $publicKeyId
      * @phpstan-pure
      */
-    public function __construct(string $encryptedSymmetricKey, string $initializationVector)
+    public function __construct(string $encryptedSymmetricKey, string $initializationVector, ?string $publicKeyId = null)
     {
         $this->encryptedSymmetricKey = $encryptedSymmetricKey;
         $this->initializationVector = $initializationVector;
+        $this->publicKeyId = $publicKeyId;
     }
 }

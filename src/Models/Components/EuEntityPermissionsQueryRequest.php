@@ -32,7 +32,7 @@ class EuEntityPermissionsQueryRequest
     /**
      * Lista rodzajów wyszukiwanych uprawnień.
      *
-     * @var ?array<EuEntityPermissionsQueryPermissionType> $permissionTypes
+     * @var ?array<\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionsQueryPermissionType> $permissionTypes
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissionTypes')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionsQueryPermissionType>|null')]
@@ -42,7 +42,7 @@ class EuEntityPermissionsQueryRequest
     /**
      * @param  ?string  $vatUeIdentifier
      * @param  ?string  $authorizedFingerprintIdentifier
-     * @param  ?array<EuEntityPermissionsQueryPermissionType>  $permissionTypes
+     * @param  ?array<\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionsQueryPermissionType>  $permissionTypes
      * @phpstan-pure
      */
     public function __construct(?string $vatUeIdentifier = null, ?string $authorizedFingerprintIdentifier = null, ?array $permissionTypes = null)

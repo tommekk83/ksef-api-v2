@@ -23,7 +23,7 @@ class CertificateLimitsResponse
     /**
      * Informacje o limitach związanych z liczbą możliwych do złożenia wniosków certyfikacyjnych.
      *
-     * @var CertificateLimitsResponseEnrollment $enrollment
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\CertificateLimitsResponseEnrollment $enrollment
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('enrollment')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\CertificateLimitsResponseEnrollment')]
@@ -32,7 +32,7 @@ class CertificateLimitsResponse
     /**
      * Informacje o limitach dotyczących liczby aktywnych certyfikatów wydanych dla danego podmiotu.
      *
-     * @var CertificateLimitsResponseCertificate $certificate
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\CertificateLimitsResponseCertificate $certificate
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('certificate')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\CertificateLimitsResponseCertificate')]
@@ -40,8 +40,8 @@ class CertificateLimitsResponse
 
     /**
      * @param  bool  $canRequest
-     * @param  CertificateLimitsResponseEnrollment  $enrollment
-     * @param  CertificateLimitsResponseCertificate  $certificate
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\CertificateLimitsResponseEnrollment  $enrollment
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\CertificateLimitsResponseCertificate  $certificate
      * @phpstan-pure
      */
     public function __construct(bool $canRequest, CertificateLimitsResponseEnrollment $enrollment, CertificateLimitsResponseCertificate $certificate)

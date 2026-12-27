@@ -22,7 +22,7 @@ class GrantAuthorizationsSubjectIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var Components\EntityAuthorizationPermissionsSubjectIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationPermissionsSubjectIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationPermissionsSubjectIdentifierType')]
@@ -37,7 +37,7 @@ class GrantAuthorizationsSubjectIdentifier
     public string $value;
 
     /**
-     * @param  Components\EntityAuthorizationPermissionsSubjectIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EntityAuthorizationPermissionsSubjectIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

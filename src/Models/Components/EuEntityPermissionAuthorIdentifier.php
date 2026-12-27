@@ -23,7 +23,7 @@ class EuEntityPermissionAuthorIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var EuEntityPermissionsAuthorIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionsAuthorIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionsAuthorIdentifierType')]
@@ -38,7 +38,7 @@ class EuEntityPermissionAuthorIdentifier
     public string $value;
 
     /**
-     * @param  EuEntityPermissionsAuthorIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\EuEntityPermissionsAuthorIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

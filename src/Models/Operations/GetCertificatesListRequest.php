@@ -15,7 +15,7 @@ class GetCertificatesListRequest
     /**
      * Kryteria filtrowania
      *
-     * @var ?Components\QueryCertificatesRequest $queryCertificatesRequest
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\QueryCertificatesRequest $queryCertificatesRequest
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
     public ?Components\QueryCertificatesRequest $queryCertificatesRequest = null;
@@ -39,7 +39,7 @@ class GetCertificatesListRequest
     /**
      * @param  ?int  $pageSize
      * @param  ?int  $pageOffset
-     * @param  ?Components\QueryCertificatesRequest  $queryCertificatesRequest
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\QueryCertificatesRequest  $queryCertificatesRequest
      * @phpstan-pure
      */
     public function __construct(?Components\QueryCertificatesRequest $queryCertificatesRequest = null, ?int $pageSize = 10, ?int $pageOffset = 0)

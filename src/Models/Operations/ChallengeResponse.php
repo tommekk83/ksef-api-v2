@@ -42,7 +42,7 @@ class ChallengeResponse
     /**
      * OK
      *
-     * @var ?Components\AuthenticationChallengeResponse $authenticationChallengeResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationChallengeResponse $authenticationChallengeResponse
      */
     public ?Components\AuthenticationChallengeResponse $authenticationChallengeResponse = null;
 
@@ -51,7 +51,7 @@ class ChallengeResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\AuthenticationChallengeResponse  $authenticationChallengeResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\AuthenticationChallengeResponse  $authenticationChallengeResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\AuthenticationChallengeResponse $authenticationChallengeResponse = null, ?array $headers = [])

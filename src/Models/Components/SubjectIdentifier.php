@@ -15,7 +15,7 @@ class SubjectIdentifier
     /**
      * Typ identyfikatora.
      *
-     * @var CertificateSubjectIdentifierType $type
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\CertificateSubjectIdentifierType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\CertificateSubjectIdentifierType')]
@@ -30,7 +30,7 @@ class SubjectIdentifier
     public string $value;
 
     /**
-     * @param  CertificateSubjectIdentifierType  $type
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\CertificateSubjectIdentifierType  $type
      * @param  string  $value
      * @phpstan-pure
      */

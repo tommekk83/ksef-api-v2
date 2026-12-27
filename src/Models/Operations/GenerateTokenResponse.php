@@ -42,7 +42,7 @@ class GenerateTokenResponse
     /**
      * Accepted
      *
-     * @var ?Components\GenerateTokenResponse $generateTokenResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\GenerateTokenResponse $generateTokenResponse
      */
     public ?Components\GenerateTokenResponse $generateTokenResponse = null;
 
@@ -51,7 +51,7 @@ class GenerateTokenResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\GenerateTokenResponse  $generateTokenResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\GenerateTokenResponse  $generateTokenResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\GenerateTokenResponse $generateTokenResponse = null, ?array $headers = [])

@@ -42,7 +42,7 @@ class RetrieveCertificatesResponse
     /**
      * OK
      *
-     * @var ?Components\RetrieveCertificatesResponse $retrieveCertificatesResponse
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Components\RetrieveCertificatesResponse $retrieveCertificatesResponse
      */
     public ?Components\RetrieveCertificatesResponse $retrieveCertificatesResponse = null;
 
@@ -51,7 +51,7 @@ class RetrieveCertificatesResponse
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?Components\RetrieveCertificatesResponse  $retrieveCertificatesResponse
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Components\RetrieveCertificatesResponse  $retrieveCertificatesResponse
      * @phpstan-pure
      */
     public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?Components\RetrieveCertificatesResponse $retrieveCertificatesResponse = null, ?array $headers = [])

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Intermedia\Ksef\Apiv2\Models\Components;
 
 
-/** BatchSessionRateLimits - Limity dla otwierania/zamykania sesji wsadowych. */
+/** BatchSessionRateLimits - Limity dla otwierania sesji wsadowych. */
 class BatchSessionRateLimits
 {
     /**

@@ -14,11 +14,11 @@ $sdk = Apiv2\Client::builder()
 
 
 
-$response = $sdk->auth->getCurrentSessions(
+$response = $sdk->auth->getCurrentSessionsRev2(
     pageSize: 10
 );
 
-if ($response->authenticationListResponse !== null) {
+if ($response->authenticationListResponseRev2 !== null) {
     // handle response
 }
 ```

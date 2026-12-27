@@ -14,7 +14,7 @@ class QuerySubunitPermissionsResponse
     /**
      * Lista odczytanych uprawnień.
      *
-     * @var array<SubunitPermission> $permissions
+     * @var array<\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermission> $permissions
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('permissions')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermission>')]
@@ -29,7 +29,7 @@ class QuerySubunitPermissionsResponse
     public bool $hasMore;
 
     /**
-     * @param  array<SubunitPermission>  $permissions
+     * @param  array<\Intermedia\Ksef\Apiv2\Models\Components\SubunitPermission>  $permissions
      * @param  bool  $hasMore
      * @phpstan-pure
      */

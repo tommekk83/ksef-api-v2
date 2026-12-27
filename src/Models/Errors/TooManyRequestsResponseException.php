@@ -10,12 +10,17 @@ namespace Intermedia\Ksef\Apiv2\Models\Errors;
 
 use Intermedia\Ksef\Apiv2\Models\Components;
 use Intermedia\Ksef\Apiv2\Utils;
+/**
+ * TooManyRequestsResponseException
+ *
+ * @deprecated  class: This will be removed in a future release, please migrate away from it as soon as possible.
+ */
 class TooManyRequestsResponseException
 {
     /**
      * Informacje o błędzie związanym z przekroczeniem limitu żądań.
      *
-     * @var Components\TooManyRequestsResponseStatus $status
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\TooManyRequestsResponseStatus $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\TooManyRequestsResponseStatus')]
@@ -31,7 +36,7 @@ class TooManyRequestsResponseException
     public ?\Psr\Http\Message\ResponseInterface $rawResponse = null;
 
     /**
-     * @param  Components\TooManyRequestsResponseStatus  $status
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\TooManyRequestsResponseStatus  $status
      * @param  ?\Psr\Http\Message\ResponseInterface  $rawResponse
      * @phpstan-pure
      */

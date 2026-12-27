@@ -24,16 +24,24 @@ class Filters
      * | SubjectAuthorized | Podmiot upoważniony |
      *
      *
-     * @var Components\InvoiceQuerySubjectType $subjectType
+     * @var \Intermedia\Ksef\Apiv2\Models\Components\InvoiceQuerySubjectType $subjectType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('subjectType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Components\InvoiceQuerySubjectType')]
     public Components\InvoiceQuerySubjectType $subjectType;
 
     /**
-     * Typ i zakres dat, według którego mają być filtrowane faktury. Dozwolony maksymalny okres wynosi 3 miesiące.
+     * Typ i zakres dat, według którego filtrowane są faktury.
      *
-     * @var ExportDateRange $dateRange
+     * Maksymalny dozwolony okres wynosi 100 dni w strefie UTC
+     *             
+     * Format daty:
+     *  * Daty muszą być przekazane w formacie ISO 8601, np. `yyyy-MM-ddTHH:mm:ss`.
+     *  * Dopuszczalne są następujące warianty:
+     *    - z sufiksem `Z` (czas UTC),
+     *    - z jawnym offsetem, np. `+01:00`, `+03:00`
+     *
+     * @var \Intermedia\Ksef\Apiv2\Models\Operations\ExportDateRange $dateRange
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('dateRange')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\ExportDateRange')]
@@ -60,7 +68,7 @@ class Filters
     /**
      * Filtr kwotowy – brutto, netto lub VAT (z wartością).
      *
-     * @var ?ExportAmount $amount
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\ExportAmount $amount
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('amount')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\ExportAmount|null')]
@@ -86,7 +94,7 @@ class Filters
      * | Other | Inny identyfikator|
      * | None  | Brak identyfikatora nabywcy |
      *
-     * @var ?ExportBuyerIdentifier $buyerIdentifier
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\ExportBuyerIdentifier $buyerIdentifier
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('buyerIdentifier')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\ExportBuyerIdentifier|null')]
@@ -96,7 +104,7 @@ class Filters
     /**
      * Kody walut.
      *
-     * @var ?array<Components\CurrencyCode> $currencyCodes
+     * @var ?array<\Intermedia\Ksef\Apiv2\Models\Components\CurrencyCode> $currencyCodes
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('currencyCodes')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\CurrencyCode>|null')]
@@ -106,7 +114,7 @@ class Filters
     /**
      * Tryb wystawienia faktury: online lub offline.
      *
-     * @var ?ExportInvoicingMode $invoicingMode
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\ExportInvoicingMode $invoicingMode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('invoicingMode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\ExportInvoicingMode|null')]
@@ -129,10 +137,10 @@ class Filters
      * | --- | --- |
      * | FA | Faktura VAT |
      * | PEF | Faktura PEF |
-     * | RR | Faktura RR |
+     * | FA_RR | Faktura RR |
      *
      *
-     * @var ?ExportFormType $formType
+     * @var ?\Intermedia\Ksef\Apiv2\Models\Operations\ExportFormType $formType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('formType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Intermedia\Ksef\Apiv2\Models\Operations\ExportFormType|null')]
@@ -154,11 +162,11 @@ class Filters
      * | VatPef | (PEF) Podstawowa |
      * | VatPefSp | (PEF) Specjalizowana |
      * | KorPef | (PEF) Korygująca |
-     * | VatRr | (RR) Podstawowa |
-     * | KorVatRr | (RR) Korygująca |
+     * | VatRr | (FA_RR) Podstawowa |
+     * | KorVatRr | (FA_RR) Korygująca |
      *
      *
-     * @var ?array<Components\InvoiceType> $invoiceTypes
+     * @var ?array<\Intermedia\Ksef\Apiv2\Models\Components\InvoiceType> $invoiceTypes
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('invoiceTypes')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Intermedia\Ksef\Apiv2\Models\Components\InvoiceType>|null')]
@@ -175,18 +183,18 @@ class Filters
     public ?bool $hasAttachment = null;
 
     /**
-     * @param  Components\InvoiceQuerySubjectType  $subjectType
-     * @param  ExportDateRange  $dateRange
+     * @param  \Intermedia\Ksef\Apiv2\Models\Components\InvoiceQuerySubjectType  $subjectType
+     * @param  \Intermedia\Ksef\Apiv2\Models\Operations\ExportDateRange  $dateRange
      * @param  ?string  $ksefNumber
      * @param  ?string  $invoiceNumber
-     * @param  ?ExportAmount  $amount
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\ExportAmount  $amount
      * @param  ?string  $sellerNip
-     * @param  ?ExportBuyerIdentifier  $buyerIdentifier
-     * @param  ?array<Components\CurrencyCode>  $currencyCodes
-     * @param  ?ExportInvoicingMode  $invoicingMode
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\ExportBuyerIdentifier  $buyerIdentifier
+     * @param  ?array<\Intermedia\Ksef\Apiv2\Models\Components\CurrencyCode>  $currencyCodes
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\ExportInvoicingMode  $invoicingMode
      * @param  ?bool  $isSelfInvoicing
-     * @param  ?ExportFormType  $formType
-     * @param  ?array<Components\InvoiceType>  $invoiceTypes
+     * @param  ?\Intermedia\Ksef\Apiv2\Models\Operations\ExportFormType  $formType
+     * @param  ?array<\Intermedia\Ksef\Apiv2\Models\Components\InvoiceType>  $invoiceTypes
      * @param  ?bool  $hasAttachment
      * @phpstan-pure
      */
